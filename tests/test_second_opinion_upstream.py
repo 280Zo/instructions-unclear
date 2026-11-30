@@ -61,6 +61,40 @@ class SecondOpinionUpstreamTest(unittest.TestCase):
             with self.subTest(needle=needle):
                 self.assertIn(needle, body)
 
+    def rule(self):
+        return (FOLDER / "rules" / "second-opinion.md").read_text()
+
+    def test_rule_exempts_the_reviewers_themselves(self):
+        self.assertIn("If you are `second-opinion`, `evaluator` or `metacognitive`, ignore this rule", self.rule())
+
+    def test_rule_anchors_its_triggers(self):
+        for needle in ("aimed at your work", "irreversible", "ships, merges or deploys"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self.rule())
+
+    def test_rule_names_the_agent_not_the_skill(self):
+        self.assertIn("never a skill", self.rule())
+
+    def test_rule_skip_lasts_for_the_session(self):
+        self.assertIn("in this session", self.rule())
+
+    def test_rule_handles_ungated_reports_and_caps_evaluator_rounds(self):
+        rule = self.rule()
+        self.assertIn("ungated", rule)
+        self.assertIn("After two FAIL", rule)
+
+    def test_delegated_agent_lists_open_questions_and_never_edits(self):
+        body = (FOLDER / "subagents" / "second-opinion.md").read_text()
+        self.assertIn("open questions", body)
+        self.assertNotIn("explicitly approve", body)
+
+    def test_readme_agent_steps_match_the_current_agent(self):
+        steps = readme_section(FOLDER / "README.md", "For agents: install, remove and update")
+        self.assertNotIn("primary\nagent", steps)
+        self.assertNotIn("primary agent", steps)
+        self.assertIn("`rules/`", steps)
+        self.assertIn("markers", steps)
+
     def test_agent_can_be_delegated_to(self):
         head = (FOLDER / "subagents" / "second-opinion.md").read_text().split("---")[1]
         self.assertRegex(head, r"(?m)^  mode: all$")
@@ -81,6 +115,7 @@ class SecondOpinionUpstreamTest(unittest.TestCase):
             return subprocess.run(["git", "-C", str(Path(upstream).expanduser()), *args],
                                   check=True, capture_output=True, text=True).stdout
 
+        self.assertIn("remove the pasted rule", git("show", f"{commit}:README.md"))
         for folder in ("subagents", "rules"):
             names = sorted(Path(p).name for p in git("ls-tree", "--name-only", commit, f"{folder}/").split())
             local = sorted(p.name for p in (FOLDER / folder).glob("*.md"))
