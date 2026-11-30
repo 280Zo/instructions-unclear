@@ -61,7 +61,10 @@ rulesync doesn't install. The strict review needs a harness that lets custom
 agents delegate, with all three agents installed. Before generating for
 `claudecode` or `codexcli`, run `claude plugin list` or `codex plugin list`; if
 it lists `second-opinion@trailofbits`, leave that target out and tell the user
-why. To verify, ask the user to
+why. In a group or Everything install, dropping the target would drop every
+folder for that tool, so instead run that tool's generation separately with a
+`rulesync.local.jsonc` whose `inputRoots` leave out `agents/second-opinion`.
+To verify, ask the user to
 open a new session and check that `second-opinion` is selectable as a primary
 agent (`/agents` in OpenCode) and that `evaluator` and `metacognitive` are
 available as subagents.
@@ -89,4 +92,4 @@ checks that this copy matches upstream apart from that block.
 ## Origin
 
 Written by 280Zo, maintained at <https://github.com/280Zo/second-opinion>,
-copied from commit `8ef24373a4c9`. [MIT](../../LICENSE).
+copied from commit `0d66bca3b00ceda89405042825ec03f053a49656`. [MIT](../../LICENSE).
