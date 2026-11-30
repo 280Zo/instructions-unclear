@@ -24,6 +24,8 @@ These stdlib tests check collection completeness, native plugin resource paths, 
 
 `test_user_invoked_skills.py` checks that `handoff`, `teach` and `wait-what` are separate folders with all their supporting files, keep their invocation fields in tool sections, and are selected, routed and licensed.
 
+`test_second_opinion_upstream.py` checks that `agents/second-opinion` records its upstream repo and commit and its Trail of Bits install check. With `SECOND_OPINION_UPSTREAM` set to a checkout of that repo, it also checks that the copy matches upstream apart from the generated permission block; otherwise that test is skipped.
+
 `test_documents_skill.py` runs the packaged `documents` validator on its four bundled fixtures (PDF, DOCX, XLSX, PPTX) and checks that the complete family skill and its references are present in the groups that select it. It does not render documents or need Python libraries beyond the standard library.
 
 Changes to source roots must also be generated with pinned rulesync into throwaway output folders. Compare installed support assets and translated configuration against the source; unit tests alone do not prove generation or native runtime compatibility.

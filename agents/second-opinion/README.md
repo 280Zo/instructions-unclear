@@ -16,6 +16,10 @@ npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features 
 
 Swap `--targets` for your tools. To keep it in your regular install, add `agents/second-opinion` to `inputRoots` in your `rulesync.local.jsonc`.
 
+If you've installed the [Trail of Bits](../../skills/trailofbits/) `second-opinion` plugin (a different tool that sends code to Codex or Gemini for review), leave that tool out of `--targets`.
+
+These agents are maintained in their own repo, [280Zo/second-opinion](https://github.com/280Zo/second-opinion), which installs them without the rest of this collection.
+
 In OpenCode, `second-opinion` loads only the Superpowers, `package-management`, `search`, `exa-agent`, `opencode` and user-invoked skills, uses only the Exa and PMB servers, and delegates only to `evaluator`, `metacognitive`, `general` and `explore`. [`agents/generate.py`](../generate.py) generates those rules after the edit and shell rules; see [its update steps](../README.md#update) to change them.
 
 ## Use
@@ -54,7 +58,10 @@ folder (see [`groups/README.md`](../../groups/README.md)). To add it alone, use
 the command under [Install](#install) with the user's `--targets`. It installs
 three agents and no skills, commands, rules or MCP servers, and needs nothing
 rulesync doesn't install. The strict review needs a harness that lets custom
-agents delegate, with all three agents installed. To verify, ask the user to
+agents delegate, with all three agents installed. Before generating for
+`claudecode` or `codexcli`, run `claude plugin list` or `codex plugin list`; if
+it lists `second-opinion@trailofbits`, leave that target out and tell the user
+why. To verify, ask the user to
 open a new session and check that `second-opinion` is selectable as a primary
 agent (`/agents` in OpenCode) and that `evaluator` and `metacognitive` are
 available as subagents.
@@ -69,13 +76,17 @@ from before the rename (see [Notes](#notes)); review it for local changes and
 remove it only with separate approval. The `local-model` agent suggests these
 reviewers, so tell the user if they keep `local-model` installed.
 
-Update. This folder is written for this repo, so there is no upstream or pin to
-check. Edit the files in `subagents/`, keep their `name`, `targets`,
-`opencode:` and `claudecode:` sections (listed in [`AGENTS.md`](../../AGENTS.md)),
-and keep every existing behavior unless the user approves a removal. Then
-regenerate. The rulesync version pin is covered by
-[Check for updates](../../AGENTS.md#check-for-updates).
+Update. The source is [280Zo/second-opinion](https://github.com/280Zo/second-opinion);
+make changes there first. To refresh this copy, follow
+[Check for updates](../../AGENTS.md#check-for-updates): compare the commit under
+[Origin](#origin) with upstream, copy the files in `subagents/` over this
+folder's, then run `python3 agents/generate.py` to restore the generated
+permission block in `second-opinion.md` (upstream ships without it, because it
+names skills and servers from this collection). Record the new commit under
+Origin. `SECOND_OPINION_UPSTREAM=<checkout> python3 -B -m unittest tests.test_second_opinion_upstream`
+checks that this copy matches upstream apart from that block.
 
 ## Origin
 
-Written for this repo. [MIT](../../LICENSE).
+Written by 280Zo, maintained at <https://github.com/280Zo/second-opinion>,
+copied from commit `8ef24373a4c9`. [MIT](../../LICENSE).
