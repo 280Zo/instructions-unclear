@@ -293,6 +293,8 @@ Inspect the generated `opencode.jsonc` locally as well. **Do not copy live setti
 
 A fresh preview checks which files rulesync generates. It does not prove that updating existing settings preserves everything, that plugins load, that MCP servers connect, or that their required programs are installed. Native plugins and codebase-memory's upstream integration have separate installation steps; apply and verify those in isolation too, in the order their READMEs specify.
 
+Check whether any live skill, agent or command folder the run will write is a link (`find ~/.claude/skills ~/.config/opencode/skills -maxdepth 1 -type l`, and the same for `agents/` and `commands/`). rulesync writes through links, so if one points into another installer's folder, such as `~/.agents/skills/` from `npx skills`, the run overwrites that installer's copy, and the same copy may be linked into many other tools. Remove the other installer's ownership with its own uninstall command first, so each path has one owner. When you back up, copy the files behind links (`cp -aL`), not the links.
+
 Review differences before approving a live run. Install and verify replacements before removing obsolete live skills or agents. With `delete: false`, an old name remains even when its replacement has a new name. Keep files owned by upstream installers, such as codebase-memory's skill.
 
 ### Install into your home folder
