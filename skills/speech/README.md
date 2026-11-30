@@ -7,7 +7,7 @@ OpenAI text-to-speech using built-in voices. Included in `default` and `work`; i
 From the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --features skills --input-roots skills/speech
+npx rulesync@43.17.0 generate --global --features skills --input-roots skills/speech
 ```
 
 This includes the complete upstream script, references and interface assets. It does not install dependencies or generate audio.

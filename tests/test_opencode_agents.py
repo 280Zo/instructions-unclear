@@ -184,6 +184,17 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('action: "subagent"', head)
         self.assertIn('{action: "skill", resource: "*", effect: deny}', head)
 
+    def test_how_to_work_tracks_the_current_opencode_prompt(self):
+        base = generate.BASE_INSTRUCTIONS
+        self.assertIn("`<system-update>`", base)
+        self.assertIn("`<background-result>`", base)
+        self.assertNotIn("system-reminder", base)
+        fcos = (ROOT / generate.DECLARED["fcos-app-installer"]).read_text()
+        for line in base.splitlines():
+            if line.startswith("- "):
+                with self.subTest(line=line[:40]):
+                    self.assertIn(line, fcos)
+
     def test_specialists_can_reach_the_second_opinion_set(self):
         reviewers = {"second-opinion", "evaluator", "metacognitive"}
         for name in SPECIALISTS:

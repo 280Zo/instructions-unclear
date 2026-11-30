@@ -40,7 +40,7 @@ Every agent but `fcos-app-installer` gets the Superpowers skills, `package-manag
 
 `build`, `plan`, `general` and `explore` are OpenCode's own agents. Their files only add deny rules, so OpenCode keeps each built-in agent's prompt and policy. OpenCode's `explore` already denies skills and MCP tools; its file repeats those denials in case a later release loosens the built-in policy. They install only for OpenCode, the one tool that has these agents and can filter skills.
 
-The six specialists are one file each for every tool. An agent file's body is the agent's whole system prompt in Claude Code and the other tools, and in OpenCode it replaces OpenCode's base prompt, as it does for `second-opinion` and `local-model`; your rules files and skills still load. So each specialist's body ends with a shared "How to work" section, adapted and made tool-neutral from OpenCode 2.1.3's default prompt ([license](../THIRD_PARTY_LICENSES.md#anomalycoopencode)). It is `BASE_INSTRUCTIONS` in `generate.py`; compare it with OpenCode's `packages/core/src/session/runner/prompt/system.txt` when you upgrade OpenCode.
+The six specialists are one file each for every tool. An agent file's body is the agent's whole system prompt in Claude Code and the other tools, and in OpenCode it replaces OpenCode's base prompt, as it does for `second-opinion` and `local-model`; your rules files and skills still load. So each specialist's body ends with a shared "How to work" section, adapted and made tool-neutral from OpenCode 2.4.3's default prompt ([license](../THIRD_PARTY_LICENSES.md#anomalycoopencode)). It is `BASE_INSTRUCTIONS` in `generate.py`; compare it with OpenCode's `packages/core/src/session/runner/prompt/system.txt` when you upgrade OpenCode.
 
 ## What each assistant enforces
 
@@ -65,7 +65,7 @@ Outside OpenCode every installed skill stays visible, so install specialist skil
 The [`default` group](../groups/README.md#default) installs every agent folder above except `career`, `ai-research`, `reverse-engineering` and `fcos-app-installer`, and the skill folders of the agents it installs:
 
 ```bash
-npx rulesync@43.12.0 generate --config groups/default.jsonc --global
+npx rulesync@43.17.0 generate --config groups/default.jsonc --global
 ```
 
 It needs rulesync 41 or later. Older releases add a `name:` field that makes OpenCode 2.1.3 drop every agent permission without warning. ZAP, FreeCAD, Presenton, Podman and codebase-memory are written switched off.
@@ -150,4 +150,4 @@ The interactive map works on GitHub Pages only after the repo owner sets **Setti
 
 ## Origin
 
-This README, `generate.py` and the generated agents are written for this repo by 280Zo. [MIT](../LICENSE). The specialists' "How to work" section is adapted from [OpenCode](https://github.com/anomalyco/opencode) v2.1.3, MIT, © 2025 opencode; see [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md#anomalycoopencode). Each set's own README covers its origin.
+This README, `generate.py` and the generated agents are written for this repo by 280Zo. [MIT](../LICENSE). The specialists' "How to work" section is adapted from [OpenCode](https://github.com/anomalyco/opencode) v2.4.3, MIT, © 2025 opencode; see [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md#anomalycoopencode). Each set's own README covers its origin.

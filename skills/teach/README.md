@@ -19,7 +19,7 @@ It researches before it teaches, uses retrieval practice and spacing, and points
 From the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/teach
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/teach
 ```
 
 Swap `--targets` for your tools. The `default` and `work` groups include it. The skill's `*-FORMAT.md` files must stay beside `SKILL.md`; rulesync copies them.
@@ -52,4 +52,4 @@ To update, follow [Check for updates](../../AGENTS.md#check-for-updates). The co
 
 ## Origin
 
-[mattpocock/skills](https://github.com/mattpocock/skills), path `skills/productivity/teach/`, commit `5beb35b040e3de97e54fa9e386d7e42d15c295c2`, copied 2026-10-21. Unchanged except that `disable-model-invocation` and `argument-hint` moved from the top-level frontmatter into the `claudecode:` (both) and `opencode:` (`disable-model-invocation`) sections. [MIT](../../THIRD_PARTY_LICENSES.md#mattpocockskills), © 2026 Matt Pocock. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[mattpocock/skills](https://github.com/mattpocock/skills), path `skills/productivity/teach/`, commit `5beb35b040e3de97e54fa9e386d7e42d15c295c2`, copied 2026-10-21; verified unchanged at release `v1.3.2` (commit `d1478fcb140db0b93c0c8df17bcfd311844749d0`) on 2026-11-30. Unchanged except that `disable-model-invocation` and `argument-hint` moved from the top-level frontmatter into the `claudecode:` (both) and `opencode:` (`disable-model-invocation`) sections. [MIT](../../THIRD_PARTY_LICENSES.md#mattpocockskills), © 2026 Matt Pocock. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

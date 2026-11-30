@@ -9,7 +9,7 @@ Static diagrams and motion variants have different runtime requirements: the bun
 This folder holds only the skill. When to use it comes from the repo's routing rule, [`rules/routing`](../../rules/routing/rules/routing.md), which the `default` and `work` [install groups](../../groups/) install. To add just the skill, from the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/diagram-design
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/diagram-design
 ```
 
 Swap `--targets` for your tools. To keep it in your regular install, add `skills/diagram-design` to `inputRoots` in your `rulesync.local.jsonc`.
@@ -50,4 +50,4 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The upstream comm
 
 ## Origin
 
-[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), path `skills/diagram-design/`, commit `0eeda75a708f419560d5e032693618bb9954f17b`, copied 2026-11-24. Unchanged, including the PNG/SVG exporters and all supporting assets. [MIT](../../THIRD_PARTY_LICENSES.md#cathrynlaverydiagram-design), © 2025 Cathryn Lavery. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), path `skills/diagram-design/`, commit `795eec47fd376e5dda0b9e056a49520060cd2f13`, copied 2026-11-30. Unchanged, including the PNG/SVG/PDF exporters and all supporting assets. [MIT](../../THIRD_PARTY_LICENSES.md#cathrynlaverydiagram-design), © 2025 Cathryn Lavery. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

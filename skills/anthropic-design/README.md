@@ -12,7 +12,7 @@ Two of Anthropic's published skills:
 This folder holds only the two skills. When to use them comes from the repo's routing rule, [`rules/routing`](../../rules/routing/rules/routing.md), which the `default` and `work` [install groups](../../groups/) install. To add just the skills, from the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/anthropic-design
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/anthropic-design
 ```
 
 Swap `--targets` for your tools. To keep it in your regular install, add `skills/anthropic-design` to `inputRoots` in your `rulesync.local.jsonc`.
@@ -55,4 +55,4 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The upstream comm
 
 ## Origin
 
-[anthropics/skills](https://github.com/anthropics/skills), paths `skills/frontend-design/` and `skills/theme-factory/`, commit `dbd4588f9e1033efb41dad4bef2f7947c8993d44`, copied 2026-10-13. Unchanged. Apache 2.0, © Anthropic; the license is `LICENSE.txt` in each skill folder. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[anthropics/skills](https://github.com/anthropics/skills), paths `skills/frontend-design/` and `skills/theme-factory/`, commit `dbd4588f9e1033efb41dad4bef2f7947c8993d44`, copied 2026-10-13; verified unchanged at `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` on 2026-11-30. Unchanged. Apache 2.0, © Anthropic; the license is `LICENSE.txt` in each skill folder. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

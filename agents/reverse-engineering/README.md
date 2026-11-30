@@ -13,7 +13,7 @@ From the repo root:
 
 ```bash
 mkdir -p ~/reverse_engineering/re
-npx rulesync@43.12.0 generate --config agents/reverse-engineering/profile.jsonc --output-roots ~/reverse_engineering/re --targets opencode,claudecode,codexcli
+npx rulesync@43.17.0 generate --config agents/reverse-engineering/profile.jsonc --output-roots ~/reverse_engineering/re --targets opencode,claudecode,codexcli
 ```
 
 Swap `--targets` for your tools. Never add `--global`. Run the same command again to update.
@@ -109,4 +109,4 @@ Start your tool in the profile folder and point it at what you're analyzing by p
 
 ## Origin
 
-[wshobson/agents](https://github.com/wshobson/agents), `plugins/reverse-engineering`, commit `0874a27b17a22e2b7c2e2bcd725768e0803cad06`, refreshed 2026-10-20; verified unchanged at `34e50fee32114afd9475f25d81492712f08cb71c` on 2026-11-24 (only plugin manifests, which aren't copied, changed). Protocol guidance includes the complete new binary/encryption and documentation references. Existing agent metadata adaptations are retained. [MIT](../../THIRD_PARTY_LICENSES.md#wshobsonagents), © 2024 Seth Hobson. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[wshobson/agents](https://github.com/wshobson/agents), `plugins/reverse-engineering`, commit `0874a27b17a22e2b7c2e2bcd725768e0803cad06`, refreshed 2026-10-20; verified unchanged at `c96b5f6552dba32e4492307493ee613581430715` on 2026-11-30. Protocol guidance includes the complete new binary/encryption and documentation references. Existing agent metadata adaptations are retained. [MIT](../../THIRD_PARTY_LICENSES.md#wshobsonagents), © 2024 Seth Hobson. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

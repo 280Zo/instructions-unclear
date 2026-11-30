@@ -7,7 +7,7 @@
 Included in `default` and `work`. To install this skill alone, run from the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --features skills --input-roots skills/documents
+npx rulesync@43.17.0 generate --global --features skills --input-roots skills/documents
 ```
 
 This copies context and helpers, not Python libraries, native renderers or other skills. It does not replace rules or MCP settings.
@@ -79,6 +79,6 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates) and [Updating and 
 
 ## Updating and origin
 
-Full `documents/` from [magnus919/agent-skills](https://github.com/magnus919/agent-skills), revision **`c2898707107d7c33a86430dc821402a496facc9f`**, the last commit to touch `documents/` (verified unchanged at `cb581ffec17d3bb0aee2cf605716d107c6e378ad`), imported 2026-11-24. Payload unchanged, including all references, templates, fixtures, eval scenarios and tests. Compare the complete folder, test the selective native installation and subsequent rulesync generation in isolation, and update groups/counts/provenance together before adopting another revision.
+Full `documents/` from [magnus919/agent-skills](https://github.com/magnus919/agent-skills), revision **`c2898707107d7c33a86430dc821402a496facc9f`**, the last commit to touch `documents/` (verified unchanged at release `v0.10.0`, commit `0f83b91d44d692a665b6f487c4f60fac07e632cb`), imported 2026-11-24. Payload unchanged, including all references, templates, fixtures, eval scenarios and tests. Compare the complete folder, test the selective native installation and subsequent rulesync generation in isolation, and update groups/counts/provenance together before adopting another revision.
 
 **MIT, © 2026 Magnus Hedemark**, verified from upstream `LICENSE.md`; [full license text](../../THIRD_PARTY_LICENSES.md#magnus919agent-skills--documents). Wrapper and `uv` setup guidance written for this repo by 280Zo. Packaging and fixture checks are not evidence of a real-world document-generation/rendering workflow.

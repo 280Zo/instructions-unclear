@@ -7,7 +7,7 @@ A skill that turns explanations, plans, code reviews and data into a self-contai
 This folder holds only the skill. When to use it comes from the repo's routing rule, [`rules/routing`](../../rules/routing/rules/routing.md), which the `default` and `work` [install groups](../../groups/) install. To add just the skill, from the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/visual-explainer
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/visual-explainer
 ```
 
 Swap `--targets` for your tools. To keep it in your regular install, add `skills/visual-explainer` to `inputRoots` in your `rulesync.local.jsonc`. It works best alongside `diagram-design` and `theme-factory`.
@@ -50,4 +50,4 @@ To update, follow [Check for updates](../../AGENTS.md#check-for-updates). The ve
 
 ## Origin
 
-[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer), path `plugins/visual-explainer/`, version 0.15.0, commit `9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad`, copied 2026-11-24. Unchanged. [MIT](../../THIRD_PARTY_LICENSES.md#nicobailonvisual-explainer), © 2025 Nico Bailon. The new kit's kepano MIT and Lucide ISC notices are retained in `kit/vendor/PELE-LICENSE` and [consolidated here](../../THIRD_PARTY_LICENSES.md#visual-explainer-kit-vendor-notices). Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer), path `plugins/visual-explainer/`, tag `v0.16.0`, commit `147ecdc8c5a096f1ddd6319db8be9ee7f6ee9821`, copied 2026-11-30. Unchanged. [MIT](../../THIRD_PARTY_LICENSES.md#nicobailonvisual-explainer), © 2025 Nico Bailon. The new kit's kepano MIT and Lucide ISC notices are retained in `kit/vendor/PELE-LICENSE` and [consolidated here](../../THIRD_PARTY_LICENSES.md#visual-explainer-kit-vendor-notices). Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

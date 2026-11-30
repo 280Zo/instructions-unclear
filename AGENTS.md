@@ -38,7 +38,7 @@ Go folder by folder through `rules/`, `agents/`, `skills/` and `mcp-servers/` an
 - `skills/trailofbits` and `skills/iothackbot`. They're native plugins, not rulesync sources, so they're offered in step 6.
 - Anything a README says not to install alongside something else.
 
-Install the selection in one global run, because every run replaces the rules file and the MCP list. Write the folder list to `rulesync.local.jsonc` (git ignores it, and rulesync uses its `inputRoots` instead of the ones in `rulesync.jsonc`). Put `rules/shell-preamble` first, `rules/shell-preamble-reminder` last, and the other rule folders in the order `rulesync.jsonc` uses. The command is then `npx rulesync@43.12.0 generate --global --features rules,subagents,skills,commands,mcp`, plus `--targets`. Tell the user the file exists: any later plain `generate` in this repo will use it.
+Install the selection in one global run, because every run replaces the rules file and the MCP list. Write the folder list to `rulesync.local.jsonc` (git ignores it, and rulesync uses its `inputRoots` instead of the ones in `rulesync.jsonc`). Put `rules/shell-preamble` first, `rules/shell-preamble-reminder` last, and the other rule folders in the order `rulesync.jsonc` uses. The command is then `npx rulesync@43.17.0 generate --global --features rules,subagents,skills,commands,mcp`, plus `--targets`. Tell the user the file exists: any later plain `generate` in this repo will use it.
 
 ## 4. Read the README of every selected folder
 
@@ -61,7 +61,7 @@ Give the user a short summary: what each folder needs that rulesync won't instal
    preview=$(mktemp -d /tmp/opencode/rulesync-preview.XXXXXX)
    env HOME="$preview" XDG_CONFIG_HOME="$preview/.config" XDG_DATA_HOME="$preview/.local/share" \
      XDG_STATE_HOME="$preview/.local/state" XDG_CACHE_HOME="$preview/.cache" \
-     npx rulesync@43.12.0 generate --config groups/<name>.jsonc --global
+     npx rulesync@43.17.0 generate --config groups/<name>.jsonc --global
    ```
 
    For a folder group, use `--output-roots "$preview/project"` without `--global`. For Everything, drop `--config` and add `--features rules,subagents,skills,commands,mcp`.
@@ -286,7 +286,7 @@ Use this order for any change under `agents/fcos-app-installer/`: the toolkit, i
 
    ```bash
    python3 agents/fcos-app-installer/install.py /tmp/opencode/<new-name> --apply
-   node <rulesync 43.12.0 cli> generate --config groups/fcos_app_installer.jsonc --output-roots /tmp/opencode/<new-name>
+   node <rulesync 43.17.0 cli> generate --config groups/fcos_app_installer.jsonc --output-roots /tmp/opencode/<new-name>
    cd /tmp/opencode/<new-name> && python3 -B -m unittest tests.<module>
    ```
 
@@ -295,7 +295,7 @@ Use this order for any change under `agents/fcos-app-installer/`: the toolkit, i
    ```bash
    python3 -B -m unittest discover -s tests
    python3 -B agents/generate.py --check
-   python3 -B tests/check_fcos_app_installer.py <rulesync 43.12.0 cli>
+   python3 -B tests/check_fcos_app_installer.py <rulesync 43.17.0 cli>
    ```
 
    The last command installs a fresh folder, runs the whole toolkit suite there and prints the folder. In that folder, run `bash tools/validate.sh tests/fixtures/edge.values`, `bash tools/validate.sh tests/fixtures/ai-vm.values` and `python3 -B tools/publish_check.py`. Run `publish_check.py` with the user's real workspace set (`FCOS_WORKSPACE` or the remembered one). It compares every file with that workspace's values, so it catches what the fixtures cannot, such as a site value that is also a shipped name. Then run the leak scan from "Verify before committing" on the paths you changed. Report a check as passed only if you ran it.
@@ -318,7 +318,7 @@ Plans, specs and notes for this work stay in the ignored `docs/superpowers/` and
 
 Run this check when the user asks to update, upgrade, sync or refresh anything here, and before adding new content (so new and existing copies match their upstreams). Each step that contacts the network needs the user's approval first.
 
-1. **Third-party skills and agents** (`skills/`, skills under `mcp-servers/`, and `agents/second-opinion`, whose README gives its refresh steps). Apply "Upstream installation ownership" first. For copied content, compare the commit recorded in its README with upstream's latest: `git ls-remote <repo> HEAD`. If they differ, clone upstream into `/tmp/opencode`, diff the relevant payload against the repo copy, and show the user what changed before copying anything. Keep complete supporting content and upstream structure where required; do not limit a collection to isolated skill/agent files. Wrapper `README.md` and `profile.jsonc` files are this repo's and are never overwritten wholesale. If upstream's license text changed or new nested notices appeared, update `THIRD_PARTY_LICENSES.md`. Preserve required tool sections, then record the exact new commit and approved adaptations. If no baseline was recorded, compare the current files to upstream and record the verified revision without inventing an older baseline.
+1. **Third-party skills and agents** (`skills/`, skills under `mcp-servers/`, and `agents/second-opinion`, whose README gives its refresh steps). Apply "Upstream installation ownership" first. For copied content, compare the commit recorded in its README with upstream's latest stable release when upstream publishes releases (`gh release view --repo <owner>/<repo>`, which skips drafts and prereleases; copy from that tag), and with `git ls-remote <repo> HEAD` only when it publishes none. Unreleased commits on `main` are not updates. A folder that already tracks `main` past a release (its README says so) is never moved back to an older release without the user's approval. If they differ, clone upstream into `/tmp/opencode`, diff the relevant payload against the repo copy, and show the user what changed before copying anything. Keep complete supporting content and upstream structure where required; do not limit a collection to isolated skill/agent files. Wrapper `README.md` and `profile.jsonc` files are this repo's and are never overwritten wholesale. If upstream's license text changed or new nested notices appeared, update `THIRD_PARTY_LICENSES.md`. Preserve required tool sections, then record the exact new commit and approved adaptations. If no baseline was recorded, compare the current files to upstream and record the verified revision without inventing an older baseline.
 2. **MCP packages.** Compare repository pins with their package registries and release notes. Inspect live versions with `uv tool list --outdated` only if the user includes live installations in scope. Do not upgrade live tools automatically or suggest `uv tool upgrade --all` for integrations whose reviewed versions are pinned; follow the approved package-specific update procedure.
 3. **Container images** (`mcp-servers/*/compose.yaml`). Compare the pinned tag with the project's latest GitHub release. If newer, look up that tag's digest from the registry (for GHCR: get an anonymous pull token from `https://ghcr.io/token?scope=repository:<owner>/<image>:pull`, then read the `docker-content-digest` header of `HEAD https://ghcr.io/v2/<owner>/<image>/manifests/<tag>`), show the user the release notes link, and update tag and digest together.
 4. **rulesync.** Compare the version pinned in the README's commands with `npm view rulesync version`. A new version is an upgrade, not a refresh: with both versions downloaded (with approval, following the package-management skill), run `python3 tests/compare_rulesync_versions.py OLD_CLI NEW_CLI`, which generates every group with each into throwaway folders and checks merging into an existing `opencode.jsonc`. Read both releases' notes for breaking changes, and show the user the differences before changing the pin.
@@ -351,7 +351,7 @@ Generate into a throwaway home folder, never the real one:
 
 ```bash
 mkdir -p /tmp/opencode/rulesync-check
-HOME=/tmp/opencode/rulesync-check npx rulesync@43.12.0 generate --global --features rules,subagents,skills,commands,mcp
+HOME=/tmp/opencode/rulesync-check npx rulesync@43.17.0 generate --global --features rules,subagents,skills,commands,mcp
 ```
 
 Leak scan over the files git would commit:

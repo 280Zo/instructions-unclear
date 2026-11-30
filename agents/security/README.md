@@ -32,7 +32,7 @@ Installing the bundle adds instructions, agents, skills and commands. It does no
 The `default` and `work` groups include `agents/security`, `skills/security-threat-model` and `skills/security-audit`. See [`groups/README.md`](../../groups/README.md). To install this bundle alone, from the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode,codexcli --features subagents,skills,commands --input-roots agents/security
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode,codexcli --features subagents,skills,commands --input-roots agents/security
 ```
 
 > **Warning:** adding `rules` to `--features` (`--features rules,subagents,skills,commands`) replaces your whole global instructions file with this bundle's one rule. Only include `rules` if you also list every other rule root you want, in order (`rules/shell-preamble` first, `rules/shell-preamble-reminder` last). Otherwise use the command above and get the secure-coding rule from a group.
@@ -191,7 +191,7 @@ Upstreams and baselines:
 
 | Upstream | Path | Baseline |
 | --- | --- | --- |
-| [wshobson/agents](https://github.com/wshobson/agents) | `plugins/security-scanning`, `plugins/security-compliance` | Payload copied at `46891e7e60da0e52baf1050b7b6391b64e84c6d9`; `fa128d5c` hand-ported, and verified otherwise unchanged at `34e50fee32114afd9475f25d81492712f08cb71c` on 2026-11-24 |
+| [wshobson/agents](https://github.com/wshobson/agents) | `plugins/security-scanning`, `plugins/security-compliance` | Payload copied at `46891e7e60da0e52baf1050b7b6391b64e84c6d9`; `fa128d5c` hand-ported, and verified otherwise unchanged at `c96b5f6552dba32e4492307493ee613581430715` on 2026-11-30 |
 | [openai/skills](https://github.com/openai/skills) | `skills/.curated/security-best-practices` | `49f948faa9258a0c61caceaf225e179651397431`; the repo is deprecated, so updates are unlikely. `security-threat-model` from the same source is maintained in its own folder |
 | This repo | `rules/secure-coding.md` | Written for this repo from the OpenSSF guide |
 

@@ -8,7 +8,7 @@ Install them into your career folder with the [`career` group](../../groups/READ
 
 ```bash
 mkdir -p ~/AI/career
-npx rulesync@43.12.0 generate --targets opencode --features skills --input-roots skills/resume-skills --output-roots ~/AI/career
+npx rulesync@43.17.0 generate --targets opencode --features skills --input-roots skills/resume-skills --output-roots ~/AI/career
 ```
 
 Swap `--targets` for your tools. Never add `--global` to the command above. The [`career` group](../../groups/README.md#career) installs them with the [`career` agent](../../agents/career/), the only OpenCode agent that loads them; `default` doesn't include them.

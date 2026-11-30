@@ -88,12 +88,12 @@ class SecurityReContextTests(unittest.TestCase):
             self.assertEqual(server["command"], "uvx")
             self.assertEqual(server["args"], args)
         rea = read_jsonc(ROOT / "mcp-servers/rea/mcp.jsonc")["mcpServers"]["rea"]
-        self.assertIn("rea-agents@6.10.1", rea["args"])
+        self.assertIn("rea-agents@7.0.0", rea["args"])
         # The copied skill comes from the same release as the server.
-        self.assertIn("tag `rea-agents-6.10.1`", (ROOT / "mcp-servers/rea/README.md").read_text())
+        self.assertIn("tag `rea-agents-7.0.0`", (ROOT / "mcp-servers/rea/README.md").read_text())
 
     def test_freecad_server_and_addon_come_from_one_release(self):
-        version = "0.1.32"
+        version = "0.1.33"
         server = read_jsonc(ROOT / "mcp-servers/freecad/mcp.jsonc")["mcpServers"]["freecad"]
         self.assertEqual(server["args"], [f"freecad-mcp@{version}"])
         readme = (ROOT / "mcp-servers/freecad/README.md").read_text()

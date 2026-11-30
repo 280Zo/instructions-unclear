@@ -9,7 +9,7 @@ A skill that works out where (and when) a photo was taken, and shows its work: e
 3. Skills are added alongside what you already have, so this folder can be installed on its own. From the repo root:
 
    ```bash
-   npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/geo-sleuth
+   npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features skills --input-roots skills/geo-sleuth
    ```
 
    Swap `--targets` for your tools. To keep it in your regular install, add `skills/geo-sleuth` to `inputRoots` in your `rulesync.local.jsonc`.
@@ -47,4 +47,4 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The upstream comm
 
 ## Origin
 
-[Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth), path `skills/geo-sleuth/`, commit `c27d5ee24ec4393633c5c3d5a3bbe0cebbe33d93`, copied 2026-11-24. Unchanged, including all 14 region packs and the upstream tests. [MIT](../../THIRD_PARTY_LICENSES.md#oldcirclegeo-sleuth), © 2026 Oldcircle. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth), path `skills/geo-sleuth/`, commit `919f4b31ee2e6e8cb025dd7c68fb300371718341`, copied 2026-11-30. Unchanged, including all 16 region packs and the upstream tests. [MIT](../../THIRD_PARTY_LICENSES.md#oldcirclegeo-sleuth), © 2026 Oldcircle. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

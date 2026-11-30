@@ -11,7 +11,7 @@ Three agents and a trigger rule that act as a circuit breaker for the main agent
 Agents are added alongside what you already have, so this folder can be installed on its own. From the repo root:
 
 ```bash
-npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features subagents --input-roots agents/second-opinion
+npx rulesync@43.17.0 generate --global --targets opencode,claudecode --features subagents --input-roots agents/second-opinion
 ```
 
 Swap `--targets` for your tools. That command installs only the agents, not the trigger rule, because rulesync would replace your whole rules file. The `default` and `work` groups include the rule ([`rules/second-opinion.md`](rules/second-opinion.md)) in the rules file they generate. To keep it in your regular install, add `agents/second-opinion` to `inputRoots` in your `rulesync.local.jsonc`.
