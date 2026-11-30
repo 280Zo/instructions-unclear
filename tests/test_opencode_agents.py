@@ -184,6 +184,19 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn('action: "subagent"', head)
         self.assertIn('{action: "skill", resource: "*", effect: deny}', head)
 
+    def test_specialists_can_reach_the_second_opinion_set(self):
+        reviewers = {"second-opinion", "evaluator", "metacognitive"}
+        for name in SPECIALISTS:
+            with self.subTest(agent=name):
+                head, _ = frontmatter(ROOT / generate.agent_path(name))
+                for reviewer in reviewers:
+                    self.assertIn(f'{{action: "subagent", resource: "{reviewer}", effect: allow}}', head)
+        self.assertIn("second-opinion", generate.SUBAGENT_TARGETS)
+        fcos, _ = frontmatter(ROOT / generate.DECLARED["fcos-app-installer"])
+        for reviewer in reviewers:
+            self.assertNotIn(f"resource: {reviewer}", fcos)
+            self.assertNotIn(f'resource: "{reviewer}"', fcos)
+
     def test_routing_hands_denied_skills_to_their_agent(self):
         routing = (ROOT / "rules/routing/rules/routing.md").read_text()
         self.assertIn("denied to the current agent", routing)

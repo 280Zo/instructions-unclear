@@ -1,8 +1,8 @@
 # second-opinion
 
-Three agents that check the main agent's work.
+Three agents and a trigger rule that act as a circuit breaker for the main agent.
 
-- **`second-opinion`**: a primary agent for stalled or off-track sessions, high-stakes strategy reviews and critical deliverable checks. It reviews the conversation and files, verifies external claims against current primary sources, and reports findings with evidence. It asks before edits or shell commands; then you switch back.
+- **`second-opinion`**: an outside reviewer for stalled, looping or off-track sessions and for frustration or scope drift. It diagnoses what went wrong from your verbatim messages, the evidence and the files, and prescribes the next step. The working agent calls it and applies the fix; you can also select it with `/agents`. It never edits anything.
 - **`evaluator`**: a subagent that checks an answer for correctness, evidence, completeness and concision before it's delivered.
 - **`metacognitive`**: a subagent that checks the reasoning stays on the question and doesn't go down rabbit holes.
 
@@ -14,7 +14,7 @@ Agents are added alongside what you already have, so this folder can be installe
 npx rulesync@43.12.0 generate --global --targets opencode,claudecode --features subagents --input-roots agents/second-opinion
 ```
 
-Swap `--targets` for your tools. To keep it in your regular install, add `agents/second-opinion` to `inputRoots` in your `rulesync.local.jsonc`.
+Swap `--targets` for your tools. That command installs only the agents, not the trigger rule, because rulesync would replace your whole rules file. The `default` and `work` groups include the rule ([`rules/second-opinion.md`](rules/second-opinion.md)) in the rules file they generate. To keep it in your regular install, add `agents/second-opinion` to `inputRoots` in your `rulesync.local.jsonc`.
 
 If you've installed the [Trail of Bits](../../skills/trailofbits/) `second-opinion` plugin (a different tool that sends code to Codex or Gemini for review), leave that tool out of `--targets`.
 
@@ -24,14 +24,15 @@ In OpenCode, `second-opinion` loads only the Superpowers, `package-management`, 
 
 ## Use
 
-- In OpenCode, run `/agents`, pick `second-opinion`, ask "how is this session going?", then switch back to your working agent. Choose the model separately with `/models` if needed.
-- Ask for the others by name: "have the evaluator check this", "run the metacognitive check on this plan". `second-opinion` calls `evaluator` itself.
+- The rule triggers it: on stalls, loops, drift or frustration the working agent calls `second-opinion`, before a high-stakes plan `metacognitive`, and before delivering critical work `evaluator`. It says so first; answer "skip" to decline. It fires at most once per stall and hands over your messages verbatim with real tool output.
+- Ask directly: "get a second opinion on this", "have the evaluator check this", "run the metacognitive check on this plan".
+- To start a review yourself in OpenCode, run `/agents`, pick `second-opinion`, ask "what's going wrong here?", then switch back to your working agent to apply the fix.
 
-`second-opinion` runs a metacognitive check and requires an explicit evaluator
-PASS before delivering its report. Missing or denied delegation produces a
-blocker notice, not a report falsely labeled validated. Both reviews are
-read-only. The agent keeps the research, uncertainty, tone and precedence rules
-alongside the session-audit checklist and findings table.
+When it can, `second-opinion` runs a metacognitive check and requires an
+evaluator PASS before reporting. If it can't start them, it marks the report
+**ungated** and names the gates the working agent should run. All three
+reviewers are read-only. The agent keeps the research, uncertainty, tone and
+precedence rules alongside the findings table.
 
 Official docs, specifications and project repositories/changelogs come before
 forums or posts. Secondary evidence is labeled; model memory alone cannot
@@ -56,8 +57,8 @@ and [TUI](https://opencode.ai/v2/docs/cli/tui/).
 Install. The `default` and `work` groups include this
 folder (see [`groups/README.md`](../../groups/README.md)). To add it alone, use
 the command under [Install](#install) with the user's `--targets`. It installs
-three agents and no skills, commands, rules or MCP servers, and needs nothing
-rulesync doesn't install. The strict review needs a harness that lets custom
+three agents and, in group installs, the trigger rule; no skills, commands or
+MCP servers, and nothing rulesync doesn't install. The strict review needs a harness that lets custom
 agents delegate, with all three agents installed. Before generating for
 `claudecode` or `codexcli`, run `claude plugin list` or `codex plugin list`; if
 it lists `second-opinion@trailofbits`, leave that target out and tell the user
@@ -92,4 +93,4 @@ checks that this copy matches upstream apart from that block.
 ## Origin
 
 Written by 280Zo, maintained at <https://github.com/280Zo/second-opinion>,
-copied from commit `0d66bca3b00ceda89405042825ec03f053a49656`. [MIT](../../LICENSE).
+copied from commit `775bcc28c2b7247f70e1b804339ce8808aec07c9`. [MIT](../../LICENSE).

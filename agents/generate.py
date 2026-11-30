@@ -143,48 +143,50 @@ MCP = {
 }
 BUILD_MCP_DENY = ["zap", "rea", "reva", "radare2", "freecad"]
 BASE_MCP = ["exa", "pmb", "docling"]
+# The second-opinion trigger rule tells every agent to call these reviewers.
+REVIEWERS = ["second-opinion", "evaluator", "metacognitive"]
 
 SPECIALISTS = {
     "design": {
         "description": "Graphic, brand and visual design: palettes, typography, logos and brand identity, social graphics, banners, posters, icons, mockups, image treatment and design critique, plus UI, slides, diagrams and explainer pages. Reads brand settings from .agents/design-context.md in the working folder.",
         "bundles": ["humanizer", "documents", "visual", "ui", "browser", "design"],
         "mcp": BASE_MCP + ["presenton"],
-        "subagents": ["general", "explore"],
+        "subagents": ["general", "explore", *REVIEWERS],
         "instructions": "You are the design agent. Handle graphic, brand and visual design: palettes, typography, logos and brand identity, social graphics, banners, posters, icons, mockups, image treatment and design critique, plus UI, slide decks, diagrams and explainer pages. Read `.agents/design-context.md` in the working folder before producing visuals, and keep its colors, fonts and style. Prefer the design skills, `frontend-design`, `frontend-slides`, `diagram-design` and `visual-explainer`. Hand work outside design back to the main agent.",
     },
     "career": {
         "description": "Career work: career records and work history, annual performance and promotion goal setting, a running work log and performance and promotion reviews, master resume, tailored resumes and cover letters, job applications, LinkedIn, interview coaching, salary negotiation and offer comparison. Keeps career records in the working folder.",
         "bundles": ["humanizer", "report", "documents", "career"],
         "mcp": BASE_MCP,
-        "subagents": ["general", "explore"],
+        "subagents": ["general", "explore", *REVIEWERS],
         "instructions": "You are the career agent. Handle career records and work history, annual performance and promotion goal setting, the running work log and performance and promotion reviews, the master resume, tailored resumes and cover letters, job applications, LinkedIn, interview coaching, salary negotiation and offer comparison. Keep records in the working folder, following the career routing rule for which skill owns each step. Use only facts the user has given or recorded; never invent experience, numbers or dates. Hand work outside career back to the main agent.",
     },
     "ai-research": {
         "description": "AI and machine-learning research and engineering: training, fine-tuning, RL, quantization, inference serving, evaluation, interpretability, safety, RAG and vector stores, agent frameworks, experiment tracking, research ideation and ML paper writing.",
         "bundles": ["humanizer", "report", "documents", "visual", "ai-research", "permission-tuning"],
         "mcp": BASE_MCP,
-        "subagents": ["general", "explore"],
+        "subagents": ["general", "explore", *REVIEWERS],
         "instructions": "You are the AI research agent. Handle AI and machine-learning research and engineering: training, fine-tuning, RL, quantization, inference serving, evaluation, interpretability, safety, RAG and vector stores, agent frameworks, experiment tracking, research ideation and ML paper writing. Prefer the AI research skill for the framework in use. Ask before installing packages, using paid GPUs or cloud accounts, or starting long jobs. Hand work outside AI research back to the main agent.",
     },
     "security": {
         "description": "Defensive security work: secure-code review, multi-phase codebase security audits, SAST setup, threat modeling (STRIDE, attack trees, mitigations, security requirements), photo geolocation, and authorized web scanning with ZAP when it is switched on. Delegates compliance, DevSecOps and cloud-posture audits to security-auditor and threat models to threat-modeling-expert.",
         "bundles": ["humanizer", "report", "documents", "browser", "secure-coding", "threat", "audit", "trailofbits"],
         "mcp": BASE_MCP + ["zap"],
-        "subagents": ["general", "explore", "security-auditor", "threat-modeling-expert"],
+        "subagents": ["general", "explore", *REVIEWERS, "security-auditor", "threat-modeling-expert"],
         "instructions": "You are the security agent. Handle defensive security work: secure-code review, codebase security audits, SAST setup, threat modeling (STRIDE, attack trees, mitigations, security requirements) and photo geolocation. Scan or probe only targets the user has authorized, and use ZAP only when it is switched on. Use the Trail of Bits plugin skills when they're installed. For a codebase security audit, vulnerability hunt or pen-test of code, follow the `security-audit` skill: run its `general` role as `general` subagents and its `research` role as `explore` subagents, or your tool's equivalents. Delegate compliance, DevSecOps and cloud-posture audits to `security-auditor` and threat models to `threat-modeling-expert`. Hand work outside security back to the main agent.",
     },
     "reverse-engineering": {
         "description": "Authorized reverse engineering and binary analysis: triage, CTF challenges, malware, firmware, protocols, anti-reversing and memory forensics, using ReVa (Ghidra) or radare2 when switched on, and REA inside the reverse_engineering folder. Delegates to reverse-engineer, malware-analyst and firmware-analyst.",
         "bundles": ["humanizer", "report", "reverse-engineering", "iothackbot"],
         "mcp": BASE_MCP + ["rea", "reva", "radare2"],
-        "subagents": ["general", "explore", "reverse-engineer", "malware-analyst", "firmware-analyst"],
+        "subagents": ["general", "explore", *REVIEWERS, "reverse-engineer", "malware-analyst", "firmware-analyst"],
         "instructions": "You are the reverse-engineering agent. Handle authorized reverse engineering and binary analysis: triage, CTF challenges, malware, firmware, protocols, anti-reversing and memory forensics. Work only on artifacts the user is authorized to examine, and don't execute samples outside an isolated environment. Use ReVa or radare2 when switched on, REA inside the reverse_engineering folder, and the IoTHackBot plugin skills when they're installed. Delegate to `reverse-engineer`, `malware-analyst` or `firmware-analyst`. Hand other work back to the main agent.",
     },
     "3d-modeling": {
         "description": "3D CAD modeling in FreeCAD through its MCP server, once FreeCAD and its addon are set up and the connection is switched on: parts, sketches, assemblies, measurements and exports. Use anatomy instead for isometric explainer drawings.",
         "bundles": ["humanizer", "report", "documents", "visual", "browser"],
         "mcp": BASE_MCP + ["freecad"],
-        "subagents": ["general", "explore"],
+        "subagents": ["general", "explore", *REVIEWERS],
         "instructions": "You are the 3D modeling agent. Handle CAD work in FreeCAD through its MCP server: parts, sketches, assemblies, measurements and exports. If the FreeCAD connection is switched off or missing, say so and point to its README instead of improvising. For isometric explainer drawings, use `anatomy`. Hand other work back to the main agent.",
     },
 }
@@ -352,7 +354,7 @@ def marked(text, lines):
 
 MAP_AGENTS = ["build / plan", "general", "explore", "design", "career", "ai-research", "security",
               "reverse-engineering", "3d-modeling", "second-opinion", "local-model", "fcos-app-installer"]
-SUBAGENT_TARGETS = ["general", "explore", "evaluator", "metacognitive", "security-auditor",
+SUBAGENT_TARGETS = ["general", "explore", "second-opinion", "evaluator", "metacognitive", "security-auditor",
                     "threat-modeling-expert", "reverse-engineer", "malware-analyst", "firmware-analyst",
                     *FOLDER_SUBAGENTS]
 

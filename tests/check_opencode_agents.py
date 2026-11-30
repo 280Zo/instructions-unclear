@@ -42,7 +42,7 @@ PRIMARY = ["build", "plan", "design", "career", "ai-research", "security",
            "reverse-engineering", "3d-modeling", "second-opinion", "local-model"]
 MODES = {"build": "primary", "plan": "primary", "general": "subagent", "explore": "subagent",
          "design": "all", "career": "all", "ai-research": "all", "security": "all",
-         "reverse-engineering": "all", "3d-modeling": "all", "second-opinion": "primary",
+         "reverse-engineering": "all", "3d-modeling": "all", "second-opinion": "all",
          "local-model": "all"}
 STUB_SERVERS = ["zap", "codebase-memory-mcp", "freecad"]
 LISTED_SUBAGENTS = ["security-auditor", "reverse-engineer", "evaluator", "career"]

@@ -64,6 +64,9 @@ opencode:
     - {action: "subagent", resource: "*", effect: deny}
     - {action: "subagent", resource: "general", effect: allow}
     - {action: "subagent", resource: "explore", effect: allow}
+    - {action: "subagent", resource: "second-opinion", effect: allow}
+    - {action: "subagent", resource: "evaluator", effect: allow}
+    - {action: "subagent", resource: "metacognitive", effect: allow}
     - {action: "subagent", resource: "reverse-engineer", effect: allow}
     - {action: "subagent", resource: "malware-analyst", effect: allow}
     - {action: "subagent", resource: "firmware-analyst", effect: allow}

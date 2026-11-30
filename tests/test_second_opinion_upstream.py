@@ -48,6 +48,28 @@ class SecondOpinionUpstreamTest(unittest.TestCase):
         steps = readme_section(ROOT / "skills" / "trailofbits" / "README.md", "For agents: install, remove and update")
         self.assertIn("agents/second-opinion", steps)
 
+    def test_rule_is_root_for_all_targets(self):
+        head = (FOLDER / "rules" / "second-opinion.md").read_text().split("---")[1]
+        self.assertRegex(head, r"(?m)^root: true$")
+        self.assertRegex(head, r'(?m)^targets: \["\*"\]$')
+        self.assertRegex(head, r"(?m)^description: ")
+
+    def test_rule_names_triggers_and_targets(self):
+        body = (FOLDER / "rules" / "second-opinion.md").read_text().lower()
+        for needle in ("second-opinion", "metacognitive", "evaluator", "frustration", "looping",
+                       "skip", "once per", "verbatim", "self-check", "sibling"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, body)
+
+    def test_agent_can_be_delegated_to(self):
+        head = (FOLDER / "subagents" / "second-opinion.md").read_text().split("---")[1]
+        self.assertRegex(head, r"(?m)^  mode: all$")
+
+    def test_agent_returns_ungated_when_nested_unavailable(self):
+        body = (FOLDER / "subagents" / "second-opinion.md").read_text()
+        self.assertIn("ungated", body)
+        self.assertNotIn("Do not pick the work back up", body)
+
     def test_matches_upstream_at_origin_commit(self):
         upstream = os.environ.get("SECOND_OPINION_UPSTREAM")
         if not upstream:
@@ -59,13 +81,14 @@ class SecondOpinionUpstreamTest(unittest.TestCase):
             return subprocess.run(["git", "-C", str(Path(upstream).expanduser()), *args],
                                   check=True, capture_output=True, text=True).stdout
 
-        names = sorted(Path(p).name for p in git("ls-tree", "--name-only", commit, "subagents/").split())
-        local = sorted(p.name for p in (FOLDER / "subagents").glob("*.md"))
-        self.assertEqual(names, local)
-        for name in local:
-            with self.subTest(name=name):
-                ours = GENERATED.sub("", (FOLDER / "subagents" / name).read_text())
-                self.assertEqual(git("show", f"{commit}:subagents/{name}"), ours)
+        for folder in ("subagents", "rules"):
+            names = sorted(Path(p).name for p in git("ls-tree", "--name-only", commit, f"{folder}/").split())
+            local = sorted(p.name for p in (FOLDER / folder).glob("*.md"))
+            self.assertEqual(names, local, folder)
+            for name in local:
+                with self.subTest(path=f"{folder}/{name}"):
+                    ours = GENERATED.sub("", (FOLDER / folder / name).read_text())
+                    self.assertEqual(git("show", f"{commit}:{folder}/{name}"), ours)
 
 
 if __name__ == "__main__":

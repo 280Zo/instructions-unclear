@@ -43,10 +43,10 @@ configured model or inherits the parent model; a local primary model does not
 guarantee every specialist also runs locally. Nested delegation may be denied
 or unsupported, in which case the agent reports the limitation.
 
-The `second-opinion` reviewer is primary-only. To audit the whole conversation,
-use `/agents` to select it, then select `local-model` again when done. Its
-`evaluator` and `metacognitive` helpers are subagents and can be requested
-without switching the primary agent.
+The `second-opinion` reviewer can be delegated to like its `evaluator` and
+`metacognitive` helpers, and the trigger rule calls it when a session stalls
+or drifts. To have it read the whole conversation instead of a handoff packet,
+use `/agents` to select it, then select `local-model` again when done.
 
 ## Use
 

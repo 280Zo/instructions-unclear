@@ -26,15 +26,17 @@ Every agent but `fcos-app-installer` gets the Superpowers skills, `package-manag
 | Agent | Own skills | Extra MCP | Can start |
 |---|---|---|---|
 | `build`, `plan` | Everything except the specialist skills below | Presenton, Podman, codebase-memory | any agent |
-| `design` | Design skills, UI, slides, visuals, browser, documents | Presenton | `general`, `explore` |
-| `career` | Resume skills, career workspace, interview coach, report, documents | | `general`, `explore` |
-| `ai-research` | AI research skills, report, documents, visuals | | `general`, `explore` |
-| `security` | Secure coding, SAST, threat modeling, codebase audits (`security-audit`), geo-sleuth, browser, report, documents, and the Trail of Bits plugin when installed | ZAP | `general`, `explore`, `security-auditor`, `threat-modeling-expert` |
-| `reverse-engineering` | Reverse-engineering, ReVa and REA skills, report, and the IoTHackBot plugin when installed | REA, ReVa, radare2 | `general`, `explore`, the three RE agents |
-| `3d-modeling` | Report, documents, visuals, browser | FreeCAD | `general`, `explore` |
+| `design` | Design skills, UI, slides, visuals, browser, documents | Presenton | `general`, `explore`, the reviewers |
+| `career` | Resume skills, career workspace, interview coach, report, documents | | `general`, `explore`, the reviewers |
+| `ai-research` | AI research skills, report, documents, visuals | | `general`, `explore`, the reviewers |
+| `security` | Secure coding, SAST, threat modeling, codebase audits (`security-audit`), geo-sleuth, browser, report, documents, and the Trail of Bits plugin when installed | ZAP | `general`, `explore`, the reviewers, `security-auditor`, `threat-modeling-expert` |
+| `reverse-engineering` | Reverse-engineering, ReVa and REA skills, report, and the IoTHackBot plugin when installed | REA, ReVa, radare2 | `general`, `explore`, the reviewers, the three RE agents |
+| `3d-modeling` | Report, documents, visuals, browser | FreeCAD | `general`, `explore`, the reviewers |
 | `second-opinion` | Shared skills only | | `evaluator`, `metacognitive`, `general`, `explore` |
 | `local-model` | Humanizer, report | | any agent |
 | `fcos-app-installer` | Its adapter, module and research skills, `systematic-debugging`, `verification-before-completion`, the Docker patterns and guardrails, `opencode`, `package-management`, `search`, `exa-agent` | Exa only | `adapter-drafter` only |
+
+"The reviewers" are `second-opinion`, `evaluator` and `metacognitive`, which the [second-opinion trigger rule](second-opinion/rules/second-opinion.md) tells every agent to call. `fcos-app-installer` can't reach them, so under that rule it runs the labeled self-check instead.
 
 `build`, `plan`, `general` and `explore` are OpenCode's own agents. Their files only add deny rules, so OpenCode keeps each built-in agent's prompt and policy. OpenCode's `explore` already denies skills and MCP tools; its file repeats those denials in case a later release loosens the built-in policy. They install only for OpenCode, the one tool that has these agents and can filter skills.
 
