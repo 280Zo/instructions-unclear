@@ -6,6 +6,7 @@ An AI chat session, kept so you remember what happened and can pick it back up. 
 
 Shared properties, plus:
 
+- `date`: the day the session ran, or the day the note was written when that isn't known.
 - `tool`: the assistant, such as OpenCode.
 - `session_id`: exactly as given.
 - `directory`: the folder the session worked in.
@@ -31,7 +32,7 @@ Record only what the session established. Don't add claims about how a tool beha
 ---
 type: session
 title: Sorting photos by EXIF date
-created: 2026-11-18
+date: 2026-11-18
 tool: OpenCode
 session_id: ses_0000example
 directory: ~/code/photo-sorter

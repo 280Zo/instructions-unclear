@@ -2,13 +2,22 @@
 
 Fleeting capture: quick, unrelated items with no home yet, or items that belong to a note the user doesn't want changed until the picture is complete. Sort them so they're easy to process later. Don't develop them.
 
+An inbox note is one of two kinds:
+
+- A daily note: the day's capture, named by its date. Use it when the material is for a particular day, or when the user doesn't say.
+- A capture note: a brain dump the user wants kept on its own, or one that isn't tied to a day.
+
 ## Frontmatter
 
 Shared properties, plus:
 
 - `status`: `open`, or `processed` once every item has been dealt with.
 
-## Section
+A daily note has `title` and `date` both set to the day, with the title quoted so it stays text (`title: "2026-12-02"`), and `tags: [daily]`. Its file is `Inbox/YYYY-MM-DD.md`.
+
+A capture note has a short descriptive title and `tags: [inbox]`.
+
+## Sections
 
 `## Items`: one line per item, starting with its label:
 
@@ -19,20 +28,64 @@ Shared properties, plus:
 - `Ephemeral:` a short-lived item, with when it stops mattering. A one-time code or password is still a secret: write where it's kept, or that it was received, never the value.
 - `Look up:` a book, product or name to identify later, kept exactly as the user wrote it. Don't complete a title or name from memory.
 
-## Promoting an item
+Plain lines without a label are fine when no label fits.
 
-When the user asks, turn an item into a note of the right type, or merge it into the existing note (update mode). Then remove it from the inbox. Set `status: processed` when no items are left.
+A daily note has two more sections after Items, holding these queries copied as is: `## Tasks` and `## Notes dated today`. A capture note has only Items.
+
+Query for `## Tasks`:
+
+````markdown
+```tasks
+not done
+due before tomorrow
+path does not include _system
+sort by due
+group by filename
+```
+````
+
+Query for `## Notes dated today`:
+
+````markdown
+```base
+formulas:
+  day: 'if(date, date, created)'
+filters:
+  and:
+    - 'formula.day'
+    - 'formula.day.format("YYYY-MM-DD") == this.file.basename'
+    - 'file.path != this.file.path'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Notes dated today
+    order:
+      - file.name
+      - type
+      - project
+      - summary
+```
+````
+
+## Adding to a daily note that exists
+
+When the day's daily note already exists, the new items go at the end of its `## Items` section. That's an edit, made through update mode. Never create a second note for the same day.
+
+## Processing items
+
+Only `## Items` is processed. The other sections are queries. See "Reviewing the inbox" in `SKILL.md`.
 
 ## Example
 
-```markdown
+`````markdown
 ---
 type: inbox
-title: Inbox 2026-11-18
-created: 2026-11-18
+title: "2026-11-18"
+date: 2026-11-18
 status: open
 source: brain dump
-tags: [inbox]
+tags: [daily]
 ---
 
 ## Items
@@ -42,4 +95,34 @@ tags: [inbox]
 - For [[How to rotate the VPN key]]: the phone app may also need a restart (not confirmed)
 - Ephemeral: an ISP reset code was received; it's only valid on [[2026-11-18]]
 - Look up: a book by Cal Newport whose title starts with "Slow"
+
+## Tasks
+```tasks
+not done
+due before tomorrow
+path does not include _system
+sort by due
+group by filename
 ```
+
+## Notes dated today
+```base
+formulas:
+  day: 'if(date, date, created)'
+filters:
+  and:
+    - 'formula.day'
+    - 'formula.day.format("YYYY-MM-DD") == this.file.basename'
+    - 'file.path != this.file.path'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Notes dated today
+    order:
+      - file.name
+      - type
+      - project
+      - summary
+```
+`````

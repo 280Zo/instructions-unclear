@@ -40,7 +40,7 @@ Refer to people by name, or by the pronoun the user used for them. Don't assign 
 
 Shared properties, plus:
 
-- `date`: the day it happened. `created` is when it was written.
+- `date`: the day it happened.
 - `people`: list of links to the people in the story.
 - `places`: list of links to the places.
 
@@ -56,7 +56,6 @@ Shared properties, plus:
 ---
 type: journal
 title: Cabin weekend with Sam
-created: 2026-11-18
 date: 2026-11-15
 people: ["[[Sam]]"]
 places: ["[[Lake cabin]]"]

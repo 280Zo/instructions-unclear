@@ -1,37 +1,78 @@
 # Project template
 
-An ongoing effort. Status, blockers and tasks come first, because they're what you open the note for.
+An effort with a finish line. The top of the note says why it exists and what done looks like. Status, blockers and tasks follow, and they're what update mode keeps current.
 
 ## Frontmatter
 
 Shared properties, plus:
 
-- `status`: `active`, `blocked`, `on-hold`, `done` or `cancelled`. Use `blocked` only when the whole project is stuck. A blocked part goes under Blockers.
-- `summary`: one line on where things stand, for reviews and Bases views.
-- `updated`: the date of the last update.
+- `date`: the day the project started, or the day the note was written when no start is given.
+- `status`: `proposed`, `active`, `blocked`, `on-hold`, `done` or `cancelled`. Use `blocked` only when the whole project is stuck. A blocked part goes under Blockers.
+- `area`: a quoted link to the area it belongs to, when known.
+- `owner`: a quoted link to the one accountable person, when stated.
+- `stakeholders`: list of links to the people with a stake in it, when named.
 - `target`: the target date, when stated.
+- `updated`: the date of the last update.
+- `summary`: the same sentence as the Summary section.
 
 ## Sections, in this order
 
-1. `## Status`: where it stands, in a line or two, ending with `Updated: [[YYYY-MM-DD]]`.
-2. `## Blockers`: one line each, saying what's blocked, what or whom it's waiting on, and since when (as a linked date). Leave the section out when nothing is blocked.
-3. `## Tasks`: the project's own task lines, then this query, which lists open tasks from notes that link to the project:
+1. `## Summary`: one plain sentence on what this is and why it matters.
+2. `## Problem or opportunity`: the pain point, bottleneck or gap that triggered the work, with a concrete example or number from the material, and why now.
+3. `## Value`: who benefits and what changes for them when it's done.
+4. `## Scope`, with `### In scope` and `### Out of scope` below it.
+5. `## Deliverables`: one task line per deliverable, linking its note.
+6. `## Done when`: a finish line someone could check.
+7. `## Stakeholders`: a table with the columns Role, Person and What they need.
+8. `## Risks and open questions`: what could sink or stretch it, and what's still unknown.
+9. `## Status`: where it stands, in a line or two, ending with `Updated: [[YYYY-MM-DD]]`.
+10. `## Blockers`: one line each, saying what's blocked, what or whom it's waiting on, and since when (as a linked date). When nothing is blocked, keep the heading and leave it empty. Delete a blocker's line when it clears.
+11. `## Tasks`: the project's own task lines, then the query below, copied as is.
+12. `## Related notes`: the query below, copied as is.
+13. `## Log`: dated lines, newest first, each linking the note the news came from when there is one.
+14. A collapsed callout titled "Why it's going this way" with decisions about direction and the alternatives. Leave it out when the material gives no reasoning.
 
-   ````markdown
-   ```dataview
-   TASK
-   FROM [[]]
-   WHERE !completed
-   ```
-   ````
+A section the material says nothing about stays in place with an open question, such as "- What's out of scope?". Don't fill it from general knowledge.
 
-4. `## Done when`: what finished looks like.
-5. `## Log`: dated lines, newest first, each linking the note the news came from when there is one.
-6. `## Why it's going this way`: a collapsed callout with decisions and alternatives.
+Query for `## Tasks`:
+
+````markdown
+```dataview
+TASK
+FROM [[]]
+WHERE !completed AND !contains(file.path, "_system") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
+```
+````
+
+Query for `## Related notes`:
+
+````markdown
+```base
+filters:
+  and:
+    - file.hasLink(this.file)
+    - 'file.path != this.file.path'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Related notes
+    groupBy:
+      property: note.type
+      direction: ASC
+    order:
+      - file.name
+      - date
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+```
+````
 
 ## Updating
 
-Most project notes change through update mode. New material from a meeting, a session or a quick dump does the following:
+Most project notes change through update mode. New material from a meeting, a session or a quick dump does the following, and nothing else unless the material changes scope or value:
 
 - updates Status and `summary`
 - adds or clears blockers
@@ -44,18 +85,51 @@ The change log callout isn't needed here, because the Log is the record.
 
 ## Example
 
-````markdown
+`````markdown
 ---
 type: project
 title: Homelab backup overhaul
-created: 2026-11-01
-updated: 2026-11-18
+date: 2026-11-01
 status: active
-summary: Restic running on both hosts; offsite waiting on account approval.
+area: "[[Homelab]]"
+owner: "[[Sam]]"
+stakeholders: []
 target: 2026-12-31
+updated: 2026-11-18
+summary: Nightly local and offsite backups for both hosts, with a tested restore.
 source: project updates
 tags: [homelab]
 ---
+
+## Summary
+Nightly local and offsite backups for both hosts, with a tested restore.
+
+## Problem or opportunity
+A disk failed on host A in October and two weeks of photos were lost.
+
+## Value
+Nothing on either host is more than a day from recovery.
+
+## Scope
+### In scope
+- Hosts A and B.
+
+### Out of scope
+- Laptops. They sync to the NAS already.
+
+## Deliverables
+- [ ] [[How to restore from restic]]
+
+## Done when
+Both hosts back up nightly to local and offsite storage, and a full restore has been tested.
+
+## Stakeholders
+| Role | Person | What they need |
+|---|---|---|
+| Owner | [[Sam]] | A restore that works without notes |
+
+## Risks and open questions
+- What's the offsite storage budget?
 
 ## Status
 Both hosts back up nightly to local storage. Offsite isn't set up yet. Updated: [[2026-11-18]]
@@ -70,13 +144,33 @@ Both hosts back up nightly to local storage. Offsite isn't set up yet. Updated: 
 ```dataview
 TASK
 FROM [[]]
-WHERE !completed
+WHERE !completed AND !contains(file.path, "_system") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
 ```
 
-## Done when
-Both hosts back up nightly to local and offsite storage, and a full restore has been tested.
+## Related notes
+```base
+filters:
+  and:
+    - file.hasLink(this.file)
+    - 'file.path != this.file.path'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Related notes
+    groupBy:
+      property: note.type
+      direction: ASC
+    order:
+      - file.name
+      - date
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+```
 
 ## Log
 - [[2026-11-17]] Restic set up on host B.
 - [[2026-11-10]] Restic set up on host A.
-````
+`````

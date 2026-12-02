@@ -10,19 +10,22 @@ Ask what the meeting was for when the material doesn't say, and wait. The purpos
 
 Shared properties, plus:
 
-- `date`: the day of the meeting, or `null` if unknown. `created` is when the note was written.
+- `date`: the day of the meeting. When the material doesn't give it, ask.
 - `time`: quoted 24-hour time, only when known.
+- `kind`: `standup`, `one-on-one`, `sync`, `interview`, `workshop` or `other`. Use `other` when none fits.
 - `attendees`: list of links to people who attended. Not people only invited or mentioned, and not `Unknown speaker N` labels.
+- `project`: a quoted link to the project the meeting was about, when the material names one.
 - `purpose`: one line, only when it adds something the title doesn't.
 - `summary`: one line on the outcome, for reviews.
 
 ## Sections, in this order
 
-1. `## Decisions`: choices that stood at the end of the meeting, with conditions. If a decision was reopened and not settled, it goes under Open questions.
-2. `## Action items`: agreed work and explicit commitments, as task lines. An owner and a due date appear only when stated. The person who raised a task doesn't own it unless they said so. A tentative offer is marked "(tentative)".
-3. `## Open questions`: unsettled proposals and anything still to find out.
-4. `## Details`: context that matters for the purpose, such as figures, constraints, risks and attributed positions. Name a speaker when the source names one.
-5. The collapsed reasoning callout, when the material gives reasoning.
+1. `## Agenda`: only for live notes taken during the meeting, or when the material includes an agenda. The questions the meeting set out to answer. Leave it out otherwise.
+2. `## Decisions`: choices that stood at the end of the meeting, with conditions. If a decision was reopened and not settled, it goes under Open questions.
+3. `## Action items`: agreed work and explicit commitments, as task lines. An owner and a due date appear only when stated. The person who raised a task doesn't own it unless they said so. A tentative offer is marked "(tentative)".
+4. `## Open questions`: unsettled proposals and anything still to find out.
+5. `## Details`: context that matters for the purpose, such as figures, constraints, risks and attributed positions. Name a speaker when the source names one.
+6. The collapsed reasoning callout, when the material gives reasoning.
 
 Steps someone walked through become a separate how-to note (propose the split first). The meeting note links to it.
 
@@ -34,12 +37,13 @@ Elapsed transcript timestamps (`[00:12:03]`) locate a point and aren't clock tim
 ---
 type: meeting
 title: Reading pilot scope
-created: 2026-05-12
 date: 2026-05-12
 time: "14:30"
+kind: sync
 attendees:
   - "[[Alex]]"
   - "[[Quinn]]"
+project: "[[Reading pilot]]"
 summary: Pilot runs at two branches; Saturday coverage still open.
 source: meeting transcript
 tags: [library]

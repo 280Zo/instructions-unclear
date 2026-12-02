@@ -7,9 +7,11 @@ Steps someone will follow again, written so they work next time without rework. 
 Shared properties, plus:
 
 - `title`: starts with "How to".
+- `date`: the day the note was written.
 - `verified`: the date the steps last worked, as shown by the material. Leave it out when nothing confirms they worked.
 - `updated`: set when the note is updated.
 - `environment`: list of the OS, app and tool versions the steps were done on, when known.
+- `project`: a quoted link to the project, when the material gives one.
 
 ## Sections, in this order
 
@@ -32,7 +34,7 @@ When a procedure has more than about 12 steps, propose splitting it into linked 
 ---
 type: how-to
 title: How to rotate the VPN server key
-created: 2026-11-18
+date: 2026-11-18
 verified: 2026-11-18
 environment: [WireGuard 1.0.20210914, Debian 12]
 project: "[[Homelab]]"

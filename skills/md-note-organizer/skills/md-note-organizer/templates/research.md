@@ -6,9 +6,11 @@ Options weighed against needs. Someone reopens a research note for one of two re
 
 Shared properties, plus:
 
+- `date`: the day the note was written.
 - `checked`: the date the facts in the note were current.
 - `status`: `open` (no pick yet, or the pick still depends on something), `decided`, or `superseded`.
 - `pick`: a quoted link to the chosen option, when there is one. While `status` is `open`, a leaning goes in the Answer section, not in `pick`.
+- `project` and `related`: when the material gives them.
 
 ## Sections, in this order
 
@@ -32,7 +34,7 @@ New findings or a refresh update the table and the Answer, move `checked`, and a
 ---
 type: research
 title: Best self-hosted password manager (2026)
-created: 2026-11-18
+date: 2026-11-18
 checked: 2026-11-18
 status: decided
 pick: "[[Vaultwarden]]"
@@ -54,6 +56,9 @@ tags: [password-managers]
 | Bitwarden apps | Yes | No |
 | Runs on a small server | Yes | Yes |
 | Price | Free | Free tier |
+
+## Open questions
+- None left after the pick.
 
 ## Revisit when
 - The Bitwarden apps stop working with Vaultwarden.
