@@ -1,0 +1,33 @@
+filters:
+  and:
+    - 'type == "project"'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Open projects
+    filters:
+      and:
+        - 'status != "done"'
+        - 'status != "cancelled"'
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - area
+      - owner
+      - target
+      - summary
+  - type: table
+    name: All projects
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - area
+      - target
+      - summary

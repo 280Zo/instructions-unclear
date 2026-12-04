@@ -1,0 +1,16 @@
+filters:
+  and:
+    - 'type == "person"'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: People
+    order:
+      - file.name
+      - role
+      - team
+      - company
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,24 @@
+{
+  "version": 5,
+  "separateMobile": false,
+  "homepages": {
+    "Main Homepage": {
+      "value": "Maps/Home.md",
+      "kind": "File",
+      "openOnStartup": false,
+      "openMode": "Replace all open notes",
+      "manualOpenMode": "Keep open notes",
+      "view": "Reading view",
+      "revertView": true,
+      "openWhenEmpty": false,
+      "openOnNewTab": false,
+      "refreshDataview": false,
+      "autoCreate": false,
+      "autoScroll": false,
+      "pin": false,
+      "commands": [],
+      "alwaysApply": false,
+      "hideReleaseNotes": false
+    }
+  }
+}

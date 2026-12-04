@@ -25,7 +25,7 @@ Context generation does not install native analysis tools or authorize target op
 
 ## default
 
-Everything in [`rulesync.jsonc`](../rulesync.jsonc), into OpenCode: all selected global rules (including `routing` and `preferences`), the `design`, `3d-modeling`, `second-opinion` and `local-model` [agents](../agents/README.md), the `security` set, restrictions for OpenCode's `build`, `plan`, `general` and `explore`, the repo-owned [`agents/security`](../agents/security/) bundle, and the selected global MCP servers/skills. That's 55 skills.
+Everything in [`rulesync.jsonc`](../rulesync.jsonc), into OpenCode: all selected global rules (including `routing` and `preferences`), the `design`, `3d-modeling`, `second-opinion` and `local-model` [agents](../agents/README.md), the `security` set, restrictions for OpenCode's `build`, `plan`, `general` and `explore`, the repo-owned [`agents/security`](../agents/security/) bundle, and the selected global MCP servers/skills. That's 56 skills.
 
 `default` also installs the design and threat-model skills, plus a switched-off ZAP connection. Each OpenCode agent loads only its own skills and tools, so these add nothing to the other agents' requests.
 
@@ -68,6 +68,7 @@ skills/eli5
 skills/frontend-slides
 skills/humanizer
 skills/md-note-organizer
+skills/obsidian-vault-setup
 skills/meeting-brief
 skills/work-item-writer
 skills/documents
@@ -89,8 +90,8 @@ What each tool gets:
 
 | Tool | Gets | Skipped |
 |---|---|---|
-| OpenCode | Rules, 7 agents, 43 skills, 4 commands, MCP servers | Nothing |
-| Copilot CLI | Rules, 7 agents, 43 skills, MCP servers (`~/.copilot/`) | Commands: Copilot CLI has none |
+| OpenCode | Rules, 7 agents, 44 skills, 4 commands, MCP servers | Nothing |
+| Copilot CLI | Rules, 7 agents, 44 skills, MCP servers (`~/.copilot/`) | Commands: Copilot CLI has none |
 | Copilot (VS Code) | Rules, agents and skills, written to the same `~/.copilot/` folder | MCP servers and commands: rulesync writes those for VS Code only inside a project, not globally |
 
 The seventh agent, `security`, comes with `agents/security`. In OpenCode it loads only its own skills; Copilot gets its instructions without that filter. The other specialist agents aren't in `work`.

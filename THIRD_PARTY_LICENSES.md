@@ -1145,6 +1145,34 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## gabrielfrimodig/obsidian-seashell
+
+Applies to `skills/obsidian-vault-setup/skills/obsidian-vault-setup/templates/work-template/.obsidian/themes/Seashell/` (`theme.css` and `manifest.json`, copied unchanged). Source: https://github.com/gabrielfrimodig/obsidian-seashell, commit 54f09be803708af16dbdf5b9de7ed8ad6ccbef8c.
+
+```text
+MIT License
+
+Copyright (c) 2026 Gabriel Frimodig
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## charlesjones-dev/ai-agent-plugins
 
 Applies to `skills/work-item-writer/`, whose Azure DevOps hierarchy and field handling draws on `plugins/ai-ado/skills/ado-work-items/SKILL.md`. No upstream text is copied. Source: https://github.com/charlesjones-dev/ai-agent-plugins (formerly claude-code-plugins-dev), commit ebeb8eeb0bd368f506aa28fb4e58d604130b8b8c, the last commit that has that file.

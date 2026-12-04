@@ -1,0 +1,49 @@
+{
+  "ruleConfigs": {
+    "consecutive-blank-lines": {
+      "enabled": true
+    },
+    "heading-blank-lines": {
+      "enabled": true
+    },
+    "trailing-spaces": {
+      "enabled": true
+    },
+    "line-break-at-document-end": {
+      "enabled": true
+    },
+    "empty-line-around-code-fences": {
+      "enabled": true
+    },
+    "empty-line-around-tables": {
+      "enabled": true
+    },
+    "empty-line-around-blockquotes": {
+      "enabled": true
+    },
+    "remove-empty-lines-between-list-markers-and-checklists": {
+      "enabled": true
+    },
+    "space-after-list-markers": {
+      "enabled": true
+    },
+    "remove-multiple-blank-lines-on-paste": {
+      "enabled": true
+    },
+    "remove-leading-or-trailing-whitespace-on-paste": {
+      "enabled": true
+    },
+    "prevent-double-checklist-indicator-on-paste": {
+      "enabled": true
+    },
+    "prevent-double-list-item-indicator-on-paste": {
+      "enabled": true
+    }
+  },
+  "lintOnSave": true,
+  "displayChanged": true,
+  "foldersToIgnore": [
+    "_system"
+  ],
+  "filesToIgnore": []
+}

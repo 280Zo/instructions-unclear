@@ -1,0 +1,119 @@
+---
+type: map
+title: Home
+date: 2026-12-01
+summary: Start page for the work vault.
+tags: [home]
+---
+
+## Start here
+- Capture a thought: Alt+C adds a line to today's daily note. Alt+D opens it.
+- [[Tasks]]: every unfinished task.
+- [[Inbox.base|Inbox]]: everything not yet processed.
+- [[Projects.base|Projects]], [[Meetings.base|Meetings]], [[People.base|People]], [[Timeline.base|Timeline]]
+- [[Admin]]: tasks that belong to no project.
+- How this vault works: [[_system/README|README]]
+
+## Needs attention
+Overdue:
+```tasks
+not done
+due before today
+path does not include _system
+sort by due
+group by filename
+```
+
+Waiting on someone:
+```tasks
+not done
+tags include #waiting
+path does not include _system
+group by filename
+```
+
+Active projects with no open task:
+```dataview
+LIST
+FROM -"_system"
+WHERE type = "project" AND status = "active" AND length(filter(file.tasks, (t) => !t.completed)) = 0
+```
+
+Finished projects not yet archived:
+```base
+filters:
+  and:
+    - file.inFolder("Projects")
+    - 'type == "project"'
+    - or:
+        - 'status == "done"'
+        - 'status == "cancelled"'
+views:
+  - type: table
+    name: Finished, not archived
+    order:
+      - file.name
+      - status
+      - updated
+```
+
+Inbox notes older than 30 days:
+```base
+formulas:
+  day: 'if(date, date, created)'
+filters:
+  and:
+    - file.inFolder("Inbox")
+    - 'formula.day'
+    - 'formula.day < today() - "30d"'
+views:
+  - type: table
+    name: Old inbox notes
+    order:
+      - file.name
+      - type
+      - formula.day
+    sort:
+      - property: formula.day
+        direction: ASC
+```
+
+## Today
+```tasks
+not done
+due today
+path does not include _system
+group by filename
+```
+
+## Areas
+```base
+filters:
+  and:
+    - 'type == "area"'
+    - 'status != "retired"'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Areas
+    order:
+      - file.name
+      - owner
+      - summary
+```
+
+## Maps of Content
+```base
+filters:
+  and:
+    - 'type == "map"'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Maps
+    order:
+      - file.name
+      - summary
+```

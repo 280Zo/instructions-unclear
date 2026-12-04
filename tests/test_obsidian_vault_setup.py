@@ -1,0 +1,434 @@
+#!/usr/bin/env python3
+import hashlib
+import importlib.util
+import io
+import json
+import shutil
+import urllib.error
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL_DIR = ROOT / "skills/obsidian-vault-setup/skills/obsidian-vault-setup"
+TEMPLATE = SKILL_DIR / "templates/work-template"
+CHECKS = SKILL_DIR / "checks/work-template"
+STORE_DIRNAME = ".obsidian"
+PLUGIN_CODE = {"main.js", "manifest.json", "styles.css"}
+
+
+class TemplateTests(unittest.TestCase):
+    def test_no_plugin_code(self):
+        plugins = TEMPLATE / STORE_DIRNAME / "plugins"
+        self.assertTrue(plugins.is_dir())
+        found = [p for p in plugins.rglob("*") if p.name in PLUGIN_CODE]
+        self.assertEqual(found, [])
+
+    def test_plugin_settings_kept(self):
+        for pid in ["hearth", "homepage", "obsidian-linter", "quickadd", "templater-obsidian"]:
+            self.assertTrue((TEMPLATE / STORE_DIRNAME / "plugins" / pid / "data.json").is_file(), pid)
+
+    def test_seashell_kept(self):
+        theme = TEMPLATE / STORE_DIRNAME / "themes/Seashell"
+        self.assertTrue((theme / "theme.css").is_file())
+        self.assertTrue((theme / "manifest.json").is_file())
+
+    def test_empty_folders_kept(self):
+        for rel in ["Inbox", "Archive", "Projects", "_system/Attachments", "Resources/Meetings",
+                    "Resources/How-tos", "Resources/Research", "Resources/Decisions", "Resources/Sessions",
+                    "Resources/People", "Resources/References"]:
+            self.assertTrue((TEMPLATE / rel / ".keep").is_file(), rel)
+
+    def test_no_old_paths(self):
+        hits = [p for base in (TEMPLATE, CHECKS) for p in base.rglob("*")
+                if p.is_file() and "~/AI/notes" in p.read_text(encoding="utf-8", errors="ignore")]
+        self.assertEqual(hits, [])
+
+    def test_no_machine_state(self):
+        self.assertEqual(list((TEMPLATE / STORE_DIRNAME).glob("workspace*.json")), [])
+
+
+def run_check(*args):
+    return subprocess.run([sys.executable, "-B", str(CHECKS / "check_vault.py"), *map(str, args)],
+                          capture_output=True, text=True)
+
+
+class CheckScriptTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="ovs-check-"))
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def make_vault(self, keep_one=False):
+        vault = self.tmp / "vault"
+        shutil.copytree(TEMPLATE, vault)
+        keeps = sorted(vault.rglob(".keep"))
+        for k in keeps[1:] if keep_one else keeps:
+            k.unlink()
+        return vault
+
+    def test_template_mode_passes_on_stored_template(self):
+        r = run_check("--template", TEMPLATE)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_vault_mode_requires_plugin_code(self):
+        r = run_check(self.make_vault())
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("main.js missing", r.stdout)
+
+    def test_vault_mode_rejects_keep_files(self):
+        r = run_check(self.make_vault(keep_one=True))
+        self.assertIn(".keep", r.stdout)
+
+    def test_no_handoff_check(self):
+        r = run_check("--template", TEMPLATE)
+        self.assertNotIn("handoff", r.stdout)
+
+
+def load_fetch():
+    spec = importlib.util.spec_from_file_location("fetch_plugins", SKILL_DIR / "scripts/fetch_plugins.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+MANIFEST_TEXT = """Test template.
+
+Minimum Obsidian version: 1.15.1
+
+## Plugins
+
+| Plugin id | Repository |
+|---|---|
+| alpha | owner/alpha-repo |
+| beta | owner/beta-repo |
+"""
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+class FakeResponse(io.BytesIO):
+    def __init__(self, data, url):
+        super().__init__(data)
+        self.url = url
+
+    def geturl(self):
+        return self.url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self.close()
+
+
+class FakeOpener:
+    """Serves a fake GitHub: url -> bytes, or an exception instance to raise."""
+
+    def __init__(self):
+        self.routes = {}
+        self.calls = []
+
+    def open(self, url, timeout=None):
+        self.calls.append(url)
+        value = self.routes.get(url)
+        if value is None:
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        if isinstance(value, Exception):
+            raise value
+        return FakeResponse(value, url)
+
+    def add_plugin(self, pid, repo, tag="1.0.0", min_app="1.0.0", styles=True, files=None, digests=None,
+                   api_tag=None, manifest_id=None):
+        files = files if files is not None else {
+            "main.js": f"// {pid}".encode(),
+            "manifest.json": json.dumps({"id": manifest_id or pid, "version": tag,
+                                         "minAppVersion": min_app}).encode(),
+            **({"styles.css": b".x{}"} if styles else {}),
+        }
+        digests = digests or {}
+        assets = []
+        for name, data in files.items():
+            url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
+            self.routes[url] = data
+            assets.append({"name": name, "browser_download_url": url,
+                           "digest": digests.get(name, f"sha256:{sha(data)}")})
+        release = json.dumps({"tag_name": api_tag or tag, "assets": assets}).encode()
+        self.routes[f"https://api.github.com/repos/{repo}/releases/latest"] = release
+        self.routes[f"https://api.github.com/repos/{repo}/releases/tags/{tag}"] = release
+        return files
+
+
+class FetchTests(unittest.TestCase):
+    def setUp(self):
+        self.fp = load_fetch()
+        self.tmp = Path(tempfile.mkdtemp(prefix="ovs-fetch-"))
+        self.addCleanup(shutil.rmtree, self.tmp)
+        mpath = self.tmp / "t.md"
+        mpath.write_text(MANIFEST_TEXT, encoding="utf-8")
+        self.manifest = self.fp.parse_manifest(mpath)
+        self.opener = FakeOpener()
+        self.out = self.tmp / "staging"
+
+    def both(self, **beta):
+        self.opener.add_plugin("alpha", "owner/alpha-repo")
+        return self.opener.add_plugin("beta", "owner/beta-repo", **beta)
+
+    def fetch(self, expect=None, allow=()):
+        expect = expect or {"alpha": "1.0.0", "beta": "1.0.0"}
+        return self.fp.fetch(self.manifest, expect, self.out, set(allow), self.opener)
+
+    def assertStopsNaming(self, pid, **kw):
+        with self.assertRaises(self.fp.SetupError) as cm:
+            self.fetch(**kw)
+        self.assertIn(pid, str(cm.exception))
+        self.assertFalse(self.out.exists())
+        self.assertEqual(sorted(p.name for p in self.tmp.iterdir()), ["t.md"])
+
+    def test_parse_manifest(self):
+        self.assertEqual(self.manifest.min_obsidian, (1, 15, 1))
+        self.assertEqual([(p.id, p.repo) for p in self.manifest.plugins],
+                         [("alpha", "owner/alpha-repo"), ("beta", "owner/beta-repo")])
+
+    def test_bad_repo_rejected(self):
+        bad = self.tmp / "bad.md"
+        bad.write_text(MANIFEST_TEXT.replace("owner/beta-repo", "a/b;rm"), encoding="utf-8")
+        with self.assertRaises(self.fp.SetupError):
+            self.fp.parse_manifest(bad)
+
+    def test_plan_lists_versions_and_digests(self):
+        self.both(digests={"styles.css": None})
+        rows = self.fp.plan(self.manifest, self.opener)
+        self.assertIn(("beta", "owner/beta-repo", "1.0.0", "styles.css", "no digest"), rows)
+        self.assertEqual(len(rows), 6)
+        self.assertFalse(any("/download/" in c for c in self.opener.calls))
+
+    def test_digest_match_installs(self):
+        files = self.both()
+        rows = self.fetch()
+        self.assertIn(("beta", "1.0.0", "main.js", sha(files["main.js"])), rows)
+        self.assertEqual((self.out / "beta/main.js").read_bytes(), files["main.js"])
+
+    def test_one_changed_byte_stops(self):
+        self.opener.add_plugin("alpha", "owner/alpha-repo")
+        self.opener.add_plugin("beta", "owner/beta-repo", digests={"main.js": "sha256:" + "0" * 64})
+        self.assertStopsNaming("beta")
+
+    def test_missing_digest_stops(self):
+        self.both(digests={"main.js": None})
+        self.assertStopsNaming("beta")
+
+    def test_allow_no_digest(self):
+        self.both(digests={"main.js": None})
+        self.fetch(allow=["beta"])
+        self.assertTrue((self.out / "beta/main.js").is_file())
+
+    def test_wrong_manifest_id_stops(self):
+        self.both(manifest_id="gamma")
+        self.assertStopsNaming("beta")
+
+    def test_min_app_version_too_high_stops(self):
+        self.both(min_app="1.16.0")
+        self.assertStopsNaming("beta")
+
+    def test_unapproved_tag_refused(self):
+        self.both(api_tag="1.0.1")
+        self.assertStopsNaming("beta")
+
+    def test_expect_must_cover_all_plugins(self):
+        self.both()
+        with self.assertRaises(self.fp.SetupError):
+            self.fetch(expect={"alpha": "1.0.0"})
+        self.assertFalse(self.out.exists())
+
+    def test_styles_optional(self):
+        self.both(styles=False)
+        self.fetch()
+        self.assertFalse((self.out / "beta/styles.css").exists())
+
+    def test_missing_main_js_refused(self):
+        self.both(files={"manifest.json": json.dumps({"id": "beta", "minAppVersion": "1.0.0"}).encode()})
+        self.assertStopsNaming("beta")
+
+    def test_network_error_leaves_nothing(self):
+        self.both()
+        self.opener.routes["https://github.com/owner/beta-repo/releases/download/1.0.0/main.js"] = \
+            urllib.error.URLError("rate limited")
+        self.assertStopsNaming("beta")
+
+    def test_oversize_asset_refused(self):
+        self.both()
+        self.fp.MAX_BYTES = 4
+        self.assertStopsNaming("alpha")
+
+    def test_redirect_to_other_host_refused(self):
+        self.assertTrue(self.fp.allowed_url("https://release-assets.githubusercontent.com/x"))
+        self.assertTrue(self.fp.allowed_url("https://api.github.com/repos/o/r/releases/latest"))
+        self.assertFalse(self.fp.allowed_url("https://evil.example/main.js"))
+        self.assertFalse(self.fp.allowed_url("http://github.com/o/r"))
+        self.assertFalse(self.fp.allowed_url("https://github.com.evil.example/x"))
+
+    def test_out_must_not_exist(self):
+        self.both()
+        self.out.mkdir()
+        with self.assertRaises(self.fp.SetupError):
+            self.fetch()
+
+    def with_known(self, rows):
+        text = MANIFEST_TEXT + "\n## Known hashes\n\n| Plugin id | Tag | File | SHA-256 |\n|---|---|---|---|\n"
+        text += "".join(f"| {p} | {t} | {f} | {h} |\n" for p, t, f, h in rows)
+        path = self.tmp / "known.md"
+        path.write_text(text, encoding="utf-8")
+        self.manifest = self.fp.parse_manifest(path)
+        path.unlink()
+
+    def test_parse_known_hashes(self):
+        self.with_known([("beta", "1.0.0", "main.js", "a" * 64)])
+        self.assertEqual(self.manifest.known, {("beta", "1.0.0", "main.js"): "a" * 64})
+
+    def test_bad_known_hash_rejected(self):
+        with self.assertRaises(self.fp.SetupError):
+            self.with_known([("beta", "1.0.0", "main.js", "xyz")])
+
+    def test_known_hash_used_when_no_digest(self):
+        files = self.both(digests={n: None for n in ("main.js", "manifest.json", "styles.css")})
+        self.with_known([("beta", "1.0.0", n, sha(d)) for n, d in files.items()])
+        self.fetch()
+        self.assertEqual((self.out / "beta/main.js").read_bytes(), files["main.js"])
+
+    def test_known_hash_mismatch_stops(self):
+        files = self.both(digests={n: None for n in ("main.js", "manifest.json", "styles.css")})
+        self.with_known([("beta", "1.0.0", n, "0" * 64) for n in files])
+        self.assertStopsNaming("beta")
+
+    def test_known_hash_for_other_tag_not_used(self):
+        files = self.both(digests={n: None for n in ("main.js", "manifest.json", "styles.css")})
+        self.with_known([("beta", "0.9.0", n, sha(d)) for n, d in files.items()])
+        self.assertStopsNaming("beta")
+
+    def test_known_hash_must_agree_with_digest(self):
+        self.both()
+        self.with_known([("beta", "1.0.0", "main.js", "0" * 64)])
+        self.assertStopsNaming("beta")
+
+    def test_plan_shows_known_hash(self):
+        files = self.both(digests={"main.js": None})
+        self.with_known([("beta", "1.0.0", "main.js", sha(files["main.js"]))])
+        rows = self.fp.plan(self.manifest, self.opener)
+        self.assertIn(("beta", "owner/beta-repo", "1.0.0", "main.js", "known hash"), rows)
+
+    def test_incomplete_read_stops(self):
+        import http.client
+        self.both()
+        self.opener.routes["https://github.com/owner/beta-repo/releases/download/1.0.0/main.js"] = \
+            http.client.IncompleteRead(b"par")
+        self.assertStopsNaming("beta")
+
+    def test_release_data_not_an_object_stops(self):
+        self.both()
+        self.opener.routes["https://api.github.com/repos/owner/beta-repo/releases/tags/1.0.0"] = b"[1, 2]"
+        self.assertStopsNaming("beta")
+
+    def test_release_data_not_utf8_stops(self):
+        self.both()
+        self.opener.routes["https://api.github.com/repos/owner/beta-repo/releases/tags/1.0.0"] = b"\xff\xfe\xfa"
+        self.assertStopsNaming("beta")
+
+    def test_plugin_manifest_not_an_object_stops(self):
+        main = b"// beta"
+        self.opener.add_plugin("alpha", "owner/alpha-repo")
+        self.opener.add_plugin("beta", "owner/beta-repo", files={"main.js": main, "manifest.json": b"[]"})
+        self.assertStopsNaming("beta")
+
+    def test_out_parent_missing_stops(self):
+        self.both()
+        self.out = self.tmp / "missing" / "staging"
+        with self.assertRaises(self.fp.SetupError):
+            self.fetch()
+
+    def test_duplicate_plugin_id_rejected(self):
+        dup = self.tmp / "dup.md"
+        dup.write_text(MANIFEST_TEXT + "| alpha | owner/other |\n", encoding="utf-8")
+        with self.assertRaises(self.fp.SetupError):
+            self.fp.parse_manifest(dup)
+
+    def test_install_moves_files(self):
+        files = self.both()
+        self.fetch()
+        vault = self.tmp / "vault"
+        (vault / ".obsidian/plugins/beta").mkdir(parents=True)
+        (vault / ".obsidian/plugins/beta/data.json").write_text("{}", encoding="utf-8")
+        self.fp.install(self.out, vault)
+        self.assertEqual((vault / ".obsidian/plugins/beta/main.js").read_bytes(), files["main.js"])
+        self.assertTrue((vault / ".obsidian/plugins/beta/data.json").is_file())
+
+    def test_install_refuses_existing_main_js(self):
+        self.both()
+        self.fetch()
+        vault = self.tmp / "vault"
+        (vault / ".obsidian/plugins/alpha").mkdir(parents=True)
+        (vault / ".obsidian/plugins/alpha/main.js").write_text("old", encoding="utf-8")
+        with self.assertRaises(self.fp.SetupError) as cm:
+            self.fp.install(self.out, vault)
+        self.assertIn("alpha", str(cm.exception))
+        self.assertEqual((vault / ".obsidian/plugins/alpha/main.js").read_text(encoding="utf-8"), "old")
+
+
+WORK_PLUGINS = {
+    "obsidian-tasks-plugin": "obsidian-tasks-group/obsidian-tasks", "dataview": "blacksmithgu/obsidian-dataview",
+    "templater-obsidian": "SilentVoid13/Templater", "quickadd": "chhoumann/quickadd", "hearth": "ondreu/Hearth",
+    "homepage": "mirnovov/obsidian-homepage", "omnisearch": "scambier/obsidian-omnisearch",
+    "editing-toolbar": "PKM-er/obsidian-editing-toolbar", "obsidian-linter": "platers/obsidian-linter",
+    "remotely-save": "remotely-save/remotely-save",
+}
+
+
+class ManifestTests(unittest.TestCase):
+    def test_every_template_has_manifest(self):
+        templates = [d for d in (SKILL_DIR / "templates").iterdir() if d.is_dir() and d.name.endswith("-template")]
+        self.assertTrue(templates)
+        for d in templates:
+            self.assertTrue(d.with_name(d.name + ".md").is_file(), d.name)
+
+    def test_manifest_parses(self):
+        m = load_fetch().parse_manifest(SKILL_DIR / "templates/work-template.md")
+        self.assertEqual(m.min_obsidian, (1, 15, 1))
+        self.assertEqual({p.id: p.repo for p in m.plugins}, WORK_PLUGINS)
+
+    def test_manifest_known_hashes(self):
+        m = load_fetch().parse_manifest(SKILL_DIR / "templates/work-template.md")
+        self.assertEqual(m.known[("dataview", "0.5.70", "main.js")],
+                         "6bb1cf7010afad830e73575fca0e2bfbd3279c562e3d9d24f2d2f45161eb7d00")
+        self.assertEqual(m.known[("remotely-save", "0.5.25", "main.js")],
+                         "b3afbd27f15188b9784618c958607869baa434dc0abcf072774f99362c11fa04")
+        self.assertEqual(len(m.known), 6)
+
+    def test_manifest_plugins_match_vault(self):
+        enabled = json.loads((TEMPLATE / ".obsidian/community-plugins.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(enabled), set(WORK_PLUGINS))
+
+    def test_manifest_sections(self):
+        text = (SKILL_DIR / "templates/work-template.md").read_text(encoding="utf-8")
+        for heading in ["## Plugins", "## Check", "## In-app steps", "## Manual checklist"]:
+            self.assertIn(heading, text)
+        self.assertIn("checks/work-template/check_vault.py", text)
+        self.assertIn("checks/work-template/manual-checklist.md", text)
+
+
+class SkillTextTests(unittest.TestCase):
+    def test_copy_works_into_existing_empty_folder(self):
+        skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("cp -a templates/<name>-template/. <destination>", skill)
+        self.assertNotIn("cp -a templates/<name>-template <destination>", skill)
+        self.assertIn("absolute", skill)
+
+    def test_docs_mention_known_hashes(self):
+        for path in [SKILL_DIR / "SKILL.md", ROOT / "README.md", TEMPLATE / "_system/README.md"]:
+            self.assertIn("known hash", path.read_text(encoding="utf-8"), path)
+
+
+if __name__ == "__main__":
+    unittest.main()

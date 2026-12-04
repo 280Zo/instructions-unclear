@@ -1,0 +1,20 @@
+filters:
+  and:
+    - not:
+        - file.inFolder("_system")
+    - or:
+        - file.hasProperty("date")
+        - file.hasProperty("created")
+formulas:
+  day: 'if(date, date, created)'
+views:
+  - type: table
+    name: Timeline
+    groupBy:
+      property: formula.day
+      direction: DESC
+    order:
+      - file.name
+      - type
+      - project
+      - summary

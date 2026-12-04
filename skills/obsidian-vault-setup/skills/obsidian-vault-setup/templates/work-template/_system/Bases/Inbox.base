@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("Inbox")
+formulas:
+  day: 'if(date, date, created)'
+views:
+  - type: table
+    name: Inbox
+    order:
+      - file.name
+      - type
+      - formula.day
+      - status
+    sort:
+      - property: formula.day
+        direction: ASC

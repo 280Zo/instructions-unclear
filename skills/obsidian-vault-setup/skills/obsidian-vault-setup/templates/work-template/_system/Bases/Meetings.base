@@ -1,0 +1,17 @@
+filters:
+  and:
+    - 'type == "meeting"'
+    - not:
+        - file.inFolder("_system")
+views:
+  - type: table
+    name: Meetings
+    order:
+      - file.name
+      - date
+      - kind
+      - project
+      - summary
+    sort:
+      - property: date
+        direction: DESC
