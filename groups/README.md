@@ -61,6 +61,7 @@ rules/preferences                    mcp-servers/pmb
 rules/shell-preamble-reminder        mcp-servers/presenton
 skills/anthropic-design              mcp-servers/zap
 skills/diagram-design                mcp-servers/podman
+skills/archify
 skills/anatomy
 skills/docker
 skills/docker-sandboxes-agent
@@ -90,8 +91,8 @@ What each tool gets:
 
 | Tool | Gets | Skipped |
 |---|---|---|
-| OpenCode | Rules, 7 agents, 44 skills, 4 commands, MCP servers | Nothing |
-| Copilot CLI | Rules, 7 agents, 44 skills, MCP servers (`~/.copilot/`) | Commands: Copilot CLI has none |
+| OpenCode | Rules, 7 agents, 46 skills, 4 commands, MCP servers | Nothing |
+| Copilot CLI | Rules, 7 agents, 46 skills, MCP servers (`~/.copilot/`) | Commands: Copilot CLI has none |
 | Copilot (VS Code) | Rules, agents and skills, written to the same `~/.copilot/` folder | MCP servers and commands: rulesync writes those for VS Code only inside a project, not globally |
 
 The seventh agent, `security`, comes with `agents/security`. In OpenCode it loads only its own skills; Copilot gets its instructions without that filter. The other specialist agents aren't in `work`.

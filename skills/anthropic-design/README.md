@@ -47,7 +47,7 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The upstream comm
 ## For agents: routing and updates
 
 - Roles in [`rules/routing`](../../rules/routing/rules/routing.md): "**One shared look** across several visual outputs: `theme-factory`. Its theme replaces each renderer's default palette and fonts." and "**UI and frontend design**: `frontend-design`."
-- Neither skill renders pages, diagrams or decks: those stay with `visual-explainer`, `diagram-design`, `frontend-slides`, `documents` or Presenton. `theme-factory` only supplies the look they use.
+- Neither skill renders pages, diagrams or decks: those stay with `visual-explainer`, `archify`, `diagram-design`, `frontend-slides`, `documents` or Presenton. `theme-factory` only supplies the look they use.
 - The routing rule settles one conflict here: when a theme and a renderer's own style advice disagree on colours or fonts, the theme wins.
 - Why: `theme-factory` lists slides, documents, reports and pages, which other skills also claim, so the rule limits it to the theme.
 - On upstream updates, don't edit Anthropic's skill text to change routing, and don't add a per-skill routing rule back to this folder.

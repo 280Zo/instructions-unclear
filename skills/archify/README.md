@@ -1,10 +1,10 @@
 # archify
 
-Two skills from [Archify](https://github.com/tt-a1i/archify). `archify` turns a description, a Mermaid draft or a repository into a checked, interactive diagram saved as one standalone HTML file: architecture, workflow, sequence, data flow, lifecycle, ERD, class, tree, timeline or waterfall. It can also answer a question as a one-page explainer, add a guided story with 1080p video export, and run Code Analysis on a repository (dependency cycles, coupling, hotspots). `archify-pr` explains a branch, diff or pull request with change-marked diagrams. Included in `default`.
+Two skills from [Archify](https://github.com/tt-a1i/archify). `archify` turns a description, a Mermaid draft or a repository into a checked, interactive diagram saved as one standalone HTML file: architecture, workflow, sequence, data flow, lifecycle, ERD, class, tree, timeline or waterfall. It can also answer a question as a one-page explainer, add a guided story with 1080p video export, and run Code Analysis on a repository (dependency cycles, coupling, hotspots). `archify-pr` explains a branch, diff or pull request with change-marked diagrams. Included in `default` and `work`.
 
 ## Install
 
-The [`default`](../../groups/README.md#default) group installs both skills into your home folder. To install them alone into a folder, from the repo root:
+The [`default`](../../groups/README.md#default) and [`work`](../../groups/README.md#work) groups install both skills into your home folder. To install them alone into a folder, from the repo root:
 
 ```bash
 mkdir -p ~/AI/archify
@@ -15,7 +15,7 @@ Never add `--global` to that folder-scoped command. Install the two skills toget
 
 ### What it needs
 
-- Node.js 18 or newer. Nothing is installed inside the skill folders; upstream's `package.json` lists only development dependencies.
+- Node.js 18 or newer. No `npm install` is needed: the Code Analysis dependencies ship inside the folder, and upstream's `package.json` lists only development dependencies.
 - To check the setup, run `node <skills folder>/archify/bin/archify.mjs doctor`. In OpenCode the skills folder is `~/.config/opencode/skills`.
 
 ## Use and boundaries
@@ -30,7 +30,7 @@ Ask for a diagram ("use archify to diagram a web request through the API, Redis 
 
 ## For agents: install, remove and update
 
-To install, use the `default` group or the folder command above. Check that Node.js 18 or newer is on `PATH`; don't install it without the user's approval and the package-management skill. To verify, start a new session in the install location, check that `archify` and `archify-pr` are listed, and run `node <skills folder>/archify/bin/archify.mjs doctor`. Don't generate a diagram as a test.
+To install, use the `default` or `work` group, or the folder command above. Check that Node.js 18 or newer is on `PATH`; don't install it without the user's approval and the package-management skill. To verify, start a new session in the install location, check that `archify` and `archify-pr` are listed, and run `node <skills folder>/archify/bin/archify.mjs doctor`. Don't generate a diagram as a test.
 
 Use one installer per destination. Upstream's own installer (`npx skills add https://archify.si --skill archify --skill archify-pr ...`) writes the same two folders, and for some tools it writes to `~/.agents/skills`, which rulesync also writes for Codex. Don't run it on top of this copy; if it already installed these names, find out which installer owns each copy before deleting anything.
 
