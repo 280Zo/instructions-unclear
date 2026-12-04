@@ -12,6 +12,8 @@ opencode:
     - {action: "skill", resource: "academic-plotting", effect: allow}
     - {action: "skill", resource: "accelerate", effect: allow}
     - {action: "skill", resource: "anatomy", effect: allow}
+    - {action: "skill", resource: "archify", effect: allow}
+    - {action: "skill", resource: "archify-pr", effect: allow}
     - {action: "skill", resource: "audiocraft", effect: allow}
     - {action: "skill", resource: "autogpt", effect: allow}
     - {action: "skill", resource: "awq", effect: allow}

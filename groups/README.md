@@ -25,7 +25,7 @@ Context generation does not install native analysis tools or authorize target op
 
 ## default
 
-Everything in [`rulesync.jsonc`](../rulesync.jsonc), into OpenCode: all selected global rules (including `routing` and `preferences`), the `design`, `3d-modeling`, `second-opinion` and `local-model` [agents](../agents/README.md), the `security` set, restrictions for OpenCode's `build`, `plan`, `general` and `explore`, the repo-owned [`agents/security`](../agents/security/) bundle, and the selected global MCP servers/skills. That's 56 skills.
+Everything in [`rulesync.jsonc`](../rulesync.jsonc), into OpenCode: all selected global rules (including `routing` and `preferences`), the `design`, `3d-modeling`, `second-opinion` and `local-model` [agents](../agents/README.md), the `security` set, restrictions for OpenCode's `build`, `plan`, `general` and `explore`, the repo-owned [`agents/security`](../agents/security/) bundle, and the selected global MCP servers/skills. That's 58 skills.
 
 `default` also installs the design and threat-model skills, plus a switched-off ZAP connection. Each OpenCode agent loads only its own skills and tools, so these add nothing to the other agents' requests.
 

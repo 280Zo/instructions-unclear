@@ -26,6 +26,8 @@ class RuleTests(unittest.TestCase):
             "documents",
             "diagram-design",
             "visual-explainer",
+            "archify",
+            "archify-pr",
             "theme-factory",
             "humanizer",
             "security-threat-model",
@@ -35,6 +37,23 @@ class RuleTests(unittest.TestCase):
             self.assertIn(skill, text)
         for path in OLD_ROUTING_RULES:
             self.assertFalse((ROOT / path).exists(), path)
+
+    def test_visual_overlap_asks_the_user(self):
+        # archify, diagram-design and visual-explainer can all draw a
+        # diagram; the rule makes the agent ask instead of picking silently.
+        text = rule_text("routing")
+        lines = text.splitlines()
+        diagram = next(l for l in lines if l.startswith("* **Diagram"))
+        for name in ["`archify`", "`diagram-design`", "`visual-explainer`", "ask", "named"]:
+            self.assertIn(name, diagram)
+        # archify also makes one-page explainers, and visual-explainer also
+        # reviews diffs, so those jobs ask too.
+        page = next(l for l in lines if l.startswith("* **Page"))
+        for name in ["`visual-explainer`", "`archify`", "ask"]:
+            self.assertIn(name, page)
+        pr = next(l for l in lines if l.startswith("* **Pull request"))
+        for name in ["`archify-pr`", "`visual-explainer`", "ask"]:
+            self.assertIn(name, pr)
 
     def test_folder_only_routing_lives_with_its_collection(self):
         # Routing for folder-only collections installs with

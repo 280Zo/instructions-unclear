@@ -40,8 +40,8 @@ To update, follow [Check for updates](../../AGENTS.md#check-for-updates). The ve
 
 ## For agents: routing and updates
 
-- Role in [`rules/routing`](../../rules/routing/rules/routing.md): "**Page** (explanation, plan, review or comparison shown as a page): `visual-explainer`", including a page built around figures, with the figures drawn by `diagram-design`.
-- It does not own standalone diagrams (`diagram-design`), browser decks (`frontend-slides`), editable `.pptx` (`documents` or Presenton), a shared theme (`theme-factory`), an explanation drawn as an invented physical machine (`anatomy`) or audio. Its slides are used "only as part of a page it is already making".
+- Role in [`rules/routing`](../../rules/routing/rules/routing.md): the owner of full report pages on the "**Page**" line. `archify` also makes one-page explainers, so when both fit the agent asks the user which to use. It is also one of three skills on the "**Diagram**, chart or interactive visual" line, with `archify` and `diagram-design`, and shares the "**Pull request or branch walkthrough**" line with `archify-pr`; on both, the agent asks the user when two or more fit.
+- It doesn't own diagrams alone (see the Diagram line), browser decks (`frontend-slides`), editable `.pptx` (`documents` or Presenton), a shared theme (`theme-factory`), an explanation drawn as an invented physical machine (`anatomy`) or audio. Its slides are used "only as part of a page it is already making".
 - Why: This skill overlapped the most: diagrams with `diagram-design`, slides with `frontend-slides`, `documents` and Presenton, and its narration features with `speech`/`transcribe`.
 - `report` and `eli5` delegate page rendering here, so changes to its workflow (such as the 0.14.0 `kit/render.mjs` step) can affect them.
 - When a `theme-factory` theme is in use, it replaces this skill's default palette and fonts.

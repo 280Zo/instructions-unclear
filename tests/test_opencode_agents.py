@@ -119,6 +119,10 @@ class AgentTests(unittest.TestCase):
         design, _ = frontmatter(agent_file("design"))
         self.assertIn('resource: "typography", effect: allow', design)
         self.assertNotIn('resource: "resume-tailor"', design)
+        for skill in ["archify", "archify-pr"]:
+            self.assertIn(f'resource: "{skill}", effect: allow', design)
+            for name in BUILTINS:
+                self.assertNotIn(f'resource: "{skill}", effect: deny', frontmatter(agent_file(name))[0], name)
         modeling, _ = frontmatter(agent_file("3d-modeling"))
         self.assertNotIn('"freecad_*"', modeling)
         self.assertIn('{action: "zap_*", resource: "*", effect: deny}', modeling)

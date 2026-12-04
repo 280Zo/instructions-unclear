@@ -48,7 +48,7 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The pinned commit
 
 ## For agents: routing and updates
 
-- Role in [`rules/routing`](../../rules/routing/rules/routing.md): "**Explanation as a physical object**: `anatomy`". Its description is broad and also claims explanatory diagrams and SVGs that show how a system works, so the routing line keeps diagrams of the system itself with `diagram-design` and explanation pages with `visual-explainer`. Use `anatomy` when the user wants the idea shown as an invented machine, or asks for an isometric, interactive or "premium" technical figure.
+- Role in [`rules/routing`](../../rules/routing/rules/routing.md): "**Explanation as a physical object**: `anatomy`". Its description is broad and also claims explanatory diagrams and SVGs that show how a system works, so the routing line sends diagrams of the system itself to the Diagram line (`archify`, `diagram-design` or `visual-explainer`, asking the user when several fit) and explanation pages to `visual-explainer`. Use `anatomy` when the user wants the idea shown as an invented machine, or asks for an isometric, interactive or "premium" technical figure.
 - Don't edit the upstream text to change routing.
 - After a refresh, re-read the description. If it claims more jobs another item owns, update `rules/routing` and this section in the same change and tell the user.
 

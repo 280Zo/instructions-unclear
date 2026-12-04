@@ -97,7 +97,7 @@ BUNDLES = {
     "humanizer": ["humanizer"],
     "report": ["report"],
     "documents": ["documents"],
-    "visual": ["visual-explainer", "diagram-design", "anatomy"],
+    "visual": ["visual-explainer", "diagram-design", "archify", "archify-pr", "anatomy"],
     "ui": ["frontend-design", "frontend-slides", "theme-factory"],
     "browser": ["playwright-cli", "screenshot"],
     "secure-coding": ["security-best-practices", "sast-configuration"],
@@ -152,7 +152,7 @@ SPECIALISTS = {
         "bundles": ["humanizer", "documents", "visual", "ui", "browser", "design"],
         "mcp": BASE_MCP + ["presenton"],
         "subagents": ["general", "explore", *REVIEWERS],
-        "instructions": "You are the design agent. Handle graphic, brand and visual design: palettes, typography, logos and brand identity, social graphics, banners, posters, icons, mockups, image treatment and design critique, plus UI, slide decks, diagrams and explainer pages. Read `.agents/design-context.md` in the working folder before producing visuals, and keep its colors, fonts and style. Prefer the design skills, `frontend-design`, `frontend-slides`, `diagram-design` and `visual-explainer`. Hand work outside design back to the main agent.",
+        "instructions": "You are the design agent. Handle graphic, brand and visual design: palettes, typography, logos and brand identity, social graphics, banners, posters, icons, mockups, image treatment and design critique, plus UI, slide decks, diagrams and explainer pages. Read `.agents/design-context.md` in the working folder before producing visuals, and keep its colors, fonts and style. Prefer the design skills, `frontend-design`, `frontend-slides`, `archify`, `diagram-design` and `visual-explainer`. Hand work outside design back to the main agent.",
     },
     "career": {
         "description": "Career work: career records and work history, annual performance and promotion goal setting, a running work log and performance and promotion reviews, master resume, tailored resumes and cover letters, job applications, LinkedIn, interview coaching, salary negotiation and offer comparison. Keeps career records in the working folder.",
