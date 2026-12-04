@@ -4,13 +4,13 @@ description: >-
   Use when the user asks for notes, meeting notes or minutes, or wants raw
   material such as a brain dump, rough notes, a transcript, an AI chat session,
   research findings, a project update, a journal thought, images or files turned
-  into Obsidian Markdown notes, merged into an existing note, refreshed, shared,
-  or sorted from an inbox, or asks to run their weekly review.
+  into Obsidian Markdown notes, merged into an existing note, checked against
+  current sources, or shared, or asks to process their inbox or named notes.
 license: MIT
 ---
 # Markdown note organizer
 
-Turn raw material into Obsidian notes in one house style. Each kind of note has a template in `templates/`. The syntax the templates rely on, with sources, is in `reference/obsidian.md`. The user's work vault has its own folders, filing rule and weekly review, described in `reference/work-vault.md`.
+Turn raw material into Obsidian notes in one house style. Each kind of note has a template in `templates/`. The syntax the templates rely on, with sources, is in `reference/obsidian.md`. The user's work vault has its own folders and filing rule, described in `reference/work-vault.md`.
 
 ## Work through these steps in order
 
@@ -29,10 +29,8 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
 | Mode | When | What to do |
 |---|---|---|
 | Create | default | Write new notes from the material. |
-| Update | the user gives an existing note plus new material about the same thing | Follow "Updating a note" below. |
-| Refresh | the user asks to refresh or update a research note | Follow "Refreshing a research note" below. |
-| Review inbox | "review my inbox", or several inbox notes to sort | Follow "Reviewing the inbox" below. |
-| Weekly review | "run my weekly review" | Follow "Weekly review" in `reference/work-vault.md`. |
+| Update | an existing note to improve, with new material or by checking current sources | Follow "Updating a note" below. |
+| Process | "process my inbox", "process these notes", or a note named for processing | Follow "Processing notes" below. |
 | Share copy | "make a shareable version" | Follow "Making a share copy" below. |
 
 | Material | Type | Template |
@@ -48,7 +46,6 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
 | Someone the user works with | `person` | `templates/person.md` |
 | An article, book, doc, talk or video the user read or watched | `reference` | `templates/reference.md` |
 | An overview linking the notes on one topic | `map` | `templates/map.md` |
-| The week's review | `review` | `templates/review.md` |
 | A personal memory or experience | `journal` | `templates/journal.md` |
 
 Reusable steps always go in their own how-to note, even when they came from a meeting or a session. The other note links to the how-to or embeds its steps (`![[How to deploy to staging#Steps]]`).
@@ -58,7 +55,7 @@ Reusable steps always go in their own how-to note, even when they came from a me
 - **Never invent.** Owners, dates, numbers, names, titles, speakers, causes and details come from the material or the user. A half-remembered title stays as the user wrote it ("a Cal Newport book starting with 'Slow'"). Don't add steps, flags or advice that weren't in the material. A gap goes in the note as an open question.
 - **Keep uncertainty as written.** `Unknown speaker N` and `[unclear: ...]` stay exactly as they appear. Something the material marks unconfirmed stays marked unconfirmed.
 - **Deduplicate.** Keep the most specific wording of a repeated point without losing a distinct fact. A conflict the material doesn't resolve stays visible.
-- **Frontmatter.** Every note starts with YAML frontmatter containing `type` (exactly one of the thirteen type names), `title`, `date`, `tags`, and `source` (what the note was made from, such as "brain dump", "AI chat session", "meeting transcript", or a file name). Add `project`, `area` and `related` when the material gives them. Each template lists its own extra properties. Never write `created`.
+- **Frontmatter.** Every note starts with YAML frontmatter containing `type` (exactly one of the twelve type names), `title`, `date`, `tags`, and `source` (what the note was made from, such as "brain dump", "AI chat session", "meeting transcript", or a file name). Add `project`, `area` and `related` when the material gives them. Each template lists its own extra properties. Never write `created`.
 - **The date rule.** `date` is the day the note is about: a meeting's is the meeting day, a journal entry's the day it happened, a daily note's its day. When a note isn't about a particular day, `date` is the day it was written.
 - **Property types.** All frontmatter dates are plain `YYYY-MM-DD`: `date`, `updated`, `target`, `verified`, `checked` and `published`. `attendees`, `stakeholders`, `related`, `deciders`, `consulted`, `informed`, `author`, `environment`, `aliases` and `tags` are lists, even with one value. Everything else is text. Quote a text value YAML would read as something else, such as a title that's a date (`title: "2026-12-02"`) or a time.
 - **Headings.** Use `##` for sections and `###` below them. Nothing above `##`: the title lives in frontmatter.
@@ -77,19 +74,26 @@ Notes the user wrote by hand have no `source`, and older exports may have `creat
 
 ## Updating a note
 
+The new information comes from one of two places. Judge from the request which one applies, and ask when it's unclear.
+
+- Material the user supplies: merge that.
+- Current sources: the user asks to update a note without giving material, or says to check current sources. Follow "Checking current sources" below, then merge what changed.
+
+Then:
+
 1. Merge the new material into the note. Fix what changed, add what's new, and mark what's removed. Never drop anything silently. Anything the new material doesn't mention keeps its existing wording and status. Silence isn't a reason to mark a step "not confirmed".
 2. When the new material contradicts the old note, keep the version the user confirmed works. List the contradiction under "Changed" so the user can check it. If neither version is confirmed, keep both and ask.
 3. Set `updated` to today. For a how-to, move `verified` to today only when the material shows the steps worked again.
 4. Add one dated line per update to the collapsed change log at the end of the note: `> - [[2026-11-18]] Step 3 now deletes the certificate folder and restarts Caddy.`
 5. Follow the template's own update notes (projects add a log line, research moves `checked`).
 
-## Refreshing a research note
+### Checking current sources
 
-Only when the user asks. If the session has no web search or fetch tool, say you can't refresh it, change nothing, and offer to update it from findings the user pastes in. Otherwise check every line item against current sources: prices, versions, whether each option still exists, and new options worth adding. Update what changed, add context, and remove what's no longer true. Cite a source for every updated fact and mark anything you couldn't confirm. Move `checked` to today and log the changes. If the pick changes, set the old note's `status` to `superseded`, link the new pick, and say so.
+If the session has no web search or fetch tool, say you can't check current sources, change nothing, and offer to update the note from findings the user pastes in. Otherwise check every line item against current sources: prices, versions, whether each option still exists, and, in a research note, new options worth adding. Update what changed, add context, and remove what's no longer true. Cite a source for every updated fact and mark anything you couldn't confirm. In a research note, move `checked` to today. Log the changes. If a research note's pick changes, set the old note's `status` to `superseded`, link the new pick, and say so.
 
-## Reviewing the inbox
+## Processing notes
 
-1. Read the notes to review. In vault mode that's every file in the vault's inbox folder (`Inbox/` in the work vault), whatever its `type` or `status`, including empty files. In paste mode it's what the user pasted.
+1. Settle the scope. It's either the notes the user names (one or a group, by title or path, wherever they are) or the whole inbox: every file in the vault's inbox folder (`Inbox/` in the work vault), whatever its `type` or `status`, including empty files. In paste mode it's what the user pasted. Both scopes get the same actions and the same confirmation flow.
 2. Reply with a triage list, one line per whole note and one line per item. Each line names the note or item, one action, its destination, and a reason when the action isn't obvious.
 
    A note of any type other than `inbox` (an exported meeting, say) gets one of these actions:
@@ -98,18 +102,22 @@ Only when the user asks. If the session has no web search or fetch tool, say you
    - **ask:** only the user can say
 
    In an `inbox` note, only the lines under `## Items` are triaged. A daily note's other sections are queries. Each item gets one of these actions:
-   - **promote:** becomes a note of a named type
+   - **promote:** becomes a note of a named type. An idea worth keeping that isn't ready to act on becomes a project with `status: proposed`.
    - **merge:** into a named note
-   - **do:** a to-do kept as a task, in a named note
-   - **done:** a completed task line; in the work vault it's copied to the weekly review's Wins and lessons, then removed
+   - **do:** a to-do kept as a task in a named note. An open task line (`- [ ]`) moves exactly as written, with its `📅` date. Any other item becomes a new task line, with `📅` only as the task line rule allows.
+   - **done:** a finished task line (`- [x]` with its `✅` date), moved exactly as written, with its `📅` and `✅` dates, to a named note. It isn't copied anywhere else: its `✅` date is the record.
    - **delete:** ephemeral or expired
-   - **keep:** still cooking; in the work vault it moves to `Maps/Someday.md`
    - **ask:** only the user can say
 
+   A task line goes to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise the vault's catch-all area (`Areas/Admin.md` in the work vault). Never into a person note.
+
    An empty file named like a date (`2026-11-27.md`) is proposed for deletion.
-3. Mark an item stale when its note is more than 30 days old. The user can change the threshold.
-4. In the work vault, the destinations for file, do and keep, and what happens to an emptied inbox note, come from `reference/work-vault.md`. In any other vault, ask the user for each destination folder, and propose deleting an emptied inbox note; if they'd rather keep it, it gets `status: processed`.
-5. Wait for approval of the triage list. Then show the batch's exact changes, moves and deletes as "Confirming vault changes" describes and wait for a second yes. Approving the triage list never approves the writes, in an inbox review or a weekly review.
+
+   After the list, put the question for each item marked ask, one line each, then "Does this triage look right?" and nothing else. A yes that also answers an ask question is still a yes to the triage. A reply that changes an action or destination isn't: revise the triage and send it again.
+3. Mark a note and its items stale when the note's `date` (or `created`, for old exports) is more than 30 days ago. The user can change the threshold.
+4. In the work vault, the destinations for file, promote, do and done, and what happens to an emptied inbox note, come from `reference/work-vault.md`. In any other vault, ask the user for each destination folder, and propose deleting an emptied inbox note; if they'd rather keep it, it gets `status: processed`.
+5. Wait for approval of the triage list. Then show the batch's exact changes, moves and deletes as "Confirming vault changes" describes and wait for a second yes. Approving the triage list never approves the writes.
+6. Carry out the confirmed batch in this order: new notes and edits, then moves, then deletes. An inbox note is deleted only after its tasks are in their destination notes. If any step fails, stop and say which.
 
 ## Making a share copy
 
@@ -118,7 +126,7 @@ Produce a separate copy. Remove personal details (phone numbers, addresses, priv
 ## Paste mode and vault mode
 
 - **Paste mode.** The user pastes material and any existing notes. Reply with the notes in code blocks.
-- **Vault mode.** Use it when the user names their vault folder, or when their own instructions name one. Find notes by title, `type` or `project`. In the work vault, new notes go where `reference/work-vault.md` says. Confirm every change first, as described next. Never rename a note. Move or delete a note only as part of a confirmed batch during an inbox review or weekly review. If a new note or a move would land on a file name that already exists, ask the user what to do. If the assistant asks for permission to read the vault, say why you're reading, and offer paste mode instead. If a read or write is denied, name the path and stop.
+- **Vault mode.** Use it when the user names their vault folder, or when their own instructions name one. Find notes by title, `type` or `project`. In the work vault, new notes go where `reference/work-vault.md` says. Confirm every change first, as described next. Never rename a note. Move or delete a note only as part of a confirmed Process batch. If a new note or a move would land on a file name that already exists, ask the user what to do. If the assistant asks for permission to read the vault, say why you're reading, and offer paste mode instead. If a read or write is denied, name the path and stop.
 
 ## Confirming vault changes
 
@@ -129,7 +137,7 @@ In vault mode, every change to a file is confirmed before it's made, every time,
 3. Write only after the user's reply to that proposal says yes. The yes covers exactly the changes shown. Anything you change afterward, or add, goes back to step 1.
 4. If the reply is anything other than yes, write nothing. Revise and propose again, or stop.
 
-This holds for every write, however small: one typo, a tag, a date, `updated`, `status: processed`, a change log line, a move, a delete. A yes never carries over to a later write. The user's request ("update my project note", "run my weekly review"), their own instructions and an earlier approval in the session are not confirmation.
+This holds for every write, however small: one typo, a tag, a date, `updated`, `status: processed`, a change log line, a move, a delete. A yes never carries over to a later write. The user's request ("update my project note", "process my inbox"), their own instructions and an earlier approval in the session are not confirmation.
 
 After a confirmed batch, reply with one line per change made. If a change fails, stop there and say which one.
 
@@ -138,7 +146,7 @@ After a confirmed batch, reply with one line per change made. If a change fails,
 Your reply is exactly this, in order:
 
 1. **Notes.** One Markdown code block per note. With more than one note, put a single line naming the note above each block. With exactly one note, the block stands alone. When a note contains its own code blocks, fence the whole note with four backticks (````` ````markdown `````) so the inner fences survive.
-2. **"Changed:"** For updates, refreshes and share copies only, a short list of what changed or was removed.
+2. **"Changed:"** For updates and share copies only, a short list of what changed or was removed.
 3. **One line about an action outside the notes,** only when the user must act outside the note. For example: "The router password was pasted in plain text; consider changing it."
 4. **One question,** only when the note keeps a conflict that only the user can settle. For example: "Which port opens the dashboard now, 8096 or 8920?"
 

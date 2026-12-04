@@ -1,6 +1,6 @@
 # Map template
 
-A map of content: an overview that links the notes on one topic. Make one when a topic has grown too big to hold in your head, and only when the user asks for it or agrees to it. `Maps/Someday.md` is also a map, holding kept ideas; it has `## Items` instead of these sections and is only ever added to or trimmed.
+A map of content: an overview that links the notes on one topic. Make one when a topic has grown too big to hold in your head, and only when the user asks for it or agrees to it.
 
 ## Frontmatter
 

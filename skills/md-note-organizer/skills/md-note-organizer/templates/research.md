@@ -24,9 +24,9 @@ Shared properties, plus:
 
 When research ends in a setup, propose a how-to note for the setup as well.
 
-## Updating and refreshing
+## Updating
 
-New findings or a refresh update the table and the Answer, move `checked`, and add a change log line. If the pick changes, set this note's `status: superseded`, link the new pick in the Answer, and record the switch in the change log.
+New findings, or a check against current sources, update the table and the Answer, move `checked`, and add a change log line. If the pick changes, set this note's `status: superseded`, link the new pick in the Answer, and record the switch in the change log.
 
 ## Example
 

@@ -30,17 +30,16 @@ A capture note has a short descriptive title and `tags: [inbox]`.
 
 Plain lines without a label are fine when no label fits.
 
-A daily note has two more sections after Items, holding these queries copied as is: `## Tasks` and `## Notes dated today`. A capture note has only Items.
+A daily note has two more sections after Items, holding these queries copied as is: `## Tasks for this day` and `## Notes dated today`. A capture note has only Items.
 
-Query for `## Tasks`:
+Query for `## Tasks for this day`. Its `{{query.file...}}` placeholders belong to the Tasks plugin, which fills them when the note is shown, so copy them exactly. They aren't date placeholders: the note's `title` and `date` still get real values.
 
 ````markdown
 ```tasks
-not done
-due before tomorrow
+(done on {{query.file.filenameWithoutExtension}}) OR (due on {{query.file.filenameWithoutExtension}}) OR (path includes {{query.file.path}})
 path does not include _system
+group by status.name
 sort by due
-group by filename
 ```
 ````
 
@@ -74,7 +73,7 @@ When the day's daily note already exists, the new items go at the end of its `##
 
 ## Processing items
 
-Only `## Items` is processed. The other sections are queries. See "Reviewing the inbox" in `SKILL.md`.
+Only `## Items` is processed. The other sections are queries. See "Processing notes" in `SKILL.md`.
 
 ## Example
 
@@ -96,13 +95,12 @@ tags: [daily]
 - Ephemeral: an ISP reset code was received; it's only valid on [[2026-11-18]]
 - Look up: a book by Cal Newport whose title starts with "Slow"
 
-## Tasks
+## Tasks for this day
 ```tasks
-not done
-due before tomorrow
+(done on {{query.file.filenameWithoutExtension}}) OR (due on {{query.file.filenameWithoutExtension}}) OR (path includes {{query.file.path}})
 path does not include _system
+group by status.name
 sort by due
-group by filename
 ```
 
 ## Notes dated today

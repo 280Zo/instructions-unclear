@@ -17,7 +17,6 @@ It has a template for each kind of note:
 | Person | Someone you work with, with a running agenda for the next one-on-one |
 | Reference | An article, book, doc, talk or video, summarized in your own words |
 | Map | An overview linking the notes on one topic |
-| Weekly review | A GTD weekly review: get clear, get current, get creative, wins, next week's focus |
 | Journal | A first-person story of a memory, written after a short interview |
 
 Every note gets frontmatter with shared properties (`type`, `title`, `date`, `tags`, plus `project`, `related` and `source` when known), so Dataview and Bases queries work across note types. `date` is the day the note is about, such as the meeting day, or the day it was written. Body dates are `[[YYYY-MM-DD]]` links, task lines use the Tasks plugin's `📅` dates, and the reasoning behind a choice sits at the bottom in a collapsed callout. The skill never invents owners, dates or details, keeps `Unknown speaker N` and `[unclear: ...]` markers as written, writes secrets as pointers to your password manager instead of their values, and runs [`humanizer`](../humanizer/) over the prose.
@@ -40,14 +39,13 @@ Paste the material or attach files and ask for notes: "turn this into meeting no
 |---|---|
 | A new note from material | Picks the template, or asks |
 | "Update this note" with new material | Merges the material in, flags conflicts, and logs what changed |
-| "Refresh this research note" | Re-checks each item online, when the session has a search tool |
-| "Review my inbox" | Suggests an action per item, then carries out what you approve |
-| "Run my weekly review" | Triages the inbox, lists overdue and waiting tasks, then files notes and clears emptied daily notes once you approve |
+| "Update this note" with no material, or "check current sources" | Re-checks the note's facts online and merges what changed, citing each source, when the session has a search tool |
+| "Process my inbox" or "process these notes" | Suggests an action per note and item, then files notes, moves tasks with their dates and clears emptied daily notes once you approve |
 | "Make a shareable version" | A copy without personal details or private remarks, plus a list of what it removed |
 
-Notes come back as Markdown blocks to paste. If you name your vault folder, it can find and update notes there instead. It shows every change, move and delete and does them only after you say yes, every time, including one-line fixes and status changes. A yes covers only the changes it showed you. Inbox and weekly reviews ask twice: once for the triage, once for the exact changes.
+Notes come back as Markdown blocks to paste. If you name your vault folder, it can find and update notes there instead. It shows every change, move and delete and does them only after you say yes, every time, including one-line fixes and status changes. A yes covers only the changes it showed you. Processing asks twice: once for the triage, once for the exact changes. Nothing is tied to a schedule; it runs when you ask.
 
-In a vault built with the `Inbox/`, `Resources/`, `Areas/`, `Maps/` and `Reviews/` layout described in `reference/work-vault.md`, new notes land in `Inbox/` and reviews file them by type. In any other vault, it asks where each note should go, and weekly review mode isn't available.
+In a vault built with the `Inbox/`, `Resources/`, `Areas/` and `Maps/` layout described in `reference/work-vault.md`, new notes from material land in `Inbox/`, and processing files them by type. Tasks move, open or done, to their project, their area or `Areas/Admin.md`, and an idea worth keeping becomes a project with status `proposed`. In any other vault, it asks where each note should go.
 
 For a broader write-up of gathered material for an audience, use [`report`](../report/). For a document another AI session picks up, use [`handoff`](../handoff/).
 
@@ -56,7 +54,7 @@ For a broader write-up of gathered material for an audience, use [`report`](../r
 ### Install
 
 - The [`default`](../../groups/README.md#default) and [`work`](../../groups/README.md#work) groups install it globally. For this folder alone, use the command under [Install](#install) above; it skips `rules/routing`.
-- The prose pass uses `humanizer`, which the groups above include. Images and scanned files are read with whatever reader or OCR tool the assistant has, such as the Docling MCP server. Refresh mode needs a web search tool.
+- The prose pass uses `humanizer`, which the groups above include. Images and scanned files are read with whatever reader or OCR tool the assistant has, such as the Docling MCP server. Checking a note against current sources needs a web search tool.
 - In OpenCode's default install, the `build`, `plan` and `general` agents can load it.
 - To verify, start a new session and confirm the skills list includes `md-note-organizer`.
 

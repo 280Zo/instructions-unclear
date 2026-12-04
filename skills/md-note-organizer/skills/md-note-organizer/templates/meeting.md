@@ -16,7 +16,7 @@ Shared properties, plus:
 - `attendees`: list of links to people who attended. Not people only invited or mentioned, and not `Unknown speaker N` labels.
 - `project`: a quoted link to the project the meeting was about, when the material names one.
 - `purpose`: one line, only when it adds something the title doesn't.
-- `summary`: one line on the outcome, for reviews.
+- `summary`: one line on the outcome, shown in the vault's views.
 
 ## Sections, in this order
 
