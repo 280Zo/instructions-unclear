@@ -6,7 +6,7 @@ How I want all AI agents to behave, split into topics you can install separately
 | -------------------------- | -------------------------------------------------------------------------------------------- |
 | `shell-preamble/`          | Explain every shell command that isn't a plain read before running it. Installed first       |
 | `scope-secrets-approvals/` | Where to work, what never to touch, what to ask before doing                                 |
-| `engineering/`             | Inspect first, keep changes small, use `sd` for replacements, verify before claiming success |
+| `engineering/`             | Inspect first, keep changes small, use `sd` for replacements, verify before claiming success, track agreed decisions in a commitments file |
 | `communication/`           | State assumptions, summarize at the end, write full file paths (prefer `~/` or `$HOME`)      |
 | `routing/`                 | Which skill owns each job when several installed skills could do it                          |
 | `preferences/`             | Your preferences: vim, fish, pnpm/uv, zellij, firefox, ISO dates, US spelling                |

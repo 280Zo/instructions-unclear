@@ -14,3 +14,4 @@ description: "Communication: assumptions, completion summaries and full file pat
   * Behavioral changes
   * Checks run and their results
   * Remaining risks or unverified behavior
+  * If a commitments file exists: the number of open commitments and the file's path

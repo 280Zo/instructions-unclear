@@ -14,6 +14,8 @@ When PMB is available for the current project:
   answering "where were we" / "what's next". Not a judgment call.
 - A `_nudge` or below-target ratio is a failure: report it and correct it.
 - PMB is local-only; project goal, tasks and status also belong in repo files.
+  Decisions and commitments live in the commitments file when one exists; PMB
+  mirrors it, and the file is the record.
 - One `record_batch` per turn, scoped to the project. No secrets, and never the
   only copy of an exact value.
 - For images, use Docling first; keep OCR and vision notes with the source path.
