@@ -170,6 +170,20 @@ class RuleTests(unittest.TestCase):
         for word in ["never relative", "`~/...`", "`$HOME/...`"]:
             self.assertIn(word, text)
 
+    def test_agreed_decisions_are_tracked_in_a_commitments_file(self):
+        text = rule_text("engineering")
+        for word in [
+            "## Decisions and commitments",
+            "`docs/superpowers/commitments.md`",
+            "`git check-ignore`",
+            "`D<n> YYYY-MM-DD <status>: <what was agreed>`",
+            "Never drop, reword or replace a decision without asking.",
+        ]:
+            self.assertIn(word, text)
+        self.assertIn("open commitments", rule_text("communication"))
+        pmb = (ROOT / "mcp-servers/pmb/rules/pmb-memory.md").read_text()
+        self.assertIn("the file is the record", pmb)
+
 
 if __name__ == "__main__":
     unittest.main()

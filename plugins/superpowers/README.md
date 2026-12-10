@@ -42,6 +42,8 @@ Nothing to call. At the start of every session the plugin adds the `using-superp
 
 Superpowers' brainstorming and planning skills save specs and plans under `docs/superpowers/` and suggest committing them. If you don't want those in git, ignore `docs/superpowers/` in your global gitignore; the commit rule in [`rules/scope-secrets-approvals`](../../rules/scope-secrets-approvals/) already makes the agent ask before any commit.
 
+The "Decisions and commitments" section of [`rules/engineering`](../../rules/engineering/) keeps a commitments file at `docs/superpowers/commitments.md` and expects that folder to be ignored by git in every project. Add `docs/superpowers/` to your global gitignore, or to each project's `.gitignore`; otherwise the agent warns you once per session.
+
 ## Origin
 
 [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent, MIT. Nothing from it is copied into this repo; the plugin installs from upstream.
