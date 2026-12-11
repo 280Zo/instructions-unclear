@@ -85,6 +85,22 @@ class CheckScriptTests(unittest.TestCase):
         r = run_check("--template", TEMPLATE)
         self.assertNotIn("handoff", r.stdout)
 
+    def test_unguarded_format_rejected(self):
+        # Bases evaluates every filter item for every file, so a guard in a separate
+        # item doesn't stop .format() from running on a template's text date.
+        vault = self.tmp / "template"
+        shutil.copytree(TEMPLATE, vault)
+        daily = vault / "_system/Templates/Daily.md"
+        text = daily.read_text(encoding="utf-8")
+        old = text.replace(
+            "    - 'if(formula.day, formula.day.format(\"YYYY-MM-DD\") == this.file.basename, false)'\n",
+            "    - 'formula.day'\n    - 'formula.day.format(\"YYYY-MM-DD\") == this.file.basename'\n")
+        self.assertNotEqual(old, text)
+        daily.write_text(old, encoding="utf-8")
+        r = run_check("--template", vault)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn(".format() outside if(formula.day", r.stdout)
+
 
 def load_fetch():
     spec = importlib.util.spec_from_file_location("fetch_plugins", SKILL_DIR / "scripts/fetch_plugins.py")

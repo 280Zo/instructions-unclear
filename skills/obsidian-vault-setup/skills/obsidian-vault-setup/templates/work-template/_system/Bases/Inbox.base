@@ -2,7 +2,7 @@ filters:
   and:
     - file.inFolder("Inbox")
 formulas:
-  day: 'if(date, date, created)'
+  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
 views:
   - type: table
     name: Inbox

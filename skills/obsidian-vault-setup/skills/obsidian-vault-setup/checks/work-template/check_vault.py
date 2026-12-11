@@ -334,7 +334,7 @@ def fenced_blocks(path: Path) -> list[tuple[str, str, str]]:
     return blocks
 
 
-DAY_FORMULA = 'if(date, date, created)'
+DAY_FORMULA = 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
 
 QUERY_SECTIONS = {
     "Daily": [("Tasks for this day", "tasks"), ("Notes dated today", "base")],
@@ -536,8 +536,11 @@ def check_review_fixes(root: Path) -> list[str]:
     if "this.file.basename" not in daily or "this.file.name" in daily:
         problems.append("Daily must compare the date with this.file.basename (file.name includes .md)")
     for label, lang, body in all_query_sources(root):
-        if lang == "base" and ".format(" in body and "- formula.day\n" not in body + "\n" and "- 'formula.day'" not in body:
-            problems.append(f"{label}: .format() without a formula.day guard")
+        if lang != "base":
+            continue
+        for line in body.splitlines():
+            if ".format(" in line and "if(formula.day, formula.day.format(" not in line:
+                problems.append(f"{label}: .format() outside if(formula.day, ...): {line.strip()}")
     for name in EXPECTED_SECTIONS:
         line = next((l for l in (t / f"{name}.md").read_text(encoding="utf-8").splitlines() if l.startswith("title:")), "")
         if not line.startswith('title: "'):
