@@ -1,7 +1,7 @@
 filters:
   and:
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
     - or:
         - file.hasProperty("date")
         - file.hasProperty("created")

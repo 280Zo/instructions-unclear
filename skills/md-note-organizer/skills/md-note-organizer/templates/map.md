@@ -11,10 +11,11 @@ Shared properties, plus:
 
 ## Sections, in this order
 
-1. `## Overview`: what the topic covers and how its parts fit together, in a short paragraph.
-2. `## Key notes`: hand-picked links, grouped and ordered so a reader knows where to start, with a line of context beside each. Link only notes that exist or that the material names.
-3. `## Open questions`: what isn't understood yet about the topic.
-4. `## All notes on this topic`: the query below, copied as is.
+1. `## Briefing`: the eight lines described under "Briefings" in `SKILL.md`.
+2. `## Overview`: what the topic covers and how its parts fit together, in a short paragraph.
+3. `## Key notes`: hand-picked links, grouped and ordered so a reader knows where to start, with a line of context beside each. Link only notes that exist or that the material names.
+4. `## Open questions`: what isn't understood yet about the topic.
+5. `## All notes on this topic`: the query below, copied as is.
 
 Query for `## All notes on this topic`:
 
@@ -25,7 +26,7 @@ filters:
     - file.hasLink(this.file)
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: All notes on this topic
@@ -51,6 +52,16 @@ source: existing notes
 tags: [platform]
 ---
 
+## Briefing
+What: where audit logs live, how long they're kept, and their move to Postgres.
+Why: Not known yet.
+Who: Not known yet.
+Where: audit logs are moving from the legacy store to Postgres.
+When: Not known yet.
+Where it stands: the move is under way as [[Audit log migration]]. Retention and the cutover are still open.
+Decided so far: the audit log goes to Postgres ([[Use Postgres for the audit log]]).
+Open questions: who signs off on the retention period?
+
 ## Overview
 Audit logs are moving from the legacy store to Postgres. Retention and the cutover are the open parts.
 
@@ -68,7 +79,7 @@ filters:
     - file.hasLink(this.file)
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: All notes on this topic

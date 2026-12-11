@@ -47,6 +47,6 @@ Work through these steps in order. The only writes happen in steps 4 and 5, afte
 
 Only when the user asks, for a folder in `templates/` that ends in `-template` and has no manifest:
 
-1. Read the template's `_system/README.md` and `.obsidian/community-plugins.json`.
+1. Read the template's `99 System/README.md` and `.obsidian/community-plugins.json`.
 2. Draft `templates/<name>-template.md` with the same sections as `templates/work-template.md`. Take plugin repositories and known hashes only from the template's README or the user. If a repository isn't named there, ask; never guess one, and never compute a known hash from a download yourself.
 3. Show the full draft and the path, and write it only after the user's yes. The manifest sits beside the template folder, so the template itself doesn't change.

@@ -2,7 +2,7 @@ filters:
   and:
     - 'type == "project"'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Open projects

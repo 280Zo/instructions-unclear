@@ -29,7 +29,7 @@ filters:
     - 'type == "meeting"'
     - file.hasLink(this.file)
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Meetings together
@@ -49,7 +49,7 @@ Query for `## Open tasks`:
 ````markdown
 ```dataview
 TASK
-WHERE !completed AND contains(outlinks, this.file.link) AND !contains(file.path, "_system")
+WHERE !completed AND contains(outlinks, this.file.link) AND !contains(file.path, "99 System")
 ```
 ````
 
@@ -80,7 +80,7 @@ filters:
     - 'type == "meeting"'
     - file.hasLink(this.file)
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Meetings together
@@ -97,6 +97,6 @@ views:
 ## Open tasks
 ```dataview
 TASK
-WHERE !completed AND contains(outlinks, this.file.link) AND !contains(file.path, "_system")
+WHERE !completed AND contains(outlinks, this.file.link) AND !contains(file.path, "99 System")
 ```
 `````

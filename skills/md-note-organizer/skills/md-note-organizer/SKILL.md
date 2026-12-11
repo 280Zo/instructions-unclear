@@ -23,7 +23,7 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
    - It's a journal entry. Start the interview in `templates/journal.md`.
    - Vault mode is about to change a file. Follow "Confirming vault changes" below.
 5. **Load the template** for each note, plus `reference/obsidian.md`, and draft the note. In vault mode, also load `reference/work-vault.md` and check whether the vault is the work vault it describes.
-6. **Apply the house rules**, then load `humanizer` and apply it in embedded mode to the prose. If `humanizer` isn't available, apply its core rules yourself: plain wording, no filler, no bold labels, no em dashes.
+6. **Apply the house rules**, then load `humanizer` and apply it in embedded mode to the prose. This step is required for every note, update and share copy: when `humanizer` is installed, never skip it. If it isn't available, apply its core rules yourself: plain wording, no filler, no bold labels, no em dashes.
 7. **Run the final check**, then reply following the output contract.
 
 | Mode | When | What to do |
@@ -67,6 +67,8 @@ Reusable steps always go in their own how-to note, even when they came from a me
 - **Reasoning at the bottom.** A note that records a choice ends with a collapsed callout that holds the alternatives, why each lost, why the chosen one won, and any dissent and how it was settled. Leave it out when the material gives no reasoning.
 - **Secrets become pointers.** Write a password, key, token or one-time code as where it lives, such as "in Bitwarden: home router" or "in KeePassXC: Weather API". Never write the value, not even in a share copy or a change log. If the material doesn't say where the secret is stored, ask.
 - **Plain prose.** US English. No bold, no emoji except the Tasks date signifiers `📅` and `✅`, no em dashes, no filler.
+- **First person.** Write every note as the user's own notes, in the first person: "I met with [[Dana Ruiz]]", "my next step is". Other people stay in the third person, by name. What someone else said, proposed or decided stays theirs ("[[Dana Ruiz]] proposed moving the cutover"). Quotes, transcript lines, `Unknown speaker N` and `[unclear: ...]` stay exactly as written. Use "I" only for what the material says the user did, said, decided or thinks. When it doesn't say who did something, write it without a subject ("two weeks of photos were lost") rather than guess.
+- **Briefings.** Project, area and map notes start with `## Briefing`: a section someone could paste into an AI chat on its own, so the model can answer almost any question about the subject. Dashboards that only hold queries, such as the work vault's Home and Tasks notes, don't get one. It has these lines, in this order: `What:`, `Why:`, `Who:` (each person by full name when the material gives it, with their role), `Where:` (teams, systems, places), `When:` (start, key dates, target, as linked dates), `Where it stands:`, `Decided so far:`, `Open questions:`. Each is one or more plain sentences that make sense without the rest of the note: no "see below", and an acronym is spelled out the first time. Everything comes from the material or the note itself. A line the material says nothing about reads "Not known yet." Whenever a project, area or map note is created or changed, its Briefing is brought up to date in the same change.
 
 ## Reading notes in a vault
 
@@ -86,6 +88,7 @@ Then:
 3. Set `updated` to today. For a how-to, move `verified` to today only when the material shows the steps worked again.
 4. Add one dated line per update to the collapsed change log at the end of the note: `> - [[2026-11-18]] Step 3 now deletes the certificate folder and restarts Caddy.`
 5. Follow the template's own update notes (projects add a log line, research moves `checked`).
+6. In a project, area or map note (not a query-only dashboard such as Home or Tasks), bring `## Briefing` up to date with the change. In vault mode, when the material is about a project, area or map that has its own note (a meeting whose `project` names it, say), propose the Briefing update to that note in the same batch.
 
 ### Checking current sources
 
@@ -93,7 +96,7 @@ If the session has no web search or fetch tool, say you can't check current sour
 
 ## Processing notes
 
-1. Settle the scope. It's either the notes the user names (one or a group, by title or path, wherever they are) or the whole inbox: every file in the vault's inbox folder (`Inbox/` in the work vault), whatever its `type` or `status`, including empty files. In paste mode it's what the user pasted. Both scopes get the same actions and the same confirmation flow.
+1. Settle the scope. It's either the notes the user names (one or a group, by title or path, wherever they are) or the whole inbox: every file in the vault's inbox folder (`00 Inbox/` in the work vault), whatever its `type` or `status`, including empty files. In paste mode it's what the user pasted. Both scopes get the same actions and the same confirmation flow.
 2. Reply with a triage list, one line per whole note and one line per item. Each line names the note or item, one action, its destination, and a reason when the action isn't obvious.
 
    A note of any type other than `inbox` (an exported meeting, say) gets one of these actions:
@@ -109,9 +112,11 @@ If the session has no web search or fetch tool, say you can't check current sour
    - **delete:** ephemeral or expired
    - **ask:** only the user can say
 
-   A task line goes to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise the vault's catch-all area (`Areas/Admin.md` in the work vault). Never into a person note.
+   A task line goes to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise the vault's catch-all area (`02 Areas/Admin.md` in the work vault). Never into a person note.
 
    An empty file named like a date (`2026-11-27.md`) is proposed for deletion.
+
+   When a note or item is filed, merged or promoted and its `project` or `area` names a note in the vault, add a line that updates that note's `## Briefing` with what's new. A promoted project, area or map gets its Briefing written from the item.
 
    After the list, put the question for each item marked ask, one line each, then "Does this triage look right?" and nothing else. A yes that also answers an ask question is still a yes to the triage. A reply that changes an action or destination isn't: revise the triage and send it again.
 3. Mark a note and its items stale when the note's `date` (or `created`, for old exports) is more than 30 days ago. The user can change the threshold.
@@ -132,7 +137,7 @@ Produce a separate copy. Remove personal details (phone numbers, addresses, priv
 
 In vault mode, every change to a file is confirmed before it's made, every time, without exception. Each time, before writing:
 
-1. Show each file's path and exactly what will change: the full note for a new file, the changed lines for an edit, the old and new path for a move (`Inbox/Platform sync.md` → `Resources/Meetings/Platform sync.md`), and the path and reason for a delete.
+1. Show each file's path and exactly what will change: the full note for a new file, the changed lines for an edit, the old and new path for a move (`00 Inbox/Platform sync.md` → `03 Resources/Meetings/Platform sync.md`), and the path and reason for a delete.
 2. Ask "Make these changes?" and send nothing else.
 3. Write only after the user's reply to that proposal says yes. The yes covers exactly the changes shown. Anything you change afterward, or add, goes back to step 1.
 4. If the reply is anything other than yes, write nothing. Revise and propose again, or stop.
@@ -164,6 +169,9 @@ Before replying, confirm each of these:
 - Every body date is `[[linked]]` except on task lines, which use `📅` and `✅`.
 - No secret value appears anywhere.
 - Every fact, name and number can be traced to the material.
+- The note is in the first person, and "I" only covers what the material says the user did, said, decided or thinks.
+- A project, area or map note (other than a query-only dashboard such as Home or Tasks) has a current `## Briefing` as its first section, with all eight lines.
+- The `humanizer` pass ran, or its core rules were applied because it isn't installed.
 - `Unknown speaker N`, `[unclear: ...]` and unconfirmed marks survived the humanizer pass.
 - In vault mode, nothing is written, moved or deleted that the user hasn't seen and said yes to in their reply to that exact proposal.
 - The reply follows the output contract.

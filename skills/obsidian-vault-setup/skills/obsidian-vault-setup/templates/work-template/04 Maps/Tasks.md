@@ -10,7 +10,7 @@ tags: [tasks]
 ```tasks
 not done
 due before today
-path does not include _system
+path does not include 99 System
 sort by due
 group by filename
 ```
@@ -19,7 +19,7 @@ group by filename
 ```tasks
 not done
 due today
-path does not include _system
+path does not include 99 System
 group by filename
 ```
 
@@ -28,7 +28,7 @@ group by filename
 not done
 due after today
 due before in 8 days
-path does not include _system
+path does not include 99 System
 sort by due
 group by due
 ```
@@ -38,7 +38,7 @@ group by due
 ```tasks
 not done
 tags include #waiting
-path does not include _system
+path does not include 99 System
 group by filename
 ```
 
@@ -47,7 +47,7 @@ group by filename
 not done
 no due date
 tags do not include #waiting
-path does not include _system
+path does not include 99 System
 group by folder
 group by filename
 ```
@@ -56,7 +56,7 @@ group by filename
 ```tasks
 done
 done after 8 days ago
-path does not include _system
+path does not include 99 System
 sort by done reverse
 group by done reverse
 ```

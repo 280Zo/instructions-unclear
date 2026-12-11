@@ -3,7 +3,7 @@
   "separateMobile": false,
   "homepages": {
     "Main Homepage": {
-      "value": "Maps/Home.md",
+      "value": "04 Maps/Home.md",
       "kind": "File",
       "openOnStartup": false,
       "openMode": "Replace all open notes",

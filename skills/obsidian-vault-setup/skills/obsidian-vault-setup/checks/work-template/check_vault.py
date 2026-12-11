@@ -13,21 +13,21 @@ from pathlib import Path
 from typing import Callable
 
 FOLDERS = [
-    "Inbox",
-    "Projects",
-    "Areas",
-    "Resources/Meetings",
-    "Resources/How-tos",
-    "Resources/Research",
-    "Resources/Decisions",
-    "Resources/Sessions",
-    "Resources/People",
-    "Resources/References",
-    "Archive",
-    "Maps",
-    "_system/Templates",
-    "_system/Bases",
-    "_system/Attachments",
+    "00 Inbox",
+    "01 Projects",
+    "02 Areas",
+    "03 Resources/Meetings",
+    "03 Resources/How-tos",
+    "03 Resources/Research",
+    "03 Resources/Decisions",
+    "03 Resources/Sessions",
+    "03 Resources/People",
+    "03 Resources/References",
+    "05 Archive",
+    "04 Maps",
+    "99 System/Templates",
+    "99 System/Bases",
+    "99 System/Attachments",
 ]
 
 
@@ -81,7 +81,7 @@ def check_folders_exist(root: Path) -> list[str]:
 
 
 PLUGINS = ["obsidian-tasks-plugin", "dataview", "templater-obsidian", "quickadd", "hearth", "homepage",
-           "omnisearch", "editing-toolbar", "obsidian-linter", "remotely-save"]
+           "omnisearch", "editing-toolbar", "obsidian-linter", "remotely-save", "janitor"]
 OBSIDIAN_VERSION = (1, 15, 1)
 # The stored template has no plugin code and keeps empty folders with .keep files.
 TEMPLATE_MODE = False
@@ -134,19 +134,19 @@ def check_settings_json_valid(root: Path) -> list[str]:
     return problems
 
 
-DAILY_REGEX = r"^Inbox/\d{4}-\d{2}-\d{2}\.md$"
+DAILY_REGEX = r"^00 Inbox/\d{4}-\d{2}-\d{2}\.md$"
 TEMPLATE_CHOICES = {
-    "New inbox capture": ("Inbox capture", "Inbox"),
-    "New meeting": ("Meeting", "Inbox"),
-    "New project": ("Project", "Inbox"),
-    "New area": ("Area", "Inbox"),
-    "New how-to": ("How-to", "Inbox"),
-    "New research": ("Research", "Inbox"),
-    "New decision": ("Decision", "Inbox"),
-    "New session": ("Session", "Inbox"),
-    "New person": ("Person", "Inbox"),
-    "New reference": ("Reference", "Inbox"),
-    "New map of content": ("Map of Content", "Inbox"),
+    "New inbox capture": ("Inbox capture", "00 Inbox"),
+    "New meeting": ("Meeting", "00 Inbox"),
+    "New project": ("Project", "00 Inbox"),
+    "New area": ("Area", "00 Inbox"),
+    "New how-to": ("How-to", "00 Inbox"),
+    "New research": ("Research", "00 Inbox"),
+    "New decision": ("Decision", "00 Inbox"),
+    "New session": ("Session", "00 Inbox"),
+    "New person": ("Person", "00 Inbox"),
+    "New reference": ("Reference", "00 Inbox"),
+    "New map of content": ("Map of Content", "00 Inbox"),
 }
 
 
@@ -160,14 +160,14 @@ def check_settings_values(root: Path) -> list[str]:
     try:
         app = _json(root, ".obsidian/app.json")
         expect("app.newFileLocation", app.get("newFileLocation"), "folder")
-        expect("app.newFileFolderPath", app.get("newFileFolderPath"), "Inbox")
-        expect("app.attachmentFolderPath", app.get("attachmentFolderPath"), "_system/Attachments")
+        expect("app.newFileFolderPath", app.get("newFileFolderPath"), "00 Inbox")
+        expect("app.attachmentFolderPath", app.get("attachmentFolderPath"), "99 System/Attachments")
         expect("app.alwaysUpdateLinks", app.get("alwaysUpdateLinks"), True)
 
         dn = _json(root, ".obsidian/daily-notes.json")
-        expect("daily.folder", dn.get("folder"), "Inbox")
+        expect("daily.folder", dn.get("folder"), "00 Inbox")
         expect("daily.format", dn.get("format"), "YYYY-MM-DD")
-        expect("daily.template", dn.get("template"), "_system/Templates/Daily")
+        expect("daily.template", dn.get("template"), "99 System/Templates/Daily")
 
         core = _json(root, ".obsidian/core-plugins.json")
         for p in ["daily-notes", "bases", "properties", "backlink", "outgoing-link", "bookmarks",
@@ -181,7 +181,7 @@ def check_settings_values(root: Path) -> list[str]:
         expect("community plugins", sorted(community), sorted(PLUGINS))
 
         tp = _json(root, ".obsidian/plugins/templater-obsidian/data.json")
-        expect("templater.templates_folder", tp.get("templates_folder"), "_system/Templates")
+        expect("templater.templates_folder", tp.get("templates_folder"), "99 System/Templates")
         expect("templater.mode", tp.get("trigger_on_file_creation_mode"), "none")
         expect("templater.file_templates", tp.get("file_templates"), [])
         expect("templater.folder_templates", tp.get("folder_templates"), [])
@@ -193,9 +193,9 @@ def check_settings_values(root: Path) -> list[str]:
             problems.append("QuickAdd 'Capture to today' missing")
         else:
             expect("capture.type", cap.get("type"), "Capture")
-            expect("capture.captureTo", cap.get("captureTo"), "Inbox/{{DATE:YYYY-MM-DD}}.md")
+            expect("capture.captureTo", cap.get("captureTo"), "00 Inbox/{{DATE:YYYY-MM-DD}}.md")
             expect("capture.create", cap.get("createFileIfItDoesntExist"),
-                   {"enabled": True, "createWithTemplate": True, "template": "_system/Templates/Daily.md"})
+                   {"enabled": True, "createWithTemplate": True, "template": "99 System/Templates/Daily.md"})
             ia = cap.get("insertAfter", {})
             expect("capture.insertAfter.enabled", ia.get("enabled"), True)
             expect("capture.insertAfter.after", ia.get("after"), "## Items")
@@ -206,7 +206,7 @@ def check_settings_values(root: Path) -> list[str]:
             if not c:
                 problems.append(f"QuickAdd choice {name!r} missing")
                 continue
-            expect(f"{name}.templatePath", c.get("templatePath"), f"_system/Templates/{tmpl}.md")
+            expect(f"{name}.templatePath", c.get("templatePath"), f"99 System/Templates/{tmpl}.md")
             expect(f"{name}.folders", c.get("folder", {}).get("folders"), [folder])
             expect(f"{name}.folder.enabled", c.get("folder", {}).get("enabled"), True)
             expect(f"{name}.command", c.get("command"), True)
@@ -219,7 +219,7 @@ def check_settings_values(root: Path) -> list[str]:
 
         bm = _json(root, ".obsidian/bookmarks.json")
         paths = [i.get("path") for i in bm.get("items", [])]
-        if "Maps/Home.md" not in paths:
+        if "04 Maps/Home.md" not in paths:
             problems.append("Home not bookmarked")
     except FileNotFoundError as exc:
         problems.append(f"missing {exc.filename}")
@@ -229,11 +229,11 @@ def check_settings_values(root: Path) -> list[str]:
 def check_daily_without_templater(root: Path) -> list[str]:
     """The daily note must fill in without Templater's per-device trigger: plain {{date}} placeholders only,
     which both the core Daily notes plugin (Alt+D) and QuickAdd (Alt+C) understand."""
-    text = (root / "_system/Templates/Daily.md").read_text(encoding="utf-8")
+    text = (root / "99 System/Templates/Daily.md").read_text(encoding="utf-8")
     problems = []
     if "<%" in text:
         problems.append("Daily template contains Templater code")
-    fm = read_frontmatter(root / "_system/Templates/Daily.md")
+    fm = read_frontmatter(root / "99 System/Templates/Daily.md")
     for key in ("title", "date"):
         if fm.get(key) != '"{{date:YYYY-MM-DD}}"':
             problems.append(f"Daily {key} is {fm.get(key)!r}, expected \"{{{{date:YYYY-MM-DD}}}}\"")
@@ -257,10 +257,10 @@ EXPECTED_SECTIONS = {
     "Daily": ("inbox", ["Items", "Tasks for this day", "Notes dated today"]),
     "Inbox capture": ("inbox", ["Items"]),
     "Meeting": ("meeting", ["Agenda", "Decisions", "Action items", "Open questions", "Details"]),
-    "Project": ("project", ["Summary", "Problem or opportunity", "Value", "Scope", "Deliverables", "Done when",
+    "Project": ("project", ["Briefing", "Summary", "Problem or opportunity", "Value", "Scope", "Deliverables", "Done when",
                             "Stakeholders", "Risks and open questions", "Status", "Blockers", "Tasks",
                             "Related notes", "Log"]),
-    "Area": ("area", ["Purpose", "Standards to keep", "Active projects", "Tasks", "Recent notes"]),
+    "Area": ("area", ["Briefing", "Purpose", "Standards to keep", "Active projects", "Tasks", "Recent notes"]),
     "How-to": ("how-to", ["Goal", "Before you start", "Steps", "Check it worked", "Undo", "Troubleshooting",
                           "Why it's done this way"]),
     "Research": ("research", ["Answer", "Needs", "Options compared", "Open questions", "Revisit when", "Sources",
@@ -271,7 +271,7 @@ EXPECTED_SECTIONS = {
                             "Why it went this way"]),
     "Person": ("person", ["Context", "Next one-on-one", "Meetings together", "Open tasks"]),
     "Reference": ("reference", ["Summary in my own words", "Key points", "Quotes", "How I'll use it"]),
-    "Map of Content": ("map", ["Overview", "Key notes", "Open questions", "All notes on this topic"]),
+    "Map of Content": ("map", ["Briefing", "Overview", "Key notes", "Open questions", "All notes on this topic"]),
 }
 
 
@@ -291,7 +291,7 @@ def style_problems(path: Path, root: Path) -> list[str]:
 
 def check_templates_valid(root: Path) -> list[str]:
     problems = []
-    tdir = root / "_system/Templates"
+    tdir = root / "99 System/Templates"
     for name, (typ, sections) in EXPECTED_SECTIONS.items():
         path = tdir / f"{name}.md"
         if not path.is_file():
@@ -363,7 +363,7 @@ def all_query_sources(root: Path) -> list[tuple[str, str, str]]:
 def check_bases_present(root: Path) -> list[str]:
     problems = []
     for name in BASE_FILES:
-        p = root / "_system/Bases" / f"{name}.base"
+        p = root / "99 System/Bases" / f"{name}.base"
         if not p.is_file():
             problems.append(f"missing {name}.base")
         elif "views:" not in p.read_text(encoding="utf-8"):
@@ -374,7 +374,7 @@ def check_bases_present(root: Path) -> list[str]:
 def check_queries_present(root: Path) -> list[str]:
     problems = []
     for name, wanted in QUERY_SECTIONS.items():
-        path = root / "_system/Templates" / f"{name}.md"
+        path = root / "99 System/Templates" / f"{name}.md"
         blocks = {(s, l) for s, l, _ in fenced_blocks(path)}
         for section, lang in wanted:
             if (section, lang) not in blocks:
@@ -391,7 +391,7 @@ def check_date_fallback(root: Path) -> list[str]:
 
 
 def check_daily_excludes_self(root: Path) -> list[str]:
-    for section, lang, body in fenced_blocks(root / "_system/Templates/Daily.md"):
+    for section, lang, body in fenced_blocks(root / "99 System/Templates/Daily.md"):
         if section == "Notes dated today" and lang == "base":
             return [] if "file.path != this.file.path" in body else ["Daily base lists itself"]
     return ["Daily has no Notes dated today base"]
@@ -400,10 +400,10 @@ def check_daily_excludes_self(root: Path) -> list[str]:
 def check_tasks_exclude_system(root: Path) -> list[str]:
     problems = []
     for label, lang, body in all_query_sources(root):
-        if lang == "tasks" and "path does not include _system" not in body:
-            problems.append(f"{label}: tasks query doesn't exclude _system")
-        if lang == "dataview" and '"_system"' not in body:
-            problems.append(f"{label}: dataview query doesn't exclude _system")
+        if lang == "tasks" and "path does not include 99 System" not in body:
+            problems.append(f"{label}: tasks query doesn't exclude 99 System")
+        if lang == "dataview" and '"99 System"' not in body:
+            problems.append(f"{label}: dataview query doesn't exclude 99 System")
     return problems
 
 
@@ -447,9 +447,9 @@ def check_yaml_valid(root: Path) -> list[str]:
 
 
 HUBS = {
-    "Maps/Home.md": "map",
-    "Maps/Tasks.md": "map",
-    "Areas/Admin.md": "area",
+    "04 Maps/Home.md": "map",
+    "04 Maps/Tasks.md": "map",
+    "02 Areas/Admin.md": "area",
 }
 TASKS_HUB_SECTIONS = ["Overdue", "Due today", "Due this week", "Waiting", "No due date", "Done in the last 7 days"]
 
@@ -470,14 +470,14 @@ def check_hubs_present(root: Path) -> list[str]:
         if "<%" in p.read_text(encoding="utf-8"):
             problems.append(f"{rel}: unrendered Templater code")
         problems += style_problems(p, root)
-    tasks = root / "Maps/Tasks.md"
+    tasks = root / "04 Maps/Tasks.md"
     if tasks.is_file():
         got = [h[3:] for h in headings(tasks) if h.startswith("## ")]
         if got != TASKS_HUB_SECTIONS:
             problems.append(f"Tasks sections {got} != {TASKS_HUB_SECTIONS}")
         blocks = {s for s, l, _ in fenced_blocks(tasks) if l == "tasks"}
         problems += [f"Tasks: no tasks query under {s}" for s in TASKS_HUB_SECTIONS if s not in blocks]
-    home = root / "Maps/Home.md"
+    home = root / "04 Maps/Home.md"
     if home.is_file():
         blocks = fenced_blocks(home)
         attention = [(l, b) for s, l, b in blocks if s == "Needs attention"]
@@ -487,13 +487,13 @@ def check_hubs_present(root: Path) -> list[str]:
             problems.append("Home Needs attention lacks waiting tasks")
         if not any(l == "dataview" and 'type = "project"' in b and '"active"' in b for l, b in attention):
             problems.append("Home Needs attention lacks active projects with no open task")
-        if not any(l == "base" and 'file.inFolder("Projects")' in b and '"done"' in b for l, b in attention):
+        if not any(l == "base" and 'file.inFolder("01 Projects")' in b and '"done"' in b for l, b in attention):
             problems.append("Home Needs attention lacks finished projects not yet archived")
-        if not any(l == "base" and 'file.inFolder("Inbox")' in b and '"30d"' in b for l, b in attention):
+        if not any(l == "base" and 'file.inFolder("00 Inbox")' in b and '"30d"' in b for l, b in attention):
             problems.append("Home Needs attention lacks inbox notes older than 30 days")
         if "Someday" in home.read_text(encoding="utf-8"):
             problems.append("Home still links Someday")
-    admin = root / "Areas/Admin.md"
+    admin = root / "02 Areas/Admin.md"
     if admin.is_file():
         got = [h[3:] for h in headings(admin) if h.startswith("## ")]
         if got != EXPECTED_SECTIONS["Area"][1]:
@@ -502,9 +502,9 @@ def check_hubs_present(root: Path) -> list[str]:
 
 
 def check_readme_present(root: Path) -> list[str]:
-    p = root / "_system/README.md"
+    p = root / "99 System/README.md"
     if not p.is_file():
-        return ["missing _system/README.md"]
+        return ["missing 99 System/README.md"]
     text = p.read_text(encoding="utf-8")
     problems = style_problems(p, root)
     for f in FOLDERS:
@@ -521,7 +521,7 @@ def check_readme_present(root: Path) -> list[str]:
     for term in ["Alt+C", "Alt+D", "Trigger Templater on new file creation", "Restricted mode",
                  "check_vault.py", "Admin", "Needs attention",
                  "Tasks for this day", "File recovery", "Set up Hearth (first-run wizard)", "Disable external calls", "Hearth",
-                 "Homepage", "Omnisearch", "Editing Toolbar", "Linter", "Remotely Save",
+                 "Homepage", "Omnisearch", "Editing Toolbar", "Linter", "Remotely Save", "Janitor", "Ctrl+Shift+8",
                  "obsidian-vault-setup", "templates/work-template", "checks/work-template"]:
         if term not in text:
             problems.append(f"README doesn't mention {term}")
@@ -531,7 +531,7 @@ def check_readme_present(root: Path) -> list[str]:
 def check_review_fixes(root: Path) -> list[str]:
     """Regressions from the final review."""
     problems = []
-    t = root / "_system/Templates"
+    t = root / "99 System/Templates"
     daily = {s: b for s, l, b in fenced_blocks(t / "Daily.md") if l == "base"}.get("Notes dated today", "")
     if "this.file.basename" not in daily or "this.file.name" in daily:
         problems.append("Daily must compare the date with this.file.basename (file.name includes .md)")
@@ -556,7 +556,7 @@ def check_review_fixes(root: Path) -> list[str]:
     tp = _json(root, ".obsidian/plugins/templater-obsidian/data.json")
     if tp.get("only_trigger_for_matching_files") is not True:
         problems.append("Templater runs on every new file, including imports")
-    if _json(root, ".obsidian/daily-notes.json").get("template") != "_system/Templates/Daily":
+    if _json(root, ".obsidian/daily-notes.json").get("template") != "99 System/Templates/Daily":
         problems.append("daily-notes plugin must fill new daily notes from the Daily template")
     return problems
 
@@ -588,7 +588,7 @@ def check_vault_is_clean(root: Path) -> list[str]:
     names = {"check_vault.py", "manual-checklist.md", "plugin-versions.md",
              "template-sources.md"}
     found = [p for p in root.rglob("*") if p.name in names or p.name.endswith(("-design.md", "-plan.md"))]
-    found += [root / d for d in ("_system/Design", "_system/Handoff", "_system/Checks") if (root / d).exists()]
+    found += [root / d for d in ("99 System/Design", "99 System/Handoff", "99 System/Checks") if (root / d).exists()]
     return [f"session file inside the vault: {p.relative_to(root)}" for p in found]
 
 
@@ -614,7 +614,7 @@ def check_theme(root: Path) -> list[str]:
         problems.append("Seashell isn't the selected theme")
     if appearance.get("theme") != "obsidian":
         problems.append("base color scheme isn't Dark (Seashell is dark only)")
-    readme = (root / "_system/README.md").read_text(encoding="utf-8")
+    readme = (root / "99 System/README.md").read_text(encoding="utf-8")
     if "Seashell" not in readme:
         problems.append("README doesn't mention the theme")
     return problems
@@ -626,7 +626,7 @@ CHECKS.append(("theme", check_theme))
 def check_no_weekly(root: Path) -> list[str]:
     """No time-based review: no review template, Reviews folder, Someday list or weekly QuickAdd command."""
     problems = []
-    for rel in ["Reviews", "_system/Templates/Weekly review.md", "Maps/Someday.md"]:
+    for rel in ["Reviews", "99 System/Templates/Weekly review.md", "04 Maps/Someday.md"]:
         if (root / rel).exists():
             problems.append(f"{rel} should be gone")
     names = [c.get("name") for c in _json(root, ".obsidian/plugins/quickadd/data.json").get("choices", [])]
@@ -641,7 +641,7 @@ def check_no_weekly(root: Path) -> list[str]:
 
 
 def check_daily_tasks_for_day(root: Path) -> list[str]:
-    blocks = [b for s, l, b in fenced_blocks(root / "_system/Templates/Daily.md")
+    blocks = [b for s, l, b in fenced_blocks(root / "99 System/Templates/Daily.md")
               if s == "Tasks for this day" and l == "tasks"]
     if not blocks:
         return ["Daily has no 'Tasks for this day' tasks query"]
@@ -664,8 +664,8 @@ def check_new_plugin_settings(root: Path) -> list[str]:
     try:
         hp = _json(root, ".obsidian/plugins/homepage/data.json")
         main = hp.get("homepages", {}).get("Main Homepage", {})
-        if hp.get("version") != 5 or main.get("value") != "Maps/Home.md" or main.get("kind") != "File":
-            problems.append("Homepage doesn't point at Maps/Home.md")
+        if hp.get("version") != 5 or main.get("value") != "04 Maps/Home.md" or main.get("kind") != "File":
+            problems.append("Homepage doesn't point at 04 Maps/Home.md")
         if main.get("openOnStartup") is not False or main.get("openOnNewTab") is not False:
             problems.append("Homepage must leave startup and new tabs to Hearth")
     except FileNotFoundError:
@@ -681,8 +681,8 @@ def check_new_plugin_settings(root: Path) -> list[str]:
         problems += [f"Linter YAML rule {k} enabled" for k in on if k.startswith("yaml") or "yaml" in k]
         if lint.get("lintOnSave") is not True:
             problems.append("Linter lint on save off")
-        if "_system" not in lint.get("foldersToIgnore", []):
-            problems.append("Linter doesn't ignore _system")
+        if "99 System" not in lint.get("foldersToIgnore", []):
+            problems.append("Linter doesn't ignore 99 System")
     except FileNotFoundError:
         problems.append("Linter settings missing")
     return problems

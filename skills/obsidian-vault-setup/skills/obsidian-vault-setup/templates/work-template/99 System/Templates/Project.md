@@ -12,6 +12,17 @@ summary:
 tags: []
 ---
 
+## Briefing
+%% Everything an AI chat needs to answer questions about this project, so you can paste this section in on its own. Plain sentences in the first person, full names with each person's role, real dates, no "see below". The assistant keeps it current when it processes notes about this project. Write "Not known yet" rather than guess. %%
+What:
+Why:
+Who:
+Where:
+When:
+Where it stands:
+Decided so far:
+Open questions:
+
 ## Summary
 %% One plain sentence: what this is and why it matters. Copy it into the summary property. %%
 
@@ -54,7 +65,7 @@ tags: []
 ```dataview
 TASK
 FROM [[]]
-WHERE !completed AND !contains(file.path, "_system") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
+WHERE !completed AND !contains(file.path, "99 System") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
 ```
 
 ## Related notes
@@ -65,7 +76,7 @@ filters:
     - file.hasLink(this.file)
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Related notes

@@ -12,14 +12,14 @@ tags: [home]
 - [[Inbox.base|Inbox]]: everything not yet processed.
 - [[Projects.base|Projects]], [[Meetings.base|Meetings]], [[People.base|People]], [[Timeline.base|Timeline]]
 - [[Admin]]: tasks that belong to no project.
-- How this vault works: [[_system/README|README]]
+- How this vault works: [[99 System/README|README]]
 
 ## Needs attention
 Overdue:
 ```tasks
 not done
 due before today
-path does not include _system
+path does not include 99 System
 sort by due
 group by filename
 ```
@@ -28,14 +28,14 @@ Waiting on someone:
 ```tasks
 not done
 tags include #waiting
-path does not include _system
+path does not include 99 System
 group by filename
 ```
 
 Active projects with no open task:
 ```dataview
 LIST
-FROM -"_system"
+FROM -"99 System"
 WHERE type = "project" AND status = "active" AND length(filter(file.tasks, (t) => !t.completed)) = 0
 ```
 
@@ -43,7 +43,7 @@ Finished projects not yet archived:
 ```base
 filters:
   and:
-    - file.inFolder("Projects")
+    - file.inFolder("01 Projects")
     - 'type == "project"'
     - or:
         - 'status == "done"'
@@ -63,7 +63,7 @@ formulas:
   day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
 filters:
   and:
-    - file.inFolder("Inbox")
+    - file.inFolder("00 Inbox")
     - 'formula.day'
     - 'formula.day < today() - "30d"'
 views:
@@ -82,7 +82,7 @@ views:
 ```tasks
 not done
 due today
-path does not include _system
+path does not include 99 System
 group by filename
 ```
 
@@ -93,7 +93,7 @@ filters:
     - 'type == "area"'
     - 'status != "retired"'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Areas
@@ -109,7 +109,7 @@ filters:
   and:
     - 'type == "map"'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Maps

@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.inFolder("Inbox")
+    - file.inFolder("00 Inbox")
 formulas:
   day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
 views:

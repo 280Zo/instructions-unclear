@@ -13,7 +13,7 @@ tags: [daily]
 %% Tasks finished this day, tasks due this day, and tasks written in this note, grouped into done and open. Overdue tasks are on Home. %%
 ```tasks
 (done on {{query.file.filenameWithoutExtension}}) OR (due on {{query.file.filenameWithoutExtension}}) OR (path includes {{query.file.path}})
-path does not include _system
+path does not include 99 System
 group by status.name
 sort by due
 ```
@@ -28,7 +28,7 @@ filters:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Notes dated today

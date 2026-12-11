@@ -13,7 +13,7 @@ Shared properties, plus:
 
 - `status`: `open`, or `processed` once every item has been dealt with.
 
-A daily note has `title` and `date` both set to the day, with the title quoted so it stays text (`title: "2026-12-02"`), and `tags: [daily]`. Its file is `Inbox/YYYY-MM-DD.md`.
+A daily note has `title` and `date` both set to the day, with the title quoted so it stays text (`title: "2026-12-02"`), and `tags: [daily]`. Its file is `00 Inbox/YYYY-MM-DD.md`.
 
 A capture note has a short descriptive title and `tags: [inbox]`.
 
@@ -37,7 +37,7 @@ Query for `## Tasks for this day`. Its `{{query.file...}}` placeholders belong t
 ````markdown
 ```tasks
 (done on {{query.file.filenameWithoutExtension}}) OR (due on {{query.file.filenameWithoutExtension}}) OR (path includes {{query.file.path}})
-path does not include _system
+path does not include 99 System
 group by status.name
 sort by due
 ```
@@ -54,7 +54,7 @@ filters:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Notes dated today
@@ -97,7 +97,7 @@ tags: [daily]
 ## Tasks for this day
 ```tasks
 (done on {{query.file.filenameWithoutExtension}}) OR (due on {{query.file.filenameWithoutExtension}}) OR (path includes {{query.file.path}})
-path does not include _system
+path does not include 99 System
 group by status.name
 sort by due
 ```
@@ -111,7 +111,7 @@ filters:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Notes dated today

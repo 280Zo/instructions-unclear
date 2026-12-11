@@ -1,37 +1,42 @@
-Run this once in a fresh copy of the vault, after the setup steps in the vault's `_system/README.md`. Never open the stored template (the obsidian-vault-setup skill's `templates/work-template` folder) in Obsidian: that writes machine state (`workspace.json`) into the master. The check script can't see these, because they only happen inside Obsidian. Delete the test notes afterwards.
+Run this once in a fresh copy of the vault, after the setup steps in the vault's `99 System/README.md`. Never open the stored template (the obsidian-vault-setup skill's `templates/work-template` folder) in Obsidian: that writes machine state (`workspace.json`) into the master. The check script can't see these, because they only happen inside Obsidian. Delete the test notes afterwards.
 
 ## Plugins and settings
-- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Homepage, Omnisearch, Editing Toolbar, Linter and Remotely Save, all enabled.
+- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Homepage, Omnisearch, Editing Toolbar, Linter, Remotely Save and Janitor, all enabled.
 - [ ] Settings, Templater shows Trigger Templater on new file creation switched off, with no folder or file regex rules.
 - [ ] Settings, Hearth, Behaviour, Privacy & network: Disable external calls is on.
-- [ ] Settings, Linter: only the spacing and paste rules are on, no YAML rules, lint on save is on, and `_system` is in the ignored folders.
-- [ ] Settings, Hotkeys: Alt+C and Alt+D aren't listed as conflicts. If one is, pick another combination and note it in the README.
+- [ ] Settings, Linter: only the spacing and paste rules are on, no YAML rules, lint on save is on, and `99 System` is in the ignored folders.
+- [ ] Settings, Hotkeys: Alt+C, Alt+D and Ctrl+Shift+8 aren't listed as conflicts. If one is, pick another combination and note it in the README.
 
 ## Start page
 - [ ] Restart Obsidian. Hearth's dashboard opens. A new tab also shows Hearth.
-- [ ] Run Set up Hearth (first-run wizard) and add a card embedding `Maps/Home.md`. It shows Needs attention and Today.
-- [ ] The Homepage ribbon button opens `Maps/Home.md` in reading view.
+- [ ] Run Set up Hearth (first-run wizard) and add a card embedding `04 Maps/Home.md`. It shows Needs attention and Today.
+- [ ] The Homepage ribbon button opens `04 Maps/Home.md` in reading view.
 
 ## Capture
-- [ ] With no daily note for today, press Alt+C and type "Idea: test". `Inbox/<today>.md` appears, its title and date properties show today's date (not `{{date:YYYY-MM-DD}}`), and the line sits at the end of Items, above Tasks for this day.
+- [ ] With no daily note for today, press Alt+C and type "Idea: test". `00 Inbox/<today>.md` appears, its title and date properties show today's date (not `{{date:YYYY-MM-DD}}`), and the line sits at the end of Items, above Tasks for this day.
 - [ ] Press Alt+C again with "Learn: second test". It lands under the first line, still inside Items.
 - [ ] Delete today's daily note, then press Alt+D. It's created again and filled from the Daily template (title and date show today's date, not `{{date:YYYY-MM-DD}}`), with Templater's trigger still off.
-- [ ] Drop a note containing the text `<% tp.date.now() %>` into `Inbox/` from outside Obsidian. The text stays as written.
+- [ ] Drop a note containing the text `<% tp.date.now() %>` into `00 Inbox/` from outside Obsidian. The text stays as written.
 
 ## Formatting
 - [ ] Copy a few paragraphs and a heading from a web page in Firefox and paste them into a test note. Extra blank lines are collapsed and leading or trailing whitespace is gone.
 - [ ] Save the note (or run Linter: Lint the current file). Headings get one blank line around them, and lists, tables and code blocks are spaced consistently. Frontmatter is unchanged.
 - [ ] Select some text and use the Editing Toolbar's bold and heading buttons.
+- [ ] Select three plain lines and press Ctrl+Shift+8. Each becomes a bullet. Press it again and the bullets go away.
+
+## Cleanup
+- [ ] Paste an image into a test note, so it lands in `99 System/Attachments/`. Delete the embed from the note, keep the note, and restart Obsidian. Janitor lists the image as an orphan and asks first. Choose the Obsidian trash: the image moves to `.trash/`.
+- [ ] Janitor doesn't list anything in `99 System/Templates` or `99 System/Bases`.
 
 ## New notes
-- [ ] Command palette, QuickAdd: New meeting. You're asked for a name, the note is created in `Inbox/`, and `date` and `time` are filled in.
-- [ ] Do the same for New project and New person. Both land in `Inbox/`.
+- [ ] Command palette, QuickAdd: New meeting. You're asked for a name, the note is created in `00 Inbox/`, and `date` and `time` are filled in.
+- [ ] Do the same for New project and New person. Both land in `00 Inbox/`.
 - [ ] The QuickAdd list has no weekly review command.
 
 ## Views
 - [ ] Today's daily note lists the test meeting under Notes dated today, and doesn't list itself.
-- [ ] Paste an old-style md-note export into `Inbox/` with `created: <today>` and no `date`. It also appears under Notes dated today.
-- [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `_system/Templates/` show up anywhere.
+- [ ] Paste an old-style md-note export into `00 Inbox/` with `created: <today>` and no `date`. It also appears under Notes dated today.
+- [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `04 Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `99 System/Templates/` show up anywhere.
 - [ ] Add `- [ ] Old task 📅 2020-01-01` and `- [ ] Chase vendor #waiting` to a test note. Home's Needs attention lists them under Overdue and Waiting on someone.
 - [ ] Set a test project's `status` to `active` with no tasks: it appears under Active projects with no open task. Set it to `done`: it appears under Finished projects not yet archived.
 - [ ] Set the meeting's `project` to the test project. The project note lists the meeting under Related notes and the test task under Tasks.
@@ -43,4 +48,4 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 
 ## Past days
 - [ ] The Timeline view lists the test meeting under today's date.
-- [ ] Click a link to a day with no daily note, such as `[[2020-01-01]]`. An empty note appears in `Inbox/` and nothing else happens. Delete it.
+- [ ] Click a link to a day with no daily note, such as `[[2020-01-01]]`. An empty note appears in `00 Inbox/` and nothing else happens. Delete it.

@@ -45,7 +45,7 @@ Paste the material or attach files and ask for notes: "turn this into meeting no
 
 Notes come back as Markdown blocks to paste. If you name your vault folder, it can find and update notes there instead. It shows every change, move and delete and does them only after you say yes, every time, including one-line fixes and status changes. A yes covers only the changes it showed you. Processing asks twice: once for the triage, once for the exact changes. Nothing is tied to a schedule; it runs when you ask.
 
-In a vault built with the `Inbox/`, `Resources/`, `Areas/` and `Maps/` layout described in `reference/work-vault.md`, new notes from material land in `Inbox/`, and processing files them by type. Tasks move, open or done, to their project, their area or `Areas/Admin.md`, and an idea worth keeping becomes a project with status `proposed`. In any other vault, it asks where each note should go.
+In a vault built with the `00 Inbox/`, `03 Resources/`, `02 Areas/` and `04 Maps/` layout described in `reference/work-vault.md`, new notes from material land in `00 Inbox/`, and processing files them by type. Tasks move, open or done, to their project, their area or `02 Areas/Admin.md`, and an idea worth keeping becomes a project with status `proposed`. In any other vault, it asks where each note should go.
 
 For a broader write-up of gathered material for an audience, use [`report`](../report/). For a document another AI session picks up, use [`handoff`](../handoff/).
 

@@ -1,7 +1,7 @@
 {
   "data_version": 2,
   "command_timeout": 5,
-  "templates_folder": "_system/Templates",
+  "templates_folder": "99 System/Templates",
   "templates_pairs": [],
   "trigger_on_file_creation_mode": "none",
   "only_trigger_for_matching_files": true,

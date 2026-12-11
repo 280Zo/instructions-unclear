@@ -1,7 +1,7 @@
 {
   "newFileLocation": "folder",
-  "newFileFolderPath": "Inbox",
-  "attachmentFolderPath": "_system/Attachments",
+  "newFileFolderPath": "00 Inbox",
+  "attachmentFolderPath": "99 System/Attachments",
   "alwaysUpdateLinks": true,
   "showUnsupportedFiles": false,
   "propertiesInDocument": "visible"

@@ -7,14 +7,14 @@
       "command": true,
       "appendLink": false,
       "copyLinkToClipboard": false,
-      "captureTo": "Inbox/{{DATE:YYYY-MM-DD}}.md",
+      "captureTo": "00 Inbox/{{DATE:YYYY-MM-DD}}.md",
       "captureToActiveFile": false,
       "captureToCanvasNodeId": "",
       "activeFileWritePosition": "cursor",
       "createFileIfItDoesntExist": {
         "enabled": true,
         "createWithTemplate": true,
-        "template": "_system/Templates/Daily.md"
+        "template": "99 System/Templates/Daily.md"
       },
       "format": {
         "enabled": true,
@@ -60,7 +60,7 @@
       "name": "New inbox capture",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Inbox capture.md",
+      "templatePath": "99 System/Templates/Inbox capture.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -69,7 +69,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -93,7 +93,7 @@
       "name": "New meeting",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Meeting.md",
+      "templatePath": "99 System/Templates/Meeting.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -102,7 +102,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -126,7 +126,7 @@
       "name": "New project",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Project.md",
+      "templatePath": "99 System/Templates/Project.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -135,7 +135,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -159,7 +159,7 @@
       "name": "New area",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Area.md",
+      "templatePath": "99 System/Templates/Area.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -168,7 +168,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -192,7 +192,7 @@
       "name": "New how-to",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/How-to.md",
+      "templatePath": "99 System/Templates/How-to.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -201,7 +201,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -225,7 +225,7 @@
       "name": "New research",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Research.md",
+      "templatePath": "99 System/Templates/Research.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -234,7 +234,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -258,7 +258,7 @@
       "name": "New decision",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Decision.md",
+      "templatePath": "99 System/Templates/Decision.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -267,7 +267,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -291,7 +291,7 @@
       "name": "New session",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Session.md",
+      "templatePath": "99 System/Templates/Session.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -300,7 +300,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -324,7 +324,7 @@
       "name": "New person",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Person.md",
+      "templatePath": "99 System/Templates/Person.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -333,7 +333,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -357,7 +357,7 @@
       "name": "New reference",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Reference.md",
+      "templatePath": "99 System/Templates/Reference.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -366,7 +366,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,
@@ -390,7 +390,7 @@
       "name": "New map of content",
       "type": "Template",
       "command": true,
-      "templatePath": "_system/Templates/Map of Content.md",
+      "templatePath": "99 System/Templates/Map of Content.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""
@@ -399,7 +399,7 @@
       "folder": {
         "enabled": true,
         "folders": [
-          "Inbox"
+          "00 Inbox"
         ],
         "chooseWhenCreatingNote": false,
         "createInSameFolderAsActiveFile": false,

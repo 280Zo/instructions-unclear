@@ -13,11 +13,12 @@ Shared properties, plus:
 
 ## Sections, in this order
 
-1. `## Purpose`: what the responsibility is and why it's the user's.
-2. `## Standards to keep`: what "fine" looks like, so it's clear when the area needs attention. Only standards the material states.
-3. `## Active projects`: the query below, copied as is.
-4. `## Tasks`: recurring tasks and loose tasks that belong to the area but to no project, as task lines.
-5. `## Recent notes`: the query below, copied as is.
+1. `## Briefing`: the eight lines described under "Briefings" in `SKILL.md`.
+2. `## Purpose`: what the responsibility is and why it's the user's.
+3. `## Standards to keep`: what "fine" looks like, so it's clear when the area needs attention. Only standards the material states.
+4. `## Active projects`: the query below, copied as is.
+5. `## Tasks`: recurring tasks and loose tasks that belong to the area but to no project, as task lines.
+6. `## Recent notes`: the query below, copied as is.
 
 Query for `## Active projects`:
 
@@ -30,7 +31,7 @@ filters:
     - 'status != "done"'
     - 'status != "cancelled"'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Active projects
@@ -52,7 +53,7 @@ filters:
     - 'type != "project"'
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Recent notes
@@ -81,6 +82,16 @@ source: brain dump
 tags: [platform]
 ---
 
+## Briefing
+What: the platform team's on-call rota and handoffs.
+Why: the rota has to stay staffed and every handoff written down.
+Who: [[Marco Diaz]] owns the area.
+Where: the platform team.
+When: ongoing, with handoff notes due every Friday.
+Where it stands: Not known yet.
+Decided so far: Not known yet.
+Open questions: Not known yet.
+
 ## Purpose
 Keep the platform on-call rota staffed and handoffs written.
 
@@ -96,7 +107,7 @@ filters:
     - 'status != "done"'
     - 'status != "cancelled"'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Active projects
@@ -118,7 +129,7 @@ filters:
     - 'type != "project"'
     - 'file.path != this.file.path'
     - not:
-        - file.inFolder("_system")
+        - file.inFolder("99 System")
 views:
   - type: table
     name: Recent notes

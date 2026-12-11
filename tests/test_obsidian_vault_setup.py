@@ -36,9 +36,9 @@ class TemplateTests(unittest.TestCase):
         self.assertTrue((theme / "manifest.json").is_file())
 
     def test_empty_folders_kept(self):
-        for rel in ["Inbox", "Archive", "Projects", "_system/Attachments", "Resources/Meetings",
-                    "Resources/How-tos", "Resources/Research", "Resources/Decisions", "Resources/Sessions",
-                    "Resources/People", "Resources/References"]:
+        for rel in ["00 Inbox", "05 Archive", "01 Projects", "99 System/Attachments", "03 Resources/Meetings",
+                    "03 Resources/How-tos", "03 Resources/Research", "03 Resources/Decisions", "03 Resources/Sessions",
+                    "03 Resources/People", "03 Resources/References"]:
             self.assertTrue((TEMPLATE / rel / ".keep").is_file(), rel)
 
     def test_no_old_paths(self):
@@ -48,6 +48,15 @@ class TemplateTests(unittest.TestCase):
 
     def test_no_machine_state(self):
         self.assertEqual(list((TEMPLATE / STORE_DIRNAME).glob("workspace*.json")), [])
+
+    def test_bullet_list_hotkey(self):
+        keys = json.loads((TEMPLATE / STORE_DIRNAME / "hotkeys.json").read_text(encoding="utf-8"))
+        self.assertEqual(keys.get("editor:toggle-bullet-list"), [{"modifiers": ["Mod", "Shift"], "key": "8"}])
+
+    def test_top_level_folders_numbered(self):
+        top = sorted(p.name for p in TEMPLATE.iterdir() if p.is_dir() and p.name != STORE_DIRNAME)
+        self.assertEqual(top, ["00 Inbox", "01 Projects", "02 Areas", "03 Resources", "04 Maps", "05 Archive",
+                               "99 System"])
 
 
 def run_check(*args):
@@ -90,7 +99,7 @@ class CheckScriptTests(unittest.TestCase):
         # item doesn't stop .format() from running on a template's text date.
         vault = self.tmp / "template"
         shutil.copytree(TEMPLATE, vault)
-        daily = vault / "_system/Templates/Daily.md"
+        daily = vault / "99 System/Templates/Daily.md"
         text = daily.read_text(encoding="utf-8")
         old = text.replace(
             "    - 'if(formula.day, formula.day.format(\"YYYY-MM-DD\") == this.file.basename, false)'\n",
@@ -398,7 +407,7 @@ WORK_PLUGINS = {
     "templater-obsidian": "SilentVoid13/Templater", "quickadd": "chhoumann/quickadd", "hearth": "ondreu/Hearth",
     "homepage": "mirnovov/obsidian-homepage", "omnisearch": "scambier/obsidian-omnisearch",
     "editing-toolbar": "PKM-er/obsidian-editing-toolbar", "obsidian-linter": "platers/obsidian-linter",
-    "remotely-save": "remotely-save/remotely-save",
+    "remotely-save": "remotely-save/remotely-save", "janitor": "Canna71/obsidian-janitor",
 }
 
 
@@ -442,7 +451,7 @@ class SkillTextTests(unittest.TestCase):
         self.assertIn("absolute", skill)
 
     def test_docs_mention_known_hashes(self):
-        for path in [SKILL_DIR / "SKILL.md", ROOT / "README.md", TEMPLATE / "_system/README.md"]:
+        for path in [SKILL_DIR / "SKILL.md", ROOT / "README.md", TEMPLATE / "99 System/README.md"]:
             self.assertIn("known hash", path.read_text(encoding="utf-8"), path)
 
 
