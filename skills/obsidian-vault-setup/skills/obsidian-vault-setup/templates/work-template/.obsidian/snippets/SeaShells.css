@@ -1,0 +1,279 @@
+/* SeaShells for Obsidian — portable CSS snippet
+   Based on odysseyalive/omarchy-seashells-theme (Apache-2.0)
+   Colors from omarchy/themes/seashells/kitty.conf and seashells-light/kitty.conf
+
+   Install: copy this file into <vault>/.obsidian/snippets/ , then enable it in
+   Settings -> Appearance -> CSS snippets. Works in any vault, on any machine.
+
+   All variables follow the official Obsidian CSS variable reference:
+   https://docs.obsidian.md/Reference/CSS+variables/CSS+variables */
+
+/* Fonts: uses Inter / JetBrains Mono when installed on the OS,
+   otherwise falls back to sensible system fonts. */
+body {
+  --font-interface-theme: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-text-theme: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-monospace-theme: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* ============ Dark theme ============ */
+body.theme-dark {
+  /* Accent (--accent-h/s/l derive --color-accent) */
+  --accent-h: 193;
+  --accent-s: 82%;
+  --accent-l: 68%;
+
+  /* Base colors */
+  --color-base-00: #08131a;
+  --color-base-05: #0a1820;
+  --color-base-10: #0b1c26;
+  --color-base-20: #0f2838;
+  --color-base-25: #12293a;
+  --color-base-30: #14364a;
+  --color-base-35: #1e4862;
+  --color-base-40: #35657f;
+  --color-base-50: #4f7d92;
+  --color-base-60: #618c98;
+  --color-base-70: #86abb3;
+  --color-base-100: #deb88d;
+
+  /* Surfaces */
+  --background-primary: #08131a;
+  --background-primary-alt: #0f2838;
+  --background-secondary: #0b1c26;
+  --background-secondary-alt: #0f2838;
+  --background-modifier-hover: #12293a;
+  --background-modifier-active-hover: #18374a;
+  --background-modifier-border: #1e4862;
+  --background-modifier-border-hover: #2a5a74;
+  --background-modifier-border-focus: #50a3b5;
+  --background-modifier-error: #d38677;
+  --background-modifier-success: #50a3b5;
+  --background-modifier-form-field: #0f2838;
+
+  /* Interactive */
+  --interactive-normal: #0f2838;
+  --interactive-hover: #12293a;
+  --interactive-accent: #2d6870;
+  --interactive-accent-hover: #50a3b5;
+
+  /* Text */
+  --text-normal: #deb88d;
+  --text-muted: #86abb3;
+  --text-faint: #618c98;
+  --text-on-accent: #08131a;
+  --text-on-accent-inverted: #fef9f2;
+  --text-accent: #68d3f0;
+  --text-accent-hover: #50a3b5;
+  --text-success: #6fd08c;
+  --text-warning: #fba02f;
+  --text-error: #d38677;
+  --text-selection: #1e4862;
+  --text-highlight-bg: #1e4862;
+
+  /* Headings */
+  --h1-color: #fdd29e;
+  --h2-color: #fee3cd;
+  --h3-color: #68d3f0;
+  --h4-color: #50a3b5;
+  --h5-color: #86abb3;
+  --h6-color: #618c98;
+
+  /* Text formatting */
+  --bold-color: #fba02f;
+  --italic-color: #86abb3;
+
+  /* Links */
+  --link-color: #68d3f0;
+  --link-color-hover: #50a3b5;
+  --link-unresolved-color: #d38677;
+  --link-external-color: #68d3f0;
+  --link-external-color-hover: #50a3b5;
+
+  /* Tags */
+  --tag-color: #9adcf0;
+  --tag-color-hover: #c9ecf7;
+  --tag-background: #0f2838;
+  --tag-background-hover: #12293a;
+  --tag-border-color: #1e4862;
+
+  /* Code */
+  --code-background: #0f2838;
+  --code-normal: #bbe3ee;
+  --code-comment: #618c98;
+  --code-function: #fee3cd;
+  --code-important: #fba02f;
+  --code-keyword: #68d3f0;
+  --code-operator: #86abb3;
+  --code-property: #86abb3;
+  --code-punctuation: #86abb3;
+  --code-string: #deb88d;
+  --code-tag: #d38677;
+  --code-value: #fba02f;
+
+  /* Blockquotes */
+  --blockquote-border-color: #50a3b5;
+  --blockquote-background-color: #0b1c26;
+  --blockquote-color: #86abb3;
+
+  /* Tables */
+  --table-header-background: #0f2838;
+  --table-header-color: #86abb3;
+  --table-row-alt-background: #0b1c26;
+  --table-row-background-hover: #12293a;
+
+  /* Tabs */
+  --tab-container-background: #0b1c26;
+  --tab-background-active: #2d6870;
+  --tab-text-color: #86abb3;
+  --tab-text-color-active: #fef9f2;
+  --tab-text-color-focused: #86abb3;
+  --tab-text-color-focused-active: #fef9f2;
+  --tab-text-color-focused-active-current: #fef9f2;
+  --tab-divider-color: #1e4862;
+
+  /* Checkboxes */
+  --checkbox-color: #50a3b5;
+  --checkbox-color-hover: #68d3f0;
+  --checkbox-border-color: #424b52;
+  --checkbox-border-color-hover: #50a3b5;
+  --checkbox-marker-color: #08131a;
+  --checklist-done-color: #618c98;
+
+  /* Window frame */
+  --titlebar-background: #08131a;
+  --titlebar-background-focused: #08131a;
+  --titlebar-text-color: #deb88d;
+  --titlebar-text-color-focused: #deb88d;
+}
+
+/* ============ Light theme ============ */
+body.theme-light {
+  /* Accent */
+  --accent-h: 187;
+  --accent-s: 80%;
+  --accent-l: 30%;
+
+  /* Base colors */
+  --color-base-00: #fef9f2;
+  --color-base-05: #fbf4ea;
+  --color-base-10: #f3ece1;
+  --color-base-20: #e0d6c8;
+  --color-base-25: #d6cab8;
+  --color-base-30: #cfc4b2;
+  --color-base-35: #b8a796;
+  --color-base-40: #a5947f;
+  --color-base-50: #8a7a66;
+  --color-base-60: #6b7a83;
+  --color-base-70: #4a5a65;
+  --color-base-100: #0f2838;
+
+  /* Surfaces */
+  --background-primary: #fef9f2;
+  --background-primary-alt: #e0d6c8;
+  --background-secondary: #f3ece1;
+  --background-secondary-alt: #e0d6c8;
+  --background-modifier-hover: #e9e2d5;
+  --background-modifier-active-hover: #dfd5c6;
+  --background-modifier-border: #c8dde8;
+  --background-modifier-border-hover: #a9c6d6;
+  --background-modifier-border-focus: #50a3b5;
+  --background-modifier-error: #d05023;
+  --background-modifier-success: #2d6870;
+  --background-modifier-form-field: #e0d6c8;
+
+  /* Interactive */
+  --interactive-normal: #e0d6c8;
+  --interactive-hover: #e9e2d5;
+  --interactive-accent: #2d6870;
+  --interactive-accent-hover: #50a3b5;
+
+  /* Text */
+  --text-normal: #0f2838;
+  --text-muted: #4a5a65;
+  --text-faint: #618c98;
+  --text-on-accent: #fef9f2;
+  --text-on-accent-inverted: #08131a;
+  --text-accent: #0f7b8a;
+  --text-accent-hover: #027b9b;
+  --text-success: #2e8b57;
+  --text-warning: #d88821;
+  --text-error: #d05023;
+  --text-selection: #c8dde8;
+  --text-highlight-bg: #c8dde8;
+
+  /* Headings */
+  --h1-color: #d88821;
+  --h2-color: #c57a1a;
+  --h3-color: #0e8fb5;
+  --h4-color: #50a3b5;
+  --h5-color: #3a6a75;
+  --h6-color: #4a5a65;
+
+  /* Text formatting */
+  --bold-color: #d05023;
+  --italic-color: #3a6a75;
+
+  /* Links */
+  --link-color: #0f7b8a;
+  --link-color-hover: #027b9b;
+  --link-unresolved-color: #d05023;
+  --link-external-color: #0f7b8a;
+  --link-external-color-hover: #027b9b;
+
+  /* Tags */
+  --tag-color: #0f7b8a;
+  --tag-color-hover: #027b9b;
+  --tag-background: #e0d6c8;
+  --tag-background-hover: #e9e2d5;
+  --tag-border-color: #c8dde8;
+
+  /* Code */
+  --code-background: #e0d6c8;
+  --code-normal: #2d6870;
+  --code-comment: #618c98;
+  --code-function: #c57a1a;
+  --code-important: #d05023;
+  --code-keyword: #0e8fb5;
+  --code-operator: #4a5a65;
+  --code-property: #4a5a65;
+  --code-punctuation: #4a5a65;
+  --code-string: #a05a1e;
+  --code-tag: #d05023;
+  --code-value: #d88821;
+
+  /* Blockquotes */
+  --blockquote-border-color: #50a3b5;
+  --blockquote-background-color: #f3ece1;
+  --blockquote-color: #3a6a75;
+
+  /* Tables */
+  --table-header-background: #e0d6c8;
+  --table-header-color: #4a5a65;
+  --table-row-alt-background: #f3ece1;
+  --table-row-background-hover: #e9e2d5;
+
+  /* Tabs */
+  --tab-container-background: #f3ece1;
+  --tab-background-active: #2d6870;
+  --tab-text-color: #4a5a65;
+  --tab-text-color-active: #fef9f2;
+  --tab-text-color-focused: #4a5a65;
+  --tab-text-color-focused-active: #fef9f2;
+  --tab-text-color-focused-active-current: #fef9f2;
+  --tab-divider-color: #c8dde8;
+
+  /* Checkboxes */
+  --checkbox-color: #2d6870;
+  --checkbox-color-hover: #50a3b5;
+  --checkbox-border-color: #b8a796;
+  --checkbox-border-color-hover: #50a3b5;
+  --checkbox-marker-color: #fef9f2;
+  --checklist-done-color: #618c98;
+
+  /* Window frame */
+  --titlebar-background: #e0d6c8;
+  --titlebar-background-focused: #e0d6c8;
+  --titlebar-text-color: #0f2838;
+  --titlebar-text-color-focused: #0f2838;
+}

@@ -11,7 +11,6 @@ Minimum Obsidian version: 1.15.1
 | templater-obsidian | SilentVoid13/Templater |
 | quickadd | chhoumann/quickadd |
 | hearth | ondreu/Hearth |
-| homepage | mirnovov/obsidian-homepage |
 | omnisearch | scambier/obsidian-omnisearch |
 | editing-toolbar | PKM-er/obsidian-editing-toolbar |
 | obsidian-linter | platers/obsidian-linter |
@@ -42,13 +41,13 @@ Steps 4 to 8 are per device: repeat them on each computer that opens the vault.
 1. In Obsidian, choose Open folder as vault and pick the new vault folder.
 2. When Obsidian asks whether to trust the plugins, choose Trust author and enable plugins. If you missed it, go to Settings, Community plugins and turn off Restricted mode.
 3. In Settings, Templater, check that Trigger Templater on new file creation is off.
-4. Set up Hearth: in Settings, Hearth, Behaviour, Privacy & network, check that Disable external calls is on. Then run Set up Hearth (first-run wizard) from the command palette, and add a card that embeds `04 Maps/Home.md`.
+4. Hearth comes preset (title hidden, cards and background at 80% opacity), so don't run its first-run wizard. In Settings, Hearth, Behaviour, Privacy & network, check that Disable external calls is on. For a daily background, put pictures or videos in `99 System/Wallpapers/` and turn on Enable startup templates in Settings, Templater.
 5. In Settings, Core plugins, File recovery, set the history length to 30 days.
 6. Back up the vault folder somewhere that isn't this computer, on a schedule you'll keep, and test a restore once. Check what your employer allows first.
 7. Only if you need the vault on more than one device and your employer allows the service: back up first, then set up Remotely Save with an encryption password kept in your password manager. Run one manual sync before turning on scheduled sync.
 8. Let Omnisearch build its index, then try Vault search from the command palette.
-9. Set up Janitor in Settings, Janitor: scan at startup with confirmation, orphan files only (empty files, big files and expired notes off), exclude `99 System/Templates` and `99 System/Bases` but not `99 System/Attachments`, and send removed files to the Obsidian trash.
-10. Check the hotkeys (Alt+C adds to today's daily note, Alt+D opens it, Ctrl+Shift+8 toggles a bullet list) and that the Seashell theme loaded.
+9. Janitor comes preset (runs at startup and asks first; orphan files and empty notes, ignoring frontmatter; `99 System` Templates, Bases, Wallpapers and Scripts excluded; removed files go to the Obsidian trash). Check it in Settings, Janitor.
+10. Check the hotkeys (Alt+C adds to today's daily note, Alt+D opens it, Ctrl+Shift+8 toggles a bullet list) and that the SeaShells colors loaded (tan text, cyan links, dark blue background).
 11. Work through the manual checklist once.
 
 ## Manual checklist

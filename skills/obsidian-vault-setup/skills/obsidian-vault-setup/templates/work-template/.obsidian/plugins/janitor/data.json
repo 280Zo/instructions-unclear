@@ -1,0 +1,27 @@
+{
+  "runAtStartup": true,
+  "addRibbonIcon": true,
+  "promptUser": true,
+  "promptForBigFiles": true,
+  "attachmentsExtensions": ".jpg|.jpeg|.png|.gif|.svg|.pdf|.webp|.webm|.m4a|.mp3|.wav|.ogg",
+  "defaultOperation": "trash",
+  "expiredAttribute": "expires",
+  "expiredDateFormat": "YYYY-MM-DD",
+  "sizeLimitKb": 1024,
+  "processOrphans": true,
+  "ignoreBaseFiles": true,
+  "processEmpty": true,
+  "emptyIgnoresFrontmatter": true,
+  "processEmptyFolders": false,
+  "processExpired": false,
+  "processBig": false,
+  "honorObsidianExcludedFiles": true,
+  "excludedFilesFilters": [
+    "^99 System/Templates/",
+    "^99 System/Bases/",
+    "^99 System/Wallpapers/",
+    "^99 System/Scripts/"
+  ],
+  "includedFilesFilters": [],
+  "debugLogging": false
+}

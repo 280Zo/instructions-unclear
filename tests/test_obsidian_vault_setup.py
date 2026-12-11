@@ -27,16 +27,51 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(found, [])
 
     def test_plugin_settings_kept(self):
-        for pid in ["hearth", "homepage", "obsidian-linter", "quickadd", "templater-obsidian"]:
+        for pid in ["hearth", "obsidian-linter", "quickadd", "templater-obsidian", "editing-toolbar", "janitor"]:
             self.assertTrue((TEMPLATE / STORE_DIRNAME / "plugins" / pid / "data.json").is_file(), pid)
 
-    def test_seashell_kept(self):
-        theme = TEMPLATE / STORE_DIRNAME / "themes/Seashell"
-        self.assertTrue((theme / "theme.css").is_file())
-        self.assertTrue((theme / "manifest.json").is_file())
+    def test_seashells_snippet_replaces_theme(self):
+        self.assertTrue((TEMPLATE / STORE_DIRNAME / "snippets/SeaShells.css").is_file())
+        self.assertFalse((TEMPLATE / STORE_DIRNAME / "themes/Seashell").exists())
+        appearance = json.loads((TEMPLATE / STORE_DIRNAME / "appearance.json").read_text(encoding="utf-8"))
+        self.assertEqual(appearance.get("cssTheme"), "")
+        self.assertIn("SeaShells", appearance.get("enabledCssSnippets", []))
+
+    def test_daily_template_path_has_extension(self):
+        # Obsidian's Daily notes setting shows "not found" for a path without .md.
+        dn = json.loads((TEMPLATE / STORE_DIRNAME / "daily-notes.json").read_text(encoding="utf-8"))
+        self.assertEqual(dn["template"], "99 System/Templates/Daily.md")
+        self.assertTrue((TEMPLATE / dn["template"]).is_file())
+
+    def test_homepage_removed(self):
+        community = json.loads((TEMPLATE / STORE_DIRNAME / "community-plugins.json").read_text(encoding="utf-8"))
+        self.assertNotIn("homepage", community)
+        self.assertFalse((TEMPLATE / STORE_DIRNAME / "plugins/homepage").exists())
+
+    def test_editing_toolbar_ai_popup_answered(self):
+        ai = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/editing-toolbar/data.json").read_text(encoding="utf-8"))["ai"]
+        self.assertIs(ai["enabled"], False)
+        self.assertIs(ai["onboardingShown"], True)
+        self.assertIs(ai["showAIContextMenu"], False)
+
+    def test_extra_core_plugins_on(self):
+        core = json.loads((TEMPLATE / STORE_DIRNAME / "core-plugins.json").read_text(encoding="utf-8"))
+        for p in ["audio-recorder", "footnotes", "workspaces"]:
+            self.assertIs(core.get(p), True, p)
+
+    def test_wallpaper_script_offline_and_registered(self):
+        script = TEMPLATE / "99 System/Scripts/Wallpaper of the day.md"
+        text = script.read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"https?://|requestUrl|fetch\(")
+        tp = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/templater-obsidian/data.json").read_text(encoding="utf-8"))
+        self.assertEqual(tp["startup_templates"], ["99 System/Scripts/Wallpaper of the day.md"])
+        self.assertEqual(tp["trigger_on_file_creation_mode"], "none")
+        wallpapers = TEMPLATE / "99 System/Wallpapers"
+        self.assertEqual(sorted(p.name for p in wallpapers.iterdir()), [".keep"])
 
     def test_empty_folders_kept(self):
-        for rel in ["00 Inbox", "05 Archive", "01 Projects", "99 System/Attachments", "03 Resources/Meetings",
+        for rel in ["00 Inbox", "05 Archive", "01 Projects", "99 System/Attachments", "99 System/Wallpapers",
+                    "03 Resources/Meetings",
                     "03 Resources/How-tos", "03 Resources/Research", "03 Resources/Decisions", "03 Resources/Sessions",
                     "03 Resources/People", "03 Resources/References"]:
             self.assertTrue((TEMPLATE / rel / ".keep").is_file(), rel)
@@ -405,7 +440,7 @@ class FetchTests(unittest.TestCase):
 WORK_PLUGINS = {
     "obsidian-tasks-plugin": "obsidian-tasks-group/obsidian-tasks", "dataview": "blacksmithgu/obsidian-dataview",
     "templater-obsidian": "SilentVoid13/Templater", "quickadd": "chhoumann/quickadd", "hearth": "ondreu/Hearth",
-    "homepage": "mirnovov/obsidian-homepage", "omnisearch": "scambier/obsidian-omnisearch",
+    "omnisearch": "scambier/obsidian-omnisearch",
     "editing-toolbar": "PKM-er/obsidian-editing-toolbar", "obsidian-linter": "platers/obsidian-linter",
     "remotely-save": "remotely-save/remotely-save", "janitor": "Canna71/obsidian-janitor",
 }

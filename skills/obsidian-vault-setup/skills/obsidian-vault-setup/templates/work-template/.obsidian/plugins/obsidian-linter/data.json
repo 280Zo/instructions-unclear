@@ -1,7 +1,7 @@
 {
   "ruleConfigs": {
     "consecutive-blank-lines": {
-      "enabled": true
+      "enabled": false
     },
     "heading-blank-lines": {
       "enabled": true
@@ -16,7 +16,7 @@
       "enabled": true
     },
     "empty-line-around-tables": {
-      "enabled": true
+      "enabled": false
     },
     "empty-line-around-blockquotes": {
       "enabled": true
@@ -38,10 +38,30 @@
     },
     "prevent-double-list-item-indicator-on-paste": {
       "enabled": true
+    },
+    "convert-bullet-list-markers": {
+      "enabled": true
+    },
+    "emphasis-style": {
+      "enabled": true,
+      "style": "consistent"
+    },
+    "remove-empty-list-markers": {
+      "enabled": true
+    },
+    "align-table-columns": {
+      "enabled": true
+    },
+    "remove-link-spacing": {
+      "enabled": true
+    },
+    "remove-hyphens-on-paste": {
+      "enabled": true
     }
   },
   "lintOnSave": true,
   "displayChanged": true,
+  "suppressMessageWhenNoChange": true,
   "foldersToIgnore": [
     "99 System"
   ],

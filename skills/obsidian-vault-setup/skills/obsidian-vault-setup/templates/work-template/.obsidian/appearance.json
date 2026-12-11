@@ -1,5 +1,8 @@
 {
   "showRibbon": true,
   "theme": "obsidian",
-  "cssTheme": "Seashell"
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "SeaShells"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "folder": "00 Inbox",
   "format": "YYYY-MM-DD",
-  "template": "99 System/Templates/Daily",
+  "template": "99 System/Templates/Daily.md",
   "autorun": false
 }

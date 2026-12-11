@@ -48,7 +48,7 @@ Follow [Removing or replacing a component](../../AGENTS.md#removing-or-replacing
 
 ### Update
 
-The skill is written for this repo. The Seashell theme in `templates/work-template/.obsidian/themes/Seashell/` is an unchanged copy of an upstream commit (see [Origin](#origin)); recheck it with [Check for updates](../../AGENTS.md#check-for-updates). Plugins aren't stored, so there are no plugin pins to update. When a template changes, its check script must pass with `--template`, and `tests/test_obsidian_vault_setup.py` must pass.
+The skill is written for this repo, including the SeaShells snippet in `templates/work-template/.obsidian/snippets/`. Plugins aren't stored, so there are no plugin pins to update. When a template changes, its check script must pass with `--template`, and `tests/test_obsidian_vault_setup.py` must pass.
 
 ## For agents: routing and updates
 
@@ -57,4 +57,4 @@ The skill is written for this repo. The Seashell theme in `templates/work-templa
 
 ## Origin
 
-Written for this repo. [MIT](../../LICENSE), © 280Zo. The Seashell theme files are an unchanged copy of [gabrielfrimodig/obsidian-seashell](https://github.com/gabrielfrimodig/obsidian-seashell) at commit `54f09be803708af16dbdf5b9de7ed8ad6ccbef8c`. [MIT](../../THIRD_PARTY_LICENSES.md#gabrielfrimodigobsidian-seashell), © 2026 Gabriel Frimodig. Plugins are downloaded from their own repositories at setup and aren't distributed here.
+Written for this repo. [MIT](../../LICENSE), © 280Zo. The SeaShells snippet's colors come from [odysseyalive/omarchy-seashells-theme](https://github.com/odysseyalive/omarchy-seashells-theme), [Apache-2.0](../../THIRD_PARTY_LICENSES.md#odysseyaliveomarchy-seashells-theme). Wallpapers aren't distributed; the template ships an empty `99 System/Wallpapers/` folder. Plugins are downloaded from their own repositories at setup and aren't distributed here.

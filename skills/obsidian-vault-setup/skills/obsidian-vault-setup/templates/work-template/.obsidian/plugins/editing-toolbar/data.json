@@ -1,0 +1,9 @@
+{
+  "ai": {
+    "enabled": false,
+    "onboardingShown": true,
+    "consentAccepted": false,
+    "showAIContextMenu": false,
+    "enableInlineCompletion": false
+  }
+}

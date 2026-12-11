@@ -1,16 +1,23 @@
 Run this once in a fresh copy of the vault, after the setup steps in the vault's `99 System/README.md`. Never open the stored template (the obsidian-vault-setup skill's `templates/work-template` folder) in Obsidian: that writes machine state (`workspace.json`) into the master. The check script can't see these, because they only happen inside Obsidian. Delete the test notes afterwards.
 
 ## Plugins and settings
-- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Homepage, Omnisearch, Editing Toolbar, Linter, Remotely Save and Janitor, all enabled.
+- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Omnisearch, Editing Toolbar, Linter, Remotely Save and Janitor, all enabled.
 - [ ] Settings, Templater shows Trigger Templater on new file creation switched off, with no folder or file regex rules.
 - [ ] Settings, Hearth, Behaviour, Privacy & network: Disable external calls is on.
 - [ ] Settings, Linter: only the spacing and paste rules are on, no YAML rules, lint on save is on, and `99 System` is in the ignored folders.
 - [ ] Settings, Hotkeys: Alt+C, Alt+D and Ctrl+Shift+8 aren't listed as conflicts. If one is, pick another combination and note it in the README.
+- [ ] On the first start, no Editing Toolbar popup offers AI editing. Settings, Editing Toolbar shows AI Editor off, and right-clicking in a note shows no AI Tools menu.
+- [ ] Settings, Appearance: the theme is Default, and SeaShells is on under CSS snippets. Text is tan and links are cyan on dark blue.
+- [ ] Settings, Core plugins: Audio recorder, Footnotes view and Workspaces are on. Record a few seconds from the ribbon's microphone button: the file lands in `99 System/Attachments/` and is embedded in the open note.
 
 ## Start page
 - [ ] Restart Obsidian. Hearth's dashboard opens. A new tab also shows Hearth.
-- [ ] Run Set up Hearth (first-run wizard) and add a card embedding `04 Maps/Home.md`. It shows Needs attention and Today.
-- [ ] The Homepage ribbon button opens `04 Maps/Home.md` in reading view.
+- [ ] Without running Hearth's wizard, the dashboard shows a clock, Today, a calendar, Recent and Vault stats, with no title. Settings, Hearth shows card opacity and background opacity at 80%.
+- [ ] Settings, Daily notes shows Template file location `99 System/Templates/Daily.md` with no "not found" warning.
+- [ ] Put two pictures and one mp4 in `99 System/Wallpapers/`, turn on Enable startup templates in Settings, Templater, and restart Obsidian. The dashboard shows one of them as its background, and Settings, Hearth shows that file as the background. Disable external calls is still on.
+- [ ] Rename the files so a different one sorts first for today (or change the computer's date by a day) and restart: the background changes. A dashboard set to a solid color keeps its color.
+- [ ] Janitor doesn't list anything in `99 System/Wallpapers`.
+- [ ] The Bookmarks pane opens `04 Maps/Home.md`.
 
 ## Capture
 - [ ] With no daily note for today, press Alt+C and type "Idea: test". `00 Inbox/<today>.md` appears, its title and date properties show today's date (not `{{date:YYYY-MM-DD}}`), and the line sits at the end of Items, above Tasks for this day.

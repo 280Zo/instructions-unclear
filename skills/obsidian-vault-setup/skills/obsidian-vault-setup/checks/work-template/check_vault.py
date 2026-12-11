@@ -28,6 +28,8 @@ FOLDERS = [
     "99 System/Templates",
     "99 System/Bases",
     "99 System/Attachments",
+    "99 System/Wallpapers",
+    "99 System/Scripts",
 ]
 
 
@@ -80,7 +82,7 @@ def check_folders_exist(root: Path) -> list[str]:
     return [f"missing folder {f}" for f in FOLDERS if not (root / f).is_dir()]
 
 
-PLUGINS = ["obsidian-tasks-plugin", "dataview", "templater-obsidian", "quickadd", "hearth", "homepage",
+PLUGINS = ["obsidian-tasks-plugin", "dataview", "templater-obsidian", "quickadd", "hearth",
            "omnisearch", "editing-toolbar", "obsidian-linter", "remotely-save", "janitor"]
 OBSIDIAN_VERSION = (1, 15, 1)
 # The stored template has no plugin code and keeps empty folders with .keep files.
@@ -167,11 +169,12 @@ def check_settings_values(root: Path) -> list[str]:
         dn = _json(root, ".obsidian/daily-notes.json")
         expect("daily.folder", dn.get("folder"), "00 Inbox")
         expect("daily.format", dn.get("format"), "YYYY-MM-DD")
-        expect("daily.template", dn.get("template"), "99 System/Templates/Daily")
+        expect("daily.template", dn.get("template"), "99 System/Templates/Daily.md")
 
         core = _json(root, ".obsidian/core-plugins.json")
         for p in ["daily-notes", "bases", "properties", "backlink", "outgoing-link", "bookmarks",
-                  "command-palette", "switcher", "page-preview", "file-explorer", "global-search"]:
+                  "command-palette", "switcher", "page-preview", "file-explorer", "global-search",
+                  "audio-recorder", "footnotes", "workspaces"]:
             if core.get(p) is not True:
                 problems.append(f"core plugin {p} not on")
         if core.get("templates") is not False:
@@ -521,7 +524,7 @@ def check_readme_present(root: Path) -> list[str]:
     for term in ["Alt+C", "Alt+D", "Trigger Templater on new file creation", "Restricted mode",
                  "check_vault.py", "Admin", "Needs attention",
                  "Tasks for this day", "File recovery", "Set up Hearth (first-run wizard)", "Disable external calls", "Hearth",
-                 "Homepage", "Omnisearch", "Editing Toolbar", "Linter", "Remotely Save", "Janitor", "Ctrl+Shift+8",
+                 "Omnisearch", "Editing Toolbar", "Linter", "Remotely Save", "Janitor", "Ctrl+Shift+8",
                  "obsidian-vault-setup", "templates/work-template", "checks/work-template"]:
         if term not in text:
             problems.append(f"README doesn't mention {term}")
@@ -556,8 +559,9 @@ def check_review_fixes(root: Path) -> list[str]:
     tp = _json(root, ".obsidian/plugins/templater-obsidian/data.json")
     if tp.get("only_trigger_for_matching_files") is not True:
         problems.append("Templater runs on every new file, including imports")
-    if _json(root, ".obsidian/daily-notes.json").get("template") != "99 System/Templates/Daily":
-        problems.append("daily-notes plugin must fill new daily notes from the Daily template")
+    if _json(root, ".obsidian/daily-notes.json").get("template") != "99 System/Templates/Daily.md":
+        # Obsidian stores the path with .md; without it the setting shows "not found".
+        problems.append("daily-notes plugin must fill new daily notes from 99 System/Templates/Daily.md")
     return problems
 
 
@@ -596,27 +600,26 @@ CHECKS.insert(0, ("vault_is_clean", check_vault_is_clean))
 
 
 def check_theme(root: Path) -> list[str]:
-    import json
-
-    d = root / ".obsidian/themes/Seashell"
+    """The look is the SeaShells CSS snippet on Obsidian's default theme."""
     problems = []
-    if not (d / "theme.css").is_file() or not (d / "manifest.json").is_file():
-        return ["Seashell theme files missing"]
-    manifest = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("name") != "Seashell":
-        problems.append(f"theme folder name doesn't match manifest name {manifest.get('name')!r}")
-    if _version(manifest.get("minAppVersion", "0")) > OBSIDIAN_VERSION:
-        problems.append(f"theme needs Obsidian {manifest.get('minAppVersion')}")
-    if re.search(r"@import|url\(\s*['\"]?(https?:)?//", (d / "theme.css").read_text(encoding="utf-8")):
-        problems.append("theme.css loads something from the network")
+    snippet = root / ".obsidian/snippets/SeaShells.css"
+    if not snippet.is_file():
+        return ["SeaShells snippet missing"]
+    if re.search(r"@import|url\(\s*['\"]?(https?:)?//", snippet.read_text(encoding="utf-8")):
+        problems.append("SeaShells.css loads something from the network")
+    themes = root / ".obsidian/themes"
+    if themes.exists() and any(themes.iterdir()):
+        problems.append("a community theme is still stored in .obsidian/themes")
     appearance = _json(root, ".obsidian/appearance.json")
-    if appearance.get("cssTheme") != "Seashell":
-        problems.append("Seashell isn't the selected theme")
+    if appearance.get("cssTheme", "") != "":
+        problems.append(f"theme {appearance.get('cssTheme')!r} selected instead of Default")
+    if "SeaShells" not in appearance.get("enabledCssSnippets", []):
+        problems.append("SeaShells snippet not enabled")
     if appearance.get("theme") != "obsidian":
-        problems.append("base color scheme isn't Dark (Seashell is dark only)")
+        problems.append("base color scheme isn't Dark")
     readme = (root / "99 System/README.md").read_text(encoding="utf-8")
-    if "Seashell" not in readme:
-        problems.append("README doesn't mention the theme")
+    if "SeaShells" not in readme:
+        problems.append("README doesn't mention the SeaShells snippet")
     return problems
 
 
@@ -659,25 +662,49 @@ def check_new_plugin_settings(root: Path) -> list[str]:
         hearth = _json(root, ".obsidian/plugins/hearth/data.json")
         if hearth.get("disableExternalCalls") is not True:
             problems.append("Hearth external calls not disabled")
+        if hearth.get("showTitle") is not False:
+            problems.append("Hearth shows a title")
+        for key in ("cardOpacity", "backgroundOpacity"):
+            if hearth.get(key) != 0.8:
+                problems.append(f"Hearth {key} {hearth.get(key)!r} != 0.8")
+        if hearth.get("setupStatus") != "done" or not hearth.get("dashboards"):
+            problems.append("Hearth has no preset dashboard (its wizard would replace the settings)")
+        if hearth.get("openOnStartup") is not True or hearth.get("replaceNewTabs") is not True:
+            problems.append("Hearth doesn't open at startup and in new tabs")
     except FileNotFoundError:
         problems.append("Hearth settings missing (external calls would be on)")
+    if (root / ".obsidian/plugins/homepage").exists():
+        problems.append("Homepage plugin folder still present (Hearth replaces it)")
     try:
-        hp = _json(root, ".obsidian/plugins/homepage/data.json")
-        main = hp.get("homepages", {}).get("Main Homepage", {})
-        if hp.get("version") != 5 or main.get("value") != "04 Maps/Home.md" or main.get("kind") != "File":
-            problems.append("Homepage doesn't point at 04 Maps/Home.md")
-        if main.get("openOnStartup") is not False or main.get("openOnNewTab") is not False:
-            problems.append("Homepage must leave startup and new tabs to Hearth")
+        jan = _json(root, ".obsidian/plugins/janitor/data.json")
+        for key, wanted in [("runAtStartup", True), ("promptUser", True), ("emptyIgnoresFrontmatter", True),
+                            ("processOrphans", True), ("defaultOperation", "trash")]:
+            if jan.get(key) != wanted:
+                problems.append(f"Janitor {key} {jan.get(key)!r} != {wanted!r}")
+        for folder in ("Templates", "Bases", "Wallpapers", "Scripts"):
+            if f"^99 System/{folder}/" not in jan.get("excludedFilesFilters", []):
+                problems.append(f"Janitor doesn't exclude 99 System/{folder}")
+        if any("Attachments" in f for f in jan.get("excludedFilesFilters", [])):
+            problems.append("Janitor excludes 99 System/Attachments")
     except FileNotFoundError:
-        problems.append("Homepage settings missing")
+        problems.append("Janitor settings missing")
     try:
         lint = _json(root, ".obsidian/plugins/obsidian-linter/data.json")
         rules = lint.get("ruleConfigs", {})
         on = {k for k, v in rules.items() if v.get("enabled")}
         for r in ["remove-multiple-blank-lines-on-paste", "remove-leading-or-trailing-whitespace-on-paste",
-                  "consecutive-blank-lines", "heading-blank-lines", "trailing-spaces"]:
+                  "heading-blank-lines", "trailing-spaces", "convert-bullet-list-markers", "emphasis-style",
+                  "remove-empty-list-markers", "align-table-columns", "remove-link-spacing",
+                  "remove-hyphens-on-paste"]:
             if r not in on:
                 problems.append(f"Linter rule {r} not enabled")
+        for r in ["consecutive-blank-lines", "empty-line-around-tables"]:
+            if r in on:
+                problems.append(f"Linter rule {r} should be off")
+        if rules.get("emphasis-style", {}).get("style") != "consistent":
+            problems.append("Linter emphasis style isn't consistent")
+        if lint.get("suppressMessageWhenNoChange") is not True:
+            problems.append("Linter reports files that needed no change")
         problems += [f"Linter YAML rule {k} enabled" for k in on if k.startswith("yaml") or "yaml" in k]
         if lint.get("lintOnSave") is not True:
             problems.append("Linter lint on save off")
@@ -688,8 +715,42 @@ def check_new_plugin_settings(root: Path) -> list[str]:
     return problems
 
 
+WALLPAPER_SCRIPT = "99 System/Scripts/Wallpaper of the day.md"
+
+
+def check_quiet_ai_and_wallpaper(root: Path) -> list[str]:
+    """No AI popup from Editing Toolbar, and the daily wallpaper script is wired up."""
+    problems = []
+    try:
+        ai = _json(root, ".obsidian/plugins/editing-toolbar/data.json").get("ai", {})
+        if ai.get("enabled") is not False or ai.get("onboardingShown") is not True:
+            problems.append("Editing Toolbar would offer its AI editor at startup")
+        if ai.get("showAIContextMenu") is not False:
+            problems.append("Editing Toolbar AI menu not hidden")
+    except FileNotFoundError:
+        problems.append("Editing Toolbar settings missing (its AI popup would show)")
+    tp = _json(root, ".obsidian/plugins/templater-obsidian/data.json")
+    if tp.get("startup_templates") != [WALLPAPER_SCRIPT]:
+        problems.append(f"Templater startup templates {tp.get('startup_templates')!r} != [{WALLPAPER_SCRIPT!r}]")
+    script = root / WALLPAPER_SCRIPT
+    if not script.is_file():
+        problems.append(f"missing {WALLPAPER_SCRIPT}")
+    else:
+        text = script.read_text(encoding="utf-8")
+        for term in ['"99 System/Wallpapers"', 'getPlugin("hearth")', "saveSettings", '"video"']:
+            if term not in text:
+                problems.append(f"wallpaper script lacks {term}")
+        if re.search(r"https?://|requestUrl|fetch\(", text):
+            problems.append("wallpaper script reaches the network")
+    readme = (root / "99 System/README.md").read_text(encoding="utf-8")
+    for term in ["Enable startup templates", "99 System/Wallpapers", "Audio recorder", "AI editor"]:
+        if term not in readme:
+            problems.append(f"README doesn't mention {term}")
+    return problems
+
+
 CHECKS += [("no_weekly", check_no_weekly), ("daily_tasks_for_day", check_daily_tasks_for_day),
-           ("new_plugin_settings", check_new_plugin_settings)]
+           ("new_plugin_settings", check_new_plugin_settings), ("quiet_ai_and_wallpaper", check_quiet_ai_and_wallpaper)]
 
 
 def main() -> int:
