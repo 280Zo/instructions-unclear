@@ -8,22 +8,20 @@ summary: Catch-all for tasks that belong to no project or other area.
 tags: []
 ---
 
-## Briefing
-What: my catch-all for tasks that belong to no project or other area, such as renewals, expense reports, access requests and one-off favors.
-Why: so no task is lost when a daily note is processed and nothing else fits.
-Who: me. Each task names anyone else involved.
-Where: the tasks live in this note's Tasks section.
-When: ongoing, with no end date. Each task carries its own due date.
-Where it stands: Not known yet.
-Decided so far: a task that keeps coming back gets its own area.
-Open questions: Not known yet.
-
 ## Purpose
-Catch-all for tasks that belong to no project or other area: renewals, expense reports, access requests, one-off favors.
+My catch-all for tasks that belong to no project or other area: renewals, expense reports, access requests, one-off favors. It keeps a task from being lost when a daily note is processed and nothing else fits.
 
 ## Standards to keep
 - Nothing here stays overdue for long; Home lists anything that is.
 - A task that keeps coming back gets its own area.
+
+## Decisions
+
+## Log
+- [[2026-12-01]] Started: the vault's catch-all area for loose tasks.
+
+## Tasks
+%% Loose tasks land here when the inbox is processed, as task lines, open or done. %%
 
 ## Active projects
 ```base
@@ -44,9 +42,6 @@ views:
       - target
       - summary
 ```
-
-## Tasks
-%% Loose tasks land here when the inbox is processed, as task lines, open or done. %%
 
 ## Recent notes
 ```base

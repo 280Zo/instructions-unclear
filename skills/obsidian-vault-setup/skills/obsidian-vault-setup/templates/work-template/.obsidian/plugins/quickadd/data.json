@@ -387,10 +387,10 @@
     },
     {
       "id": "a1f3c2d4-0012-4c00-8000-000000000012",
-      "name": "New map of content",
+      "name": "New topic map",
       "type": "Template",
       "command": true,
-      "templatePath": "99 System/Templates/Map of Content.md",
+      "templatePath": "99 System/Templates/Topic Map.md",
       "fileNameFormat": {
         "enabled": false,
         "format": ""

@@ -24,7 +24,7 @@ FOLDERS = [
     "03 Resources/People",
     "03 Resources/References",
     "05 Archive",
-    "04 Maps",
+    "04 Topic Maps",
     "99 System/Templates",
     "99 System/Bases",
     "99 System/Attachments",
@@ -148,7 +148,7 @@ TEMPLATE_CHOICES = {
     "New session": ("Session", "00 Inbox"),
     "New person": ("Person", "00 Inbox"),
     "New reference": ("Reference", "00 Inbox"),
-    "New map of content": ("Map of Content", "00 Inbox"),
+    "New topic map": ("Topic Map", "00 Inbox"),
 }
 
 
@@ -223,8 +223,9 @@ def check_settings_values(root: Path) -> list[str]:
 
         bm = _json(root, ".obsidian/bookmarks.json")
         paths = [i.get("path") for i in bm.get("items", [])]
-        if "04 Maps/Home.md" not in paths:
-            problems.append("Home not bookmarked")
+        for wanted in ("04 Topic Maps/Home.md", GLOSSARY):
+            if wanted not in paths:
+                problems.append(f"{wanted} not bookmarked")
     except FileNotFoundError as exc:
         problems.append(f"missing {exc.filename}")
     return problems
@@ -255,16 +256,18 @@ def check_no_keep_files(root: Path) -> list[str]:
 
 
 TYPES = {"inbox", "meeting", "project", "area", "how-to", "research", "decision", "session",
-         "person", "reference", "map"}
+         "person", "reference", "topic-map"}
+GLOSSARY = "03 Resources/References/WTF Is....md"
 
 EXPECTED_SECTIONS = {
     "Daily": ("inbox", ["Items", "Tasks for this day", "Notes dated today"]),
     "Inbox capture": ("inbox", ["Items"]),
     "Meeting": ("meeting", ["Agenda", "Decisions", "Action items", "Open questions", "Details"]),
-    "Project": ("project", ["Briefing", "Summary", "Problem or opportunity", "Value", "Scope", "Deliverables", "Done when",
-                            "Stakeholders", "Risks and open questions", "Status", "Blockers", "Tasks",
-                            "Related notes", "Log"]),
-    "Area": ("area", ["Briefing", "Purpose", "Standards to keep", "Active projects", "Tasks", "Recent notes"]),
+    "Project": ("project", ["Summary", "Problem or opportunity", "Value", "Done when", "Scope", "Stakeholders",
+                            "Status", "Blockers", "Risks and open questions", "Decisions", "Log",
+                            "Deliverables", "Tasks", "Related notes"]),
+    "Area": ("area", ["Purpose", "Standards to keep", "Decisions", "Log", "Tasks", "Active projects",
+                      "Recent notes"]),
     "How-to": ("how-to", ["Goal", "Before you start", "Steps", "Check it worked", "Undo", "Troubleshooting",
                           "Why it's done this way"]),
     "Research": ("research", ["Answer", "Needs", "Options compared", "Open questions", "Revisit when", "Sources",
@@ -275,7 +278,7 @@ EXPECTED_SECTIONS = {
                             "Why it went this way"]),
     "Person": ("person", ["Context", "Next one-on-one", "Meetings together", "Open tasks"]),
     "Reference": ("reference", ["Summary in my own words", "Key points", "Quotes", "How I'll use it"]),
-    "Map of Content": ("map", ["Briefing", "Overview", "Key notes", "Open questions", "All notes on this topic"]),
+    "Topic Map": ("topic-map", ["Overview", "Key notes", "Open questions", "All notes on this topic"]),
 }
 
 
@@ -345,7 +348,7 @@ QUERY_SECTIONS = {
     "Project": [("Tasks", "dataview"), ("Related notes", "base")],
     "Area": [("Active projects", "base"), ("Recent notes", "base")],
     "Person": [("Meetings together", "base"), ("Open tasks", "dataview")],
-    "Map of Content": [("All notes on this topic", "base")],
+    "Topic Map": [("All notes on this topic", "base")],
 }
 
 BASE_FILES = ["Inbox", "Projects", "Meetings", "People", "Timeline"]
@@ -451,9 +454,10 @@ def check_yaml_valid(root: Path) -> list[str]:
 
 
 HUBS = {
-    "04 Maps/Home.md": "map",
-    "04 Maps/Tasks.md": "map",
+    "04 Topic Maps/Home.md": "topic-map",
+    "04 Topic Maps/Tasks.md": "topic-map",
     "02 Areas/Admin.md": "area",
+    GLOSSARY: "reference",
 }
 TASKS_HUB_SECTIONS = ["Overdue", "Due today", "Due this week", "Waiting", "No due date", "Done in the last 7 days"]
 
@@ -474,16 +478,19 @@ def check_hubs_present(root: Path) -> list[str]:
         if "<%" in p.read_text(encoding="utf-8"):
             problems.append(f"{rel}: unrendered Templater code")
         problems += style_problems(p, root)
-    tasks = root / "04 Maps/Tasks.md"
+    tasks = root / "04 Topic Maps/Tasks.md"
     if tasks.is_file():
         got = [h[3:] for h in headings(tasks) if h.startswith("## ")]
         if got != TASKS_HUB_SECTIONS:
             problems.append(f"Tasks sections {got} != {TASKS_HUB_SECTIONS}")
         blocks = {s for s, l, _ in fenced_blocks(tasks) if l == "tasks"}
         problems += [f"Tasks: no tasks query under {s}" for s in TASKS_HUB_SECTIONS if s not in blocks]
-    home = root / "04 Maps/Home.md"
+    home = root / "04 Topic Maps/Home.md"
     if home.is_file():
         blocks = fenced_blocks(home)
+        maps = [b for s, l, b in blocks if l == "base" and 'type == "topic-map"' in b]
+        if not maps or not all('file.basename != "Home"' in b and 'file.basename != "Tasks"' in b for b in maps):
+            problems.append("Home's topic-map list must leave out Home and Tasks")
         attention = [(l, b) for s, l, b in blocks if s == "Needs attention"]
         if not any(l == "tasks" and "due before today" in b for l, b in attention):
             problems.append("Home Needs attention lacks overdue tasks")
@@ -526,7 +533,8 @@ def check_readme_present(root: Path) -> list[str]:
                  "check_vault.py", "Admin", "Needs attention",
                  "Tasks for this day", "File recovery", "Set up Hearth (first-run wizard)", "Disable external calls", "Hearth",
                  "Omnisearch", "Editing Toolbar", "Linter", "Remotely Save", "Janitor", "Ctrl+Shift+8",
-                 "obsidian-vault-setup", "templates/work-template", "checks/work-template"]:
+                 "obsidian-vault-setup", "templates/work-template", "checks/work-template",
+                 "Topic Map", "WTF Is...", "Slipped:", "brief me"]:
         if term not in text:
             problems.append(f"README doesn't mention {term}")
     return problems
@@ -630,7 +638,7 @@ CHECKS.append(("theme", check_theme))
 def check_no_weekly(root: Path) -> list[str]:
     """No time-based review: no review template, Reviews folder, Someday list or weekly QuickAdd command."""
     problems = []
-    for rel in ["Reviews", "99 System/Templates/Weekly review.md", "04 Maps/Someday.md"]:
+    for rel in ["Reviews", "99 System/Templates/Weekly review.md", "04 Topic Maps/Someday.md"]:
         if (root / rel).exists():
             problems.append(f"{rel} should be gone")
     names = [c.get("name") for c in _json(root, ".obsidian/plugins/quickadd/data.json").get("choices", [])]

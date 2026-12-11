@@ -17,7 +17,8 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 - [ ] Put two pictures and one mp4 in `99 System/Wallpapers/`, turn on Enable startup templates in Settings, Templater, and restart Obsidian. The dashboard shows one of them as its background, and Settings, Hearth shows that file as the background. Disable external calls is still on.
 - [ ] Rename the files so a different one sorts first for today (or change the computer's date by a day) and restart: the background changes. A dashboard set to a solid color keeps its color.
 - [ ] Janitor doesn't list anything in `99 System/Wallpapers`.
-- [ ] The Bookmarks pane opens `04 Maps/Home.md`.
+- [ ] The Bookmarks pane opens `04 Topic Maps/Home.md` and `03 Resources/References/WTF Is...`. Home's Topic maps list doesn't show Home or Tasks.
+- [ ] Command palette, QuickAdd: New topic map. The note lands in `00 Inbox/` with `type: topic-map`.
 
 ## Capture
 - [ ] With no daily note for today, press Alt+C and type "Idea: test". `00 Inbox/<today>.md` appears, its title and date properties show today's date (not `{{date:YYYY-MM-DD}}`), and the line sits at the end of Items, above Tasks for this day.
@@ -43,7 +44,7 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 ## Views
 - [ ] Today's daily note lists the test meeting under Notes dated today, and doesn't list itself.
 - [ ] Paste an old-style md-note export into `00 Inbox/` with `created: <today>` and no `date`. It also appears under Notes dated today.
-- [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `04 Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `99 System/Templates/` show up anywhere.
+- [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `04 Topic Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `99 System/Templates/` show up anywhere.
 - [ ] Add `- [ ] Old task 📅 2020-01-01` and `- [ ] Chase vendor #waiting` to a test note. Home's Needs attention lists them under Overdue and Waiting on someone.
 - [ ] Set a test project's `status` to `active` with no tasks: it appears under Active projects with no open task. Set it to `done`: it appears under Finished projects not yet archived.
 - [ ] Set the meeting's `project` to the test project. The project note lists the meeting under Related notes and the test task under Tasks.

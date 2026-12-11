@@ -1,5 +1,5 @@
 ---
-type: map
+type: topic-map
 title: Home
 date: 2026-12-01
 summary: Start page for the work vault.
@@ -12,6 +12,7 @@ tags: [home]
 - [[Inbox.base|Inbox]]: everything not yet processed.
 - [[Projects.base|Projects]], [[Meetings.base|Meetings]], [[People.base|People]], [[Timeline.base|Timeline]]
 - [[Admin]]: tasks that belong to no project.
+- [[WTF Is...]]: what internal names and uncommon acronyms mean.
 - How this vault works: [[99 System/README|README]]
 
 ## Needs attention
@@ -103,16 +104,18 @@ views:
       - summary
 ```
 
-## Maps of Content
+## Topic maps
 ```base
 filters:
   and:
-    - 'type == "map"'
+    - 'type == "topic-map"'
+    - 'file.basename != "Home"'
+    - 'file.basename != "Tasks"'
     - not:
         - file.inFolder("99 System")
 views:
   - type: table
-    name: Maps
+    name: Topic maps
     order:
       - file.name
       - summary

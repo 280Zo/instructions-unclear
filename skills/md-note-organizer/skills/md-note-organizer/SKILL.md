@@ -32,6 +32,7 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
 | Update | an existing note to improve, with new material or by checking current sources | Follow "Updating a note" below. |
 | Process | "process my inbox", "process these notes", or a note named for processing | Follow "Processing notes" below. |
 | Share copy | "make a shareable version" | Follow "Making a share copy" below. |
+| Brief | "brief me on X", or a request for a briefing to paste into an AI chat | Follow "Briefing on request" below. |
 
 | Material | Type | Template |
 |---|---|---|
@@ -45,7 +46,7 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
 | A responsibility kept up with no end date | `area` | `templates/area.md` |
 | Someone the user works with | `person` | `templates/person.md` |
 | An article, book, doc, talk or video the user read or watched | `reference` | `templates/reference.md` |
-| An overview linking the notes on one topic | `map` | `templates/map.md` |
+| An overview linking the notes on one topic the user follows but doesn't lead | `topic-map` | `templates/topic-map.md` |
 | A personal memory or experience | `journal` | `templates/journal.md` |
 
 Reusable steps always go in their own how-to note, even when they came from a meeting or a session. The other note links to the how-to or embeds its steps (`![[How to deploy to staging#Steps]]`).
@@ -64,12 +65,21 @@ Reusable steps always go in their own how-to note, even when they came from a me
 - **Queries.** A section that a template fills with a `base`, `tasks` or `dataview` block gets that block copied exactly as the template shows it. Don't write or change queries.
 - **Relative dates.** Resolve "Friday", "last night" or "next month" to a calendar date only when today's date or the meeting date is known and the day is unambiguous. Otherwise keep the wording.
 - **Times.** 24-hour `HH:MM`. Don't guess a time zone.
-- **Reasoning at the bottom.** A note that records a choice ends with a collapsed callout that holds the alternatives, why each lost, why the chosen one won, and any dissent and how it was settled. Leave it out when the material gives no reasoning.
+- **Reasoning at the bottom.** A note that records a choice ends with a collapsed callout that holds the alternatives, why each lost, why the chosen one won, and any dissent and how it was settled. Leave it out when the material gives no reasoning. Project and area notes have no such callout: their choices go in `## Decisions` and in decision notes.
 - **Secrets become pointers.** Write a password, key, token or one-time code as where it lives, such as "in Bitwarden: home router" or "in KeePassXC: Weather API". Never write the value, not even in a share copy or a change log. If the material doesn't say where the secret is stored, ask.
 - **Plain prose.** US English. No bold, no emoji except the Tasks date signifiers `📅` and `✅`, no em dashes, no filler.
 - **First person.** Write every note as the user's own notes, in the first person: "I met with [[Dana Ruiz]]", "my next step is". Other people stay in the third person, by name. What someone else said, proposed or decided stays theirs ("[[Dana Ruiz]] proposed moving the cutover"). Quotes, transcript lines, `Unknown speaker N` and `[unclear: ...]` stay exactly as written. Use "I" only for what the material says the user did, said, decided or thinks. When it doesn't say who did something, write it without a subject ("two weeks of photos were lost") rather than guess.
-- **Briefings.** Project, area and map notes start with `## Briefing`: a section someone could paste into an AI chat on its own, so the model can answer almost any question about the subject. Dashboards that only hold queries, such as the work vault's Home and Tasks notes, don't get one. It has these lines, in this order: `What:`, `Why:`, `Who:` (each person by full name when the material gives it, with their role), `Where:` (teams, systems, places), `When:` (start, key dates, target, as linked dates), `Where it stands:`, `Decided so far:`, `Open questions:`. Each is one or more plain sentences that make sense without the rest of the note: no "see below", and an acronym is spelled out the first time. Everything comes from the material or the note itself. A line the material says nothing about reads "Not known yet." Whenever a project, area or map note is created or changed, its Briefing is brought up to date in the same change.
-- **Who owns it.** A `project` note is only for work the user leads or co-leads. When the material shows the user only takes part in a team effort, there's no project note for it: the notes about it link the topic (`[[Platform migration]]`), and it gets a map once enough notes link it (see "Keeping categories current"). A task the user owns from that work goes where every task goes: the project it serves, otherwise an area, otherwise the catch-all area. When the material doesn't make the user's role clear, ask.
+- **Notes that stand alone.** A project or area note, read top to bottom, is the context someone pastes into an AI chat, so each fact lives in one section only and there's no separate summary section. Every section makes sense on its own: plain sentences, full names with each person's role, real dates, no "see below". Spell out an acronym or internal name once per note, the first time the note uses it, not again in each section: the note is pasted whole, and the glossary covers the rest. A section the material says nothing about keeps an open question.
+- **Glossary.** The work vault defines internal names and uncommon acronyms once, in `03 Resources/References/WTF Is....md`: one line per term, alphabetical, `- SBOM: software bill of materials, the list of components in a build ([[source note]])`. Common acronyms such as IT, AI or API stay out unless the user asks for one. When a note you write or update uses an internal name or uncommon acronym the glossary lacks, spell it out in the note and propose the glossary line in the same change; if the glossary note doesn't exist yet, propose creating it. Don't link each use to the glossary.
+- **The Log is the history.** In a project or area note, every update adds a dated line to `## Log`, newest first, linking the note the news came from. Type the line when the material supports it:
+  - `Started:` why the work began and who raised it
+  - `Slipped: target [[2026-06-30]] → [[2026-09-15]], because ...` for any target date that moved, with the cause the material gives; set `target` to the new date
+  - `Decided:` the choice and its reason, with a matching line in `## Decisions`
+  - `Scope:` what was added or removed, and why
+  - `Done:` what shipped or ended
+
+  Other news is a plain dated line. `## Decisions` holds one line per choice, newest first: date, the choice, a one-line reason, and a link to its decision note when one exists. The full reasoning lives only in the decision note.
+- **Who owns it.** A `project` note is only for work the user leads or co-leads. When the material shows the user only takes part in a team effort, there's no project note for it: the notes about it link the topic (`[[Platform migration]]`), and it gets a topic map once enough notes link it (see "Keeping categories current"). A task the user owns from that work goes where every task goes: the project it serves, otherwise an area, otherwise the catch-all area. When the material doesn't make the user's role clear, ask.
 
 ## Reading notes in a vault
 
@@ -87,9 +97,9 @@ Then:
 1. Merge the new material into the note. Fix what changed, add what's new, and mark what's removed. Never drop anything silently. Anything the new material doesn't mention keeps its existing wording and status. Silence isn't a reason to mark a step "not confirmed".
 2. When the new material contradicts the old note, keep the version the user confirmed works. List the contradiction under "Changed" so the user can check it. If neither version is confirmed, keep both and ask.
 3. Set `updated` to today. For a how-to, move `verified` to today only when the material shows the steps worked again.
-4. Add one dated line per update to the collapsed change log at the end of the note: `> - [[2026-11-18]] Step 3 now deletes the certificate folder and restarts Caddy.`
+4. Add one dated line per update to the collapsed change log at the end of the note (a project or area note uses its `## Log` instead, as step 6 says): `> - [[2026-11-18]] Step 3 now deletes the certificate folder and restarts Caddy.`
 5. Follow the template's own update notes (projects add a log line, research moves `checked`).
-6. In a project, area or map note (not a query-only dashboard such as Home or Tasks), bring `## Briefing` up to date with the change. In vault mode, when the material is about a project, area or map that has its own note (a meeting whose `project` names it, say), propose the Briefing update to that note in the same batch.
+6. In a project or area note, add the Log line (typed when it fits) and update Status, Blockers, Risks and open questions and Decisions where the material changes them. In vault mode, when the material is about a project or area that has its own note (a meeting whose `project` names it, say), propose those lines for that note in the same batch.
 7. Run "Keeping categories current" below, and put any category change it finds in the same proposal.
 
 ### Checking current sources
@@ -118,7 +128,7 @@ If the session has no web search or fetch tool, say you can't check current sour
 
    An empty file named like a date (`2026-11-27.md`) is proposed for deletion.
 
-   When a note or item is filed, merged or promoted and its `project` or `area` names a note in the vault, add a line that updates that note's `## Briefing` with what's new. A promoted project, area or map gets its Briefing written from the item.
+   When a note or item is filed, merged or promoted and its `project` or `area` names a note in the vault, add a line that updates that note as step 6 of "Updating a note" describes: a Log line, typed when it fits, and any Status, Blockers or Decisions change. A promoted project or area gets its sections filled from the item.
 
    Then run "Keeping categories current" below and add one line for each category change it finds, before the ask questions.
 
@@ -136,23 +146,40 @@ For each change below that the material or the notes in scope show, add one line
 
 | What the material shows | Propose |
 |---|---|
-| The user now leads or co-leads work that has a map, or only links | Change the map to a `project`, or create a project note when there are only links, even when the work sounds ongoing. Add the project template's sections and write its Briefing. It files to `01 Projects/`. |
-| The user hands off or steps back from a project | Change it to a `map`, filed to `04 Maps/`, or ask whether they still want a note for it. The user's own open tasks in it move to the project they serve, otherwise an area, otherwise the catch-all area. Tasks that belong to others are listed for the user to decide. |
-| A topic with no note of its own is linked by 3 or more notes, counting the one being processed | A new map note for it, filed to `04 Maps/`. The user can change the threshold, and can ask for a map sooner. |
+| The user now leads or co-leads work that has a topic map, or only links | Change the topic map to a `project`, or create a project note when there are only links, even when the work sounds ongoing. Add the project template's sections, filled from the note and the material, with a `Started:` Log line. It files to `01 Projects/`. |
+| The user hands off or steps back from a project | Change it to a `topic-map`, filed to `04 Topic Maps/`, or ask whether they still want a note for it. The user's own open tasks in it move to the project they serve, otherwise an area, otherwise the catch-all area. Tasks that belong to others are listed for the user to decide. |
+| A topic with no note of its own is linked by 3 or more notes, counting the one being processed | A new topic map for it, filed to `04 Topic Maps/`. The user can change the threshold, and can ask for a topic map sooner. |
 | A project is finished or cancelled | `status: done` or `status: cancelled`, so the filing rule moves it to `05 Archive/`. |
 | A note that is already a `project` turns out to have no end, or one that is already an `area` turns out to have one | Switch it between `project` and `area`. |
 
-Counting links for the map line is the one search outside the scope: search the vault for links to that one topic.
+Counting links for the topic map line is the one search outside the scope: search the vault for links to that one topic.
 
 A category change:
 
 - keeps the file name, so every link to the note still works;
-- keeps all of the note's content. The new type's sections come first, in its template's order, filled from the note and the material (a new Briefing included), and the old sections that still hold content follow;
+- keeps all of the note's content. The new type's sections come first, in its template's order, filled from the note and the material, and the old sections that still hold content follow;
 - changes `type` and adds the properties the new template needs (`status: active` for a new project), and sets `updated`;
-- adds a dated line saying what changed and why, to the note's `## Log` when it has one, otherwise to its change log: `> - [[2026-12-15]] Changed from map to project: I now lead this work ([[Platform sync]]).`;
+- adds a dated line saying what changed and why, to the note's `## Log` when it has one, otherwise to its change log: `- [[2026-12-15]] Started: changed from topic map to project, because I now lead this work ([[Platform sync]]).`;
 - moves the note to the new type's folder by the filing rule. In vault mode this move is allowed in Update mode too, as part of the confirmed change.
 
 Show it like any vault change: the frontmatter lines that change, the new sections, and the old and new paths. In paste mode, give the revised note and say which folder it now belongs in.
+
+## Briefing on request
+
+When the user asks to be briefed on a project, area or topic map, write one self-contained briefing they can paste into any AI chat. It is chat output only: write nothing to the vault, so there's nothing to confirm.
+
+1. Read the note, its `## Log` and `## Decisions`, the decision notes it links, and the dated notes that link to it (meetings, sessions, research). In vault mode, find those by searching for links to the note. In paste mode, use what was pasted. For a topic map, read the notes it lists.
+2. Write one Markdown code block with these sections, in order:
+   - `## Terms`: the glossary lines for terms used in what you read, when there are any
+   - `## Bottom line`: what this is and where it stands, in two sentences
+   - `## Business need`: the problem, its evidence, who it hurts and the cost of leaving it
+   - `## Goal`: what done looks like and how it's measured
+   - `## History`: dated lines, oldest first, from the Log and the dated notes
+   - `## Schedule`: the first target, each slip with its cause, and the current target
+   - `## Decisions`: each choice, its reason and the options that lost
+   - `## People`: each person, their role and what they decide or need
+   - `## Risks, open questions and next steps`
+3. Write names, note titles and dates as plain text (`2026-06-30`), not links, because a pasted link goes nowhere. Leave out query blocks and task syntax. Under each section, say what the notes don't tell you instead of filling it in.
 
 ## Making a share copy
 
@@ -196,11 +223,13 @@ Before replying, confirm each of these:
 - The frontmatter has `type`, `title`, `date`, `tags`, `source` and the template's own properties, with no `created`, plain dates, and lists where the property types say lists.
 - No heading is above `##`, and the template's section order is kept.
 - Query blocks match the template exactly.
-- Every body date is `[[linked]]` except on task lines, which use `📅` and `✅`.
+- Every body date is `[[linked]]` except on task lines, which use `📅` and `✅`, and in a briefing on request, which uses plain dates.
 - No secret value appears anywhere.
 - Every fact, name and number can be traced to the material.
 - The note is in the first person, and "I" only covers what the material says the user did, said, decided or thinks.
-- A project, area or map note (other than a query-only dashboard such as Home or Tasks) has a current `## Briefing` as its first section, with all eight lines.
+- Each section of a project or area note stands alone, and no fact appears in two sections.
+- Every update to a project or area adds a Log line, typed when the material supports it; a moved target date has a `Slipped:` line with its cause, and a decision has a line in Decisions.
+- Every acronym or internal name is spelled out once, on first use. An internal name or uncommon acronym missing from the glossary has a proposed glossary line; a common acronym has none unless the user asked.
 - No project note was created for work the user doesn't lead or co-lead.
 - In Update and Process mode, every category change the material supports was proposed with its evidence, and none was proposed for a note whose category still fits.
 - The `humanizer` pass ran, or its core rules were applied because it isn't installed.

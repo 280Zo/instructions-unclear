@@ -13,7 +13,7 @@ Do these once per vault. Steps 5 to 9 are per device, so repeat them on each com
 5. Check Hearth, the start dashboard. It comes preset, so there's no need to run Set up Hearth (first-run wizard); running it replaces the preset board.
    1. Open Settings, Hearth, Behaviour, Privacy & network, and check that Disable external calls is on. It stops weather, market, Jira, RSS and web cards from reaching the internet.
    2. The board has a clock, Today, a calendar, recent files and vault stats. The title is hidden, and cards and the background are at 80% opacity.
-   3. If you want Needs attention on the dashboard too, add a card that embeds `04 Maps/Home.md`.
+   3. If you want Needs attention on the dashboard too, add a card that embeds `04 Topic Maps/Home.md`.
    4. For a background that changes each day, put pictures or short videos in `99 System/Wallpapers/` (see Wallpapers below). Then open Settings, Templater and turn on Enable startup templates. Templater warns that startup templates can be dangerous; this vault has one, `99 System/Scripts/Wallpaper of the day.md`, and it only picks a file from that folder and sets it as Hearth's background. The switch is stored per device.
 6. Set up note history (File recovery):
    1. Open Settings, Core plugins, File recovery.
@@ -69,7 +69,7 @@ Start processing with a request like "process my inbox" or "process 00 Inbox/202
 | `03 Resources/Sessions/` | Recaps of AI chat sessions |
 | `03 Resources/People/` | One note per person |
 | `03 Resources/References/` | Notes on articles, docs, books and talks |
-| `04 Maps/` | Home, Tasks, and maps of content for topics |
+| `04 Topic Maps/` | Home, Tasks, and topic maps |
 | `05 Archive/` | Finished or cancelled projects, retired areas |
 | `99 System/` | Templates, Bases, Attachments (recordings and images), Wallpapers (dashboard backgrounds), Scripts and this README |
 
@@ -82,7 +82,7 @@ Processing files notes by type:
 | meeting, how-to, research, decision, session, person, reference | the matching `03 Resources/` folder |
 | project | `01 Projects/`, or `05 Archive/` when done or cancelled |
 | area | `02 Areas/`, or `05 Archive/` when retired |
-| map | `04 Maps/` |
+| topic-map | `04 Topic Maps/` |
 | inbox (daily note or capture) | deleted once every item is processed |
 | journal or anything unknown | left alone; the assistant asks you |
 
@@ -90,7 +90,7 @@ Processing files notes by type:
 
 Every note has these properties:
 
-- `type`: what kind of note it is (inbox, meeting, project, area, how-to, research, decision, session, person, reference or map).
+- `type`: what kind of note it is (inbox, meeting, project, area, how-to, research, decision, session, person, reference or topic-map).
 - `title`: the note's title.
 - `date`: the day the note is about, or the day it was written when it isn't about a particular day. A meeting written up on Friday about Tuesday's call has Tuesday's date, so it shows on Tuesday's daily note.
 - `tags`: a list.
@@ -106,23 +106,47 @@ Each template lives in `99 System/Templates/`. Make a new note with the command 
 - Daily: Items (what you capture), Tasks for this day (finished that day, due that day, or written in the note, grouped into done and open), Notes dated today. It has one job, catching the day, so it stays short.
 - Inbox capture: a brain dump that isn't tied to one day.
 - Meeting: Agenda (for live notes), Decisions, Action items, Open questions, Details. Properties include `kind` (standup, one-on-one, sync, interview, workshop, other), `purpose`, `attendees` and `project`. Decisions, actions and discussion stay apart, and every action has one owner.
-- Project: Briefing, Summary, Problem or opportunity, Value, Scope (in and out), Deliverables, Done when, Stakeholders, Risks and open questions, then Status, Blockers, Tasks, Related notes and Log. The brief comes first; the tracking follows. Based on Atlassian's project poster, Basecamp's Shape Up pitch and one-page project briefs.
-- Area: Briefing, Purpose, Standards to keep, Active projects, Tasks, Recent notes. An area is a standard you maintain with no end date (Forte).
+- Project: Summary, Problem or opportunity, Value, Done when, Scope, Stakeholders, Status, Blockers, Risks and open questions, Decisions and Log, then Deliverables, Tasks and Related notes. Based on Atlassian's project poster, Basecamp's Shape Up pitch and one-page project briefs.
+- Area: Purpose, Standards to keep, Decisions and Log, then Tasks, Active projects and Recent notes. An area is a standard you maintain with no end date (Forte).
 - How-to: Goal, Before you start, Steps, Check it worked, Undo, Troubleshooting. Written from what the reader is trying to get done (Diátaxis).
 - Research: Answer, Needs, Options compared, Open questions, Revisit when, Sources. The answer comes first, and the needs are what you re-check later.
 - Decision: Decision, Context and problem, Decision drivers, Options considered, Consequences, Confirmation. Based on Michael Nygard's decision records and the MADR template.
 - Session: Outcome, Decisions, Where things are, Open items, Approach, Reopen. A recap of an AI chat session, so you can pick it back up.
 - Person: Context, Next one-on-one (a running agenda), Meetings together, Open tasks. Includes Lara Hogan's questions on how someone likes feedback and recognition.
 - Reference: Summary in my own words, Key points, Quotes, How I'll use it. Writing the gist in your own words is how you check you understood it (Sönke Ahrens).
-- Map of Content: Briefing, Overview, Key notes, Open questions, All notes on this topic. Make one when a topic gets too big to hold in your head, not before (Nick Milo).
+- Topic Map: Overview, Key notes, Open questions, All notes on this topic. Nick Milo calls these maps of content.
 
-Project, area and map notes (but not the Home and Tasks dashboards) start with a Briefing: what, why, who, where, when, where it stands, what's decided and what's open, written so you can paste that one section into an AI chat and ask it anything about the subject. The assistant keeps each briefing current when it processes notes about that subject. Notes the assistant writes are in the first person, as if you'd written them yourself.
+Notes the assistant writes are in the first person, as if you'd written them yourself.
+
+## Pasting a note into an AI chat
+
+A project or area note, read top to bottom, is enough for an AI chat to answer questions about the work. Copy everything above Tasks or Deliverables and paste it in. Each section makes sense on its own, and an acronym or internal name is spelled out the first time it appears.
+
+The Log is the history, newest first. Typed lines record what a later question needs:
+
+- `Started:` why the work began and who raised it
+- `Slipped: target [[2026-06-30]] → [[2026-09-15]], because ...` why a date moved
+- `Decided:`, `Scope:` and `Done:` for choices, scope changes and finishing
+
+Decisions holds one line per choice; the full reasoning is in its decision note.
+
+For a fuller picture, say "brief me on" a project, area or topic map. It reads the note, its Log and every note that links to it, then writes one briefing you can paste anywhere: business need, history, why dates slipped, decisions and people. It writes nothing to the vault.
+
+`03 Resources/References/WTF Is...` defines internal names and uncommon acronyms once. When a note the assistant writes uses a new one, it offers to add the definition. Common acronyms such as IT or API go in only when you ask.
+
+## When to make a topic map
+
+Make one when a topic has so many notes that you no longer know which ones matter.
+
+Say you have 25 notes that touch AI security: meetings, tool evaluations, two decisions and some articles. You don't lead it, so there's no project note. Then your boss asks, "What's our position on AI coding assistants?" Search turns up all 25 notes, and you'd have to read them to find the 3 that answer it. In an AI Security topic map, you've already written which 3 notes to start with, and its query lists the rest by date.
+
+A vendor you deal with often, or a system you use but don't own, also makes a good topic map. A topic you lead gets a project or area note instead. The assistant proposes a topic map once three notes link the same topic.
 
 ## Tasks
 
 Write tasks as `- [ ] Send the schedule 📅 2026-12-05`. Add `#waiting` when you're waiting on someone else. Mark a task done with the checkbox; the Tasks plugin adds `✅` and the date.
 
-- `04 Maps/Tasks.md` lists every unfinished task: Overdue, Due today, Due this week, Waiting, No due date, and what you finished in the last week.
+- `04 Topic Maps/Tasks.md` lists every unfinished task: Overdue, Due today, Due this week, Waiting, No due date, and what you finished in the last week.
 - Home shows what needs attention and what's due today. Each daily note shows that day's tasks.
 - A project note lists open tasks from every note that links to it.
 - A person note lists open tasks that link to that person.
@@ -130,7 +154,7 @@ Write tasks as `- [ ] Send the schedule 📅 2026-12-05`. Add `#waiting` when yo
 
 ## Home and views
 
-Home (`04 Maps/Home.md`) is the vault's start page. Its Needs attention section is always current, with nothing to run:
+Home (`04 Topic Maps/Home.md`) is the vault's start page. Its Needs attention section is always current, with nothing to run:
 
 - overdue tasks
 - tasks waiting on someone
@@ -138,7 +162,7 @@ Home (`04 Maps/Home.md`) is the vault's start page. Its Needs attention section 
 - finished projects not yet moved to `05 Archive/` (ask the assistant to process that project note)
 - inbox notes older than 30 days
 
-Below that come today's tasks, your areas and your maps of content. Home links to the Bases views in `99 System/Bases/`:
+Below that come today's tasks, your areas and your topic maps. Home links to the Bases views in `99 System/Bases/`:
 
 - Inbox: everything in `00 Inbox/`, oldest first.
 - Projects: open projects grouped by status, plus a view of all projects.
@@ -146,7 +170,7 @@ Below that come today's tasks, your areas and your maps of content. Home links t
 - People.
 - Timeline: every note grouped by date.
 
-Project, area, person and map notes also contain their own small views of related notes.
+Project, area, person and topic map notes also contain their own small views of related notes.
 
 Hearth is the dashboard that opens when Obsidian starts and when you open a new tab. Home is bookmarked, so it's one click away in the Bookmarks pane.
 

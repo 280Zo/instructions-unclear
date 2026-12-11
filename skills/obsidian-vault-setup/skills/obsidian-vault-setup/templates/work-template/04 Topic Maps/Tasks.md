@@ -1,5 +1,5 @@
 ---
-type: map
+type: topic-map
 title: Tasks
 date: 2026-12-01
 summary: Every unfinished task in the vault, in one place.

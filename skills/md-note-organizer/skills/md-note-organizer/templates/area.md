@@ -1,6 +1,6 @@
 # Area template
 
-A responsibility kept up over time, with a standard to maintain and no end date, such as a service the user owns or a role they hold. Projects inside an area end; the area doesn't.
+A responsibility kept up over time, with a standard to maintain and no end date, such as a service the user owns or a role they hold. Projects inside an area end; the area doesn't. Read top to bottom, everything above Tasks is the context someone pastes into an AI chat.
 
 ## Frontmatter
 
@@ -13,12 +13,13 @@ Shared properties, plus:
 
 ## Sections, in this order
 
-1. `## Briefing`: the eight lines described under "Briefings" in `SKILL.md`.
-2. `## Purpose`: what the responsibility is and why it's the user's.
-3. `## Standards to keep`: what "fine" looks like, so it's clear when the area needs attention. Only standards the material states.
-4. `## Active projects`: the query below, copied as is.
+1. `## Purpose`: what the responsibility is and why it's the user's.
+2. `## Standards to keep`: what "fine" looks like, so it's clear when the area needs attention. Only standards the material states.
+3. `## Decisions`: one line per choice, newest first: date, the choice, a one-line reason, and a link to its decision note when one exists.
+4. `## Log`: dated lines, newest first, each linking the note the news came from. Typed lines follow "The Log is the history" in `SKILL.md`.
 5. `## Tasks`: recurring tasks and loose tasks that belong to the area but to no project, as task lines.
-6. `## Recent notes`: the query below, copied as is.
+6. `## Active projects`: the query below, copied as is.
+7. `## Recent notes`: the query below, copied as is.
 
 Query for `## Active projects`:
 
@@ -82,21 +83,20 @@ source: brain dump
 tags: [platform]
 ---
 
-## Briefing
-What: the platform team's on-call rota and handoffs.
-Why: the rota has to stay staffed and every handoff written down.
-Who: [[Marco Diaz]] owns the area.
-Where: the platform team.
-When: ongoing, with handoff notes due every Friday.
-Where it stands: Not known yet.
-Decided so far: Not known yet.
-Open questions: Not known yet.
-
 ## Purpose
-Keep the platform on-call rota staffed and handoffs written.
+Keep the platform team's on-call rota staffed and every handoff written down. [[Marco Diaz]] owns the area.
 
 ## Standards to keep
 - Handoff notes written every Friday.
+
+## Decisions
+- [[2026-11-20]] Weekly rotation over daily, because daily handoffs lost context ([[On-call retro]]).
+
+## Log
+- [[2026-11-20]] Decided: weekly rotation ([[On-call retro]]).
+
+## Tasks
+- [ ] Publish the January rota 📅 2026-12-20
 
 ## Active projects
 ```base
@@ -117,9 +117,6 @@ views:
       - target
       - summary
 ```
-
-## Tasks
-- [ ] Publish the January rota 📅 2026-12-20
 
 ## Recent notes
 ```base

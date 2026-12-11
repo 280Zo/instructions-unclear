@@ -1,8 +1,6 @@
 # The work vault
 
-Conventions for a vault built from the user's work template. Use this file only when the vault in vault mode has all of these: `00 Inbox/`, `03 Resources/`, `02 Areas/Admin.md`, `04 Maps/Home.md` and `99 System/Templates/`. Another vault doesn't get these folders or destinations: see "Other vaults" at the end.
-
-A vault built from an older copy of the template has the same folders without numbers: `Inbox/`, `Projects/`, `Areas/`, `Resources/`, `Maps/`, `Archive/` and `_system/`. Treat it as a work vault too, and use its own folder names wherever this file names a numbered one (`Inbox/` for `00 Inbox/`, `_system/` for `99 System/`, and so on). Don't rename its folders.
+Conventions for a vault built from the user's work template. Use this file only when the vault in vault mode has all of these: `00 Inbox/`, `03 Resources/`, `02 Areas/Admin.md`, `04 Topic Maps/Home.md` and `99 System/Templates/`. Another vault doesn't get these folders or destinations: see "Other vaults" at the end.
 
 The vault's own `99 System/README.md` and `99 System/Templates/` describe the same system. When they disagree with this file, follow the vault and tell the user about the difference in one line.
 
@@ -10,9 +8,10 @@ The vault's own `99 System/README.md` and `99 System/Templates/` describe the sa
 
 - Everything unprocessed lives in `00 Inbox/`: daily notes (`00 Inbox/YYYY-MM-DD.md`), capture notes, and every note this skill creates in Create mode.
 - Whenever the user asks, you process the whole inbox or the notes they name. You triage them, the user approves, and you file notes to their folders, move tasks to where they belong and delete emptied daily notes. The user never moves files by hand. Nothing runs on a schedule.
-- The Home note (`04 Maps/Home.md`) always shows overdue tasks, tasks waiting on someone, active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
+- The Home note (`04 Topic Maps/Home.md`) always shows overdue tasks, tasks waiting on someone, active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
 - Every note has `date`. A daily note lists every note whose `date` (or `created`, for old exports) is that day.
-- `01 Projects/` holds only work the user leads or co-leads. Team work the user only takes part in gets a map in `04 Maps/`, or only links, never a project note.
+- `01 Projects/` holds only work the user leads or co-leads. Team work the user only takes part in gets a topic map in `04 Topic Maps/`, or only links, never a project note.
+- The glossary is `03 Resources/References/WTF Is....md` (`type: reference`). It has no reference-template sections, only one line per term, and it's never filed or merged.
 - Notes the user wrote from the vault's templates have no `source`. That isn't an error, and you don't add one.
 - Templater's new-file trigger is off. Never tell the user to switch it on, and never write a note that needs it: write real values, not `<% %>` or `{{date}}` placeholders. The one exception is a query block copied from a template: the daily note's Tasks query holds Tasks-plugin placeholders such as `{{query.file.filenameWithoutExtension}}`, which stay exactly as written because the Tasks plugin fills them when the note is shown.
 
@@ -37,7 +36,7 @@ After the user confirms a batch, each processed note moves to its folder:
 | reference | `03 Resources/References/` |
 | project | `01 Projects/`, or `05 Archive/` when `status` is `done` or `cancelled` |
 | area | `02 Areas/`, or `05 Archive/` when `status` is `retired` |
-| map | `04 Maps/` |
+| topic-map | `04 Topic Maps/` |
 | inbox (daily or capture) | deleted once every item in `## Items` is processed |
 | journal, or no or unknown type | not filed; ask the user |
 
@@ -54,7 +53,7 @@ Only two kinds of file are ever deleted: an inbox note in `00 Inbox/` whose item
 - do and done: an item that isn't a task line yet becomes one, with `📅` only when a due date is stated. Every task line, open (`- [ ]`) or done (`- [x]` with its `✅` date), moves exactly as written, with its `📅` and `✅` dates, to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise `02 Areas/Admin.md`. A task that names only a person goes to the project or area that person's work is about, so ask when the material doesn't say. Never put a task in a person note. A done task isn't copied anywhere else: its `✅` date is the record.
 - delete: the line is removed.
 - ask: the item stays where it is, so its note stays in `00 Inbox/`.
-- category change: the note moves to its new type's folder by the filing rule, in the same confirmed batch (a map that becomes a project goes from `04 Maps/` to `01 Projects/`).
+- category change: the note moves to its new type's folder by the filing rule, in the same confirmed batch (a topic map that becomes a project goes from `04 Topic Maps/` to `01 Projects/`).
 
 A filed task goes after the section's other task lines, above its query block if it has one. It adds only its task line to the destination note; it doesn't set `updated` or add a Log line.
 

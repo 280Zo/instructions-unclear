@@ -43,6 +43,39 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(dn["template"], "99 System/Templates/Daily.md")
         self.assertTrue((TEMPLATE / dn["template"]).is_file())
 
+    def test_no_old_layout_support_in_skills(self):
+        skills = ROOT / "skills"
+        files = [*(skills / "md-note-organizer").rglob("*.md"), *(skills / "meeting-brief").rglob("*.md")]
+        for marker in ("04 Maps", "_system/", "`Inbox/`", "type: map", "`## Briefing`", "## Briefing\n"):
+            hits = [str(p) for p in files if marker in p.read_text(encoding="utf-8")]
+            self.assertEqual(hits, [], marker)
+
+    def test_no_briefing_in_template(self):
+        hits = [p for p in TEMPLATE.rglob("*.md") if "## Briefing" in p.read_text(encoding="utf-8")]
+        self.assertEqual(hits, [])
+
+    def test_topic_map_template_and_quickadd(self):
+        tmpl = TEMPLATE / "99 System/Templates/Topic Map.md"
+        self.assertIn("type: topic-map", tmpl.read_text(encoding="utf-8"))
+        self.assertFalse((TEMPLATE / "99 System/Templates/Map of Content.md").exists())
+        qa = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/quickadd/data.json").read_text(encoding="utf-8"))
+        choice = {c["name"]: c for c in qa["choices"]}["New topic map"]
+        self.assertEqual(choice["templatePath"], "99 System/Templates/Topic Map.md")
+
+    def test_glossary_note(self):
+        note = TEMPLATE / "03 Resources/References/WTF Is....md"
+        self.assertIn("type: reference", note.read_text(encoding="utf-8"))
+        marks = json.loads((TEMPLATE / STORE_DIRNAME / "bookmarks.json").read_text(encoding="utf-8"))
+        paths = [i.get("path") for i in marks["items"]]
+        self.assertIn("03 Resources/References/WTF Is....md", paths)
+        self.assertIn("04 Topic Maps/Home.md", paths)
+
+    def test_home_excludes_dashboards(self):
+        home = (TEMPLATE / "04 Topic Maps/Home.md").read_text(encoding="utf-8")
+        self.assertIn('type == "topic-map"', home)
+        self.assertIn('file.basename != "Home"', home)
+        self.assertIn('file.basename != "Tasks"', home)
+
     def test_readable_line_length_off(self):
         app = json.loads((TEMPLATE / STORE_DIRNAME / "app.json").read_text(encoding="utf-8"))
         self.assertIs(app.get("readableLineLength"), False)
@@ -94,7 +127,7 @@ class TemplateTests(unittest.TestCase):
 
     def test_top_level_folders_numbered(self):
         top = sorted(p.name for p in TEMPLATE.iterdir() if p.is_dir() and p.name != STORE_DIRNAME)
-        self.assertEqual(top, ["00 Inbox", "01 Projects", "02 Areas", "03 Resources", "04 Maps", "05 Archive",
+        self.assertEqual(top, ["00 Inbox", "01 Projects", "02 Areas", "03 Resources", "04 Topic Maps", "05 Archive",
                                "99 System"])
 
 

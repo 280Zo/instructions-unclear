@@ -1,6 +1,6 @@
 # Project template
 
-An effort with a finish line. The top of the note says why it exists and what done looks like. Status, blockers and tasks follow, and they're what update mode keeps current.
+An effort with a finish line that the user leads or co-leads. Read top to bottom, everything above Deliverables is the context someone pastes into an AI chat, so each fact lives in one section only. Status, Blockers, Decisions, Log and Tasks are what update mode keeps current.
 
 ## Frontmatter
 
@@ -11,27 +11,26 @@ Shared properties, plus:
 - `area`: a quoted link to the area it belongs to, when known.
 - `owner`: a quoted link to the one accountable person, when stated.
 - `stakeholders`: list of links to the people with a stake in it, when named.
-- `target`: the target date, when stated.
+- `target`: the current target date, when stated. When it moves, the Log gets a `Slipped:` line.
 - `updated`: the date of the last update.
-- `summary`: the same sentence as the Summary section.
+- `summary`: the same text as the Summary section.
 
 ## Sections, in this order
 
-1. `## Briefing`: the eight lines described under "Briefings" in `SKILL.md`.
-2. `## Summary`: one plain sentence on what this is and why it matters.
-3. `## Problem or opportunity`: the pain point, bottleneck or gap that triggered the work, with a concrete example or number from the material, and why now.
-4. `## Value`: who benefits and what changes for them when it's done.
+1. `## Summary`: the bottom line in one or two sentences: what this is and where it stands.
+2. `## Problem or opportunity`: the pain point or gap that started the work, with evidence from the material (a number, an incident), why now, and the cost of leaving it alone.
+3. `## Value`: who benefits and what changes for them when it's done.
+4. `## Done when`: a finish line someone could check, and how success is measured.
 5. `## Scope`, with `### In scope` and `### Out of scope` below it.
-6. `## Deliverables`: one task line per deliverable, linking its note.
-7. `## Done when`: a finish line someone could check.
-8. `## Stakeholders`: a table with the columns Role, Person and What they need.
+6. `## Stakeholders`: a table with the columns Role, Person, Decides and What they need.
+7. `## Status`: where it stands, in a line or two, ending with `Updated: [[YYYY-MM-DD]]`.
+8. `## Blockers`: one line each: what's blocked, what or whom it's waiting on, and since when. Keep the heading when nothing is blocked. Delete a line when it clears.
 9. `## Risks and open questions`: what could sink or stretch it, and what's still unknown.
-10. `## Status`: where it stands, in a line or two, ending with `Updated: [[YYYY-MM-DD]]`.
-11. `## Blockers`: one line each, saying what's blocked, what or whom it's waiting on, and since when (as a linked date). When nothing is blocked, keep the heading and leave it empty. Delete a blocker's line when it clears.
-12. `## Tasks`: the project's own task lines, then the query below, copied as is.
-13. `## Related notes`: the query below, copied as is.
-14. `## Log`: dated lines, newest first, each linking the note the news came from when there is one.
-15. A collapsed callout titled "Why it's going this way" with decisions about direction and the alternatives. Leave it out when the material gives no reasoning.
+10. `## Decisions`: one line per choice, newest first: date, the choice, a one-line reason, and a link to its decision note when one exists.
+11. `## Log`: dated lines, newest first, each linking the note the news came from. Typed lines (`Started:`, `Slipped:`, `Decided:`, `Scope:`, `Done:`) follow "The Log is the history" in `SKILL.md`.
+12. `## Deliverables`: one task line per deliverable, linking its note.
+13. `## Tasks`: the project's own task lines, then the query below, copied as is.
+14. `## Related notes`: the query below, copied as is.
 
 A section the material says nothing about stays in place with an open question, such as "- What's out of scope?". Don't fill it from general knowledge.
 
@@ -75,12 +74,11 @@ views:
 
 Most project notes change through update mode. New material from a meeting, a session or a quick dump does the following, and nothing else unless the material changes scope or value:
 
-- updates Status and `summary`
-- brings the Briefing up to date, at least Where it stands, Decided so far and Open questions
-- adds or clears blockers
-- checks off finished tasks (`- [x] Task ✅ YYYY-MM-DD` when the finish date is known)
-- adds new tasks
-- adds a log line at the top of the Log
+- updates Summary, Status and `summary`
+- adds a Log line at the top, typed when it fits; a moved target date gets a `Slipped:` line with its cause and a new `target`
+- adds a Decisions line for each choice the material records
+- adds or clears blockers and updates Risks and open questions
+- checks off finished tasks (`- [x] Task ✅ YYYY-MM-DD` when the finish date is known) and adds new ones
 - sets `updated`
 
 The change log callout isn't needed here, because the Log is the record.
@@ -96,58 +94,57 @@ status: active
 area: "[[Homelab]]"
 owner: "[[Sam]]"
 stakeholders: []
-target: 2026-12-31
-updated: 2026-11-18
-summary: Nightly local and offsite backups for both hosts, with a tested restore.
+target: 2027-01-31
+updated: 2026-12-20
+summary: Nightly local and offsite backups for both homelab hosts, with a tested restore. Local backups run; offsite waits on the provider.
 source: project updates
 tags: [homelab]
 ---
 
-## Briefing
-What: nightly local and offsite backups for the two homelab hosts, A and B, with a tested restore.
-Why: a disk failed on host A in October and two weeks of photos were lost.
-Who: [[Sam]], the project owner.
-Where: hosts A and B, backed up with restic to local storage and offsite to [[Backblaze]].
-When: started [[2026-11-01]], with a target of [[2026-12-31]].
-Where it stands: both hosts back up nightly to local storage. Offsite has waited on Backblaze to approve the account since [[2026-11-14]].
-Decided so far: laptops are out of scope, because they already sync to the NAS.
-Open questions: what's the offsite storage budget? Does a full restore work? It hasn't been tested yet.
-
 ## Summary
-Nightly local and offsite backups for both hosts, with a tested restore.
+Nightly local and offsite backups for both homelab hosts, with a tested restore. Local backups run; offsite waits on the provider.
 
 ## Problem or opportunity
-A disk failed on host A in October and two weeks of photos were lost.
+A disk failed on host A in October and two weeks of photos were lost. Without offsite copies, one more failure or a fire loses everything.
 
 ## Value
 Nothing on either host is more than a day from recovery.
+
+## Done when
+Both hosts back up nightly to local and offsite storage, and a full restore of host A has been tested.
 
 ## Scope
 ### In scope
 - Hosts A and B.
 
 ### Out of scope
-- Laptops. They sync to the NAS already.
-
-## Deliverables
-- [ ] [[How to restore from restic]]
-
-## Done when
-Both hosts back up nightly to local and offsite storage, and a full restore has been tested.
+- Laptops. They sync to the network-attached storage (NAS) already.
 
 ## Stakeholders
-| Role | Person | What they need |
-|---|---|---|
-| Owner | [[Sam]] | A restore that works without notes |
+| Role | Person | Decides | What they need |
+|---|---|---|---|
+| Owner | [[Sam]] | Budget and tools | A restore that works without notes |
+
+## Status
+Both hosts back up nightly to local storage. Offsite isn't set up yet. Updated: [[2026-12-20]]
+
+## Blockers
+- Offsite backups: waiting on [[Backblaze]] to approve the account, since [[2026-11-14]].
 
 ## Risks and open questions
 - What's the offsite storage budget?
 
-## Status
-Both hosts back up nightly to local storage. Offsite isn't set up yet. Updated: [[2026-11-18]]
+## Decisions
+- [[2026-11-05]] Restic over Borg, because restic writes straight to Backblaze ([[Pick a backup tool]]).
 
-## Blockers
-- Offsite backups: waiting on [[Backblaze]] to approve the account, since [[2026-11-14]].
+## Log
+- [[2026-12-20]] Slipped: target [[2026-12-31]] → [[2027-01-31]], because Backblaze still hasn't approved the account ([[Backup check-in]]).
+- [[2026-11-17]] Restic set up on host B.
+- [[2026-11-05]] Decided: restic over Borg ([[Pick a backup tool]]).
+- [[2026-11-01]] Started: the October disk failure on host A.
+
+## Deliverables
+- [ ] [[How to restore from restic]]
 
 ## Tasks
 - [x] Set up restic on host B ✅ 2026-11-17
@@ -181,8 +178,4 @@ views:
       - property: date
         direction: DESC
 ```
-
-## Log
-- [[2026-11-17]] Restic set up on host B.
-- [[2026-11-10]] Restic set up on host A.
 `````
