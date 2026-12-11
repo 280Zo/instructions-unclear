@@ -43,7 +43,6 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 
 ## Views
 - [ ] Today's daily note lists the test meeting under Notes dated today, and doesn't list itself.
-- [ ] Paste an old-style md-note export into `00 Inbox/` with `created: <today>` and no `date`. It also appears under Notes dated today.
 - [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `04 Topic Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `99 System/Templates/` show up anywhere.
 - [ ] Add `- [ ] Old task 📅 2020-01-01` and `- [ ] Chase vendor #waiting` to a test note. Home's Needs attention lists them under Overdue and Waiting on someone.
 - [ ] Set a test project's `status` to `active` with no tasks: it appears under Active projects with no open task. Set it to `done`: it appears under Finished projects not yet archived.

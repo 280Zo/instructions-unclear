@@ -341,7 +341,7 @@ def fenced_blocks(path: Path) -> list[tuple[str, str, str]]:
     return blocks
 
 
-DAY_FORMULA = 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+DAY_FORMULA = 'if(date, if(date.isType("date"), date))'
 
 QUERY_SECTIONS = {
     "Daily": [("Tasks for this day", "tasks"), ("Notes dated today", "base")],
@@ -414,7 +414,7 @@ def check_tasks_exclude_system(root: Path) -> list[str]:
     return problems
 
 
-DATE_PROPS = ["date", "created", "updated", "target", "verified", "checked", "published"]
+DATE_PROPS = ["date", "updated", "target", "verified", "checked", "published"]
 
 
 def check_property_types(root: Path) -> list[str]:

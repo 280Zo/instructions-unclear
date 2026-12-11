@@ -2,11 +2,9 @@ filters:
   and:
     - not:
         - file.inFolder("99 System")
-    - or:
-        - file.hasProperty("date")
-        - file.hasProperty("created")
+    - file.hasProperty("date")
 formulas:
-  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+  day: 'if(date, if(date.isType("date"), date))'
 views:
   - type: table
     name: Timeline

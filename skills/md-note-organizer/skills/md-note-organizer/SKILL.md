@@ -83,7 +83,7 @@ Reusable steps always go in their own how-to note, even when they came from a me
 
 ## Reading notes in a vault
 
-Notes the user wrote by hand have no `source`, and older exports may have `created` instead of `date`. Neither is an error. Don't propose adding or changing them unless the user asks.
+Notes the user wrote by hand have no `source`. That isn't an error; don't propose adding one unless the user asks.
 
 ## Updating a note
 
@@ -133,7 +133,7 @@ If the session has no web search or fetch tool, say you can't check current sour
    Then run "Keeping categories current" below and add one line for each category change it finds, before the ask questions.
 
    After the list, put the question for each item marked ask, one line each, then "Does this triage look right?" and nothing else. A yes that also answers an ask question is still a yes to the triage. A reply that changes an action or destination isn't: revise the triage and send it again.
-3. Mark a note and its items stale when the note's `date` (or `created`, for old exports) is more than 30 days ago. The user can change the threshold.
+3. Mark a note and its items stale when the note's `date` is more than 30 days ago. The user can change the threshold.
 4. In the work vault, the destinations for file, promote, do and done, and what happens to an emptied inbox note, come from `reference/work-vault.md`. In any other vault, ask the user for each destination folder, and propose deleting an emptied inbox note; if they'd rather keep it, it gets `status: processed`.
 5. Wait for approval of the triage list. Then show the batch's exact changes, moves and deletes as "Confirming vault changes" describes and wait for a second yes. Approving the triage list never approves the writes.
 6. Carry out the confirmed batch in this order: new notes and edits, then moves, then deletes. An inbox note is deleted only after its tasks are in their destination notes. If any step fails, stop and say which.

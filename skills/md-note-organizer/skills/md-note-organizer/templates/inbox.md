@@ -48,7 +48,7 @@ Query for `## Notes dated today`:
 ````markdown
 ```base
 formulas:
-  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+  day: 'if(date, if(date.isType("date"), date))'
 filters:
   and:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'
@@ -105,7 +105,7 @@ sort by due
 ## Notes dated today
 ```base
 formulas:
-  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+  day: 'if(date, if(date.isType("date"), date))'
 filters:
   and:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'

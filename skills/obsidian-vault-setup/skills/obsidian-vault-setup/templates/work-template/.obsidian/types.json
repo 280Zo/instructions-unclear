@@ -1,7 +1,6 @@
 {
   "types": {
     "date": "date",
-    "created": "date",
     "updated": "date",
     "target": "date",
     "verified": "date",

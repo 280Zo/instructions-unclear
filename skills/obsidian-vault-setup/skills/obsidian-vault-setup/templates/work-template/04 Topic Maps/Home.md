@@ -61,7 +61,7 @@ views:
 Inbox notes older than 30 days:
 ```base
 formulas:
-  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+  day: 'if(date, if(date.isType("date"), date))'
 filters:
   and:
     - file.inFolder("00 Inbox")

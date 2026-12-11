@@ -22,7 +22,7 @@ sort by due
 %% Every note whose date is this day, wherever it lives. %%
 ```base
 formulas:
-  day: 'if(date, if(date.isType("date"), date), if(created, if(created.isType("date"), created)))'
+  day: 'if(date, if(date.isType("date"), date))'
 filters:
   and:
     - 'if(formula.day, formula.day.format("YYYY-MM-DD") == this.file.basename, false)'

@@ -97,8 +97,6 @@ Every note has these properties:
 
 Many notes also have `status`, `project`, `area`, `related` and `summary`. Notes the assistant makes from raw material carry `source`, which records what they were made from (a meeting transcript, a brain dump, an AI chat session) so you know how much to trust them. Notes you write yourself leave it out.
 
-Older md-note exports have `created` instead of `date`. Every view that matches on date falls back to `created`, so they still show up.
-
 ## Templates
 
 Each template lives in `99 System/Templates/`. Make a new note with the command palette (QuickAdd: New meeting, New project, and so on). Every new note starts in `00 Inbox/`. Gray `%% ... %%` comments in a template explain what goes in each section and are hidden in reading view.
@@ -138,9 +136,9 @@ For a fuller picture, say "brief me on" a project, area or topic map. It reads t
 
 Make one when a topic has so many notes that you no longer know which ones matter.
 
-Say you have 25 notes that touch AI security: meetings, tool evaluations, two decisions and some articles. You don't lead it, so there's no project note. Then your boss asks, "What's our position on AI coding assistants?" Search turns up all 25 notes, and you'd have to read them to find the 3 that answer it. In an AI Security topic map, you've already written which 3 notes to start with, and its query lists the rest by date.
+Say you have 25 notes that touch vendor risk: meetings, vendor reviews, two decisions and some articles. You don't lead it, so there's no project note. Then your boss asks, "What's our position on vendors hosting our data overseas?" Search turns up all 25 notes, and you'd have to read them to find the 3 that answer it. In a Vendor Risk topic map, you've already written which 3 notes to start with, and its query lists the rest by date.
 
-A vendor you deal with often, or a system you use but don't own, also makes a good topic map. A topic you lead gets a project or area note instead. The assistant proposes a topic map once three notes link the same topic.
+A system you use but don't own also makes a good topic map. A topic you lead gets a project or area note instead. The assistant proposes a topic map once three notes link the same topic.
 
 ## Tasks
 

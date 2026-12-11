@@ -60,7 +60,7 @@ The templates use the work vault's longer version of this query, which also skip
 
 ## Query blocks copied from the work vault
 
-The `base`, `tasks` and `dataview` blocks in the templates are copied verbatim from the work vault's templates, where they were written and checked against Bases, Tasks and Dataview. Copy them as they are; don't edit or write new ones. Bases views that match on a day use `if(date, date, created)`, so older notes that only have `created` still show up.
+The `base`, `tasks` and `dataview` blocks in the templates are copied verbatim from the work vault's templates, where they were written and checked against Bases, Tasks and Dataview. Copy them as they are; don't edit or write new ones.
 
 Source: the work vault's `99 System/Templates/`.
 

@@ -9,7 +9,7 @@ The vault's own `99 System/README.md` and `99 System/Templates/` describe the sa
 - Everything unprocessed lives in `00 Inbox/`: daily notes (`00 Inbox/YYYY-MM-DD.md`), capture notes, and every note this skill creates in Create mode.
 - Whenever the user asks, you process the whole inbox or the notes they name. You triage them, the user approves, and you file notes to their folders, move tasks to where they belong and delete emptied daily notes. The user never moves files by hand. Nothing runs on a schedule.
 - The Home note (`04 Topic Maps/Home.md`) always shows overdue tasks, tasks waiting on someone, active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
-- Every note has `date`. A daily note lists every note whose `date` (or `created`, for old exports) is that day.
+- Every note has `date`. A daily note lists every note whose `date` is that day.
 - `01 Projects/` holds only work the user leads or co-leads. Team work the user only takes part in gets a topic map in `04 Topic Maps/`, or only links, never a project note.
 - The glossary is `03 Resources/References/WTF Is....md` (`type: reference`). It has no reference-template sections, only one line per term, and it's never filed or merged.
 - Notes the user wrote from the vault's templates have no `source`. That isn't an error, and you don't add one.
