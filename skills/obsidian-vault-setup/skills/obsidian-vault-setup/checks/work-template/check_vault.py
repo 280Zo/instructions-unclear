@@ -165,6 +165,7 @@ def check_settings_values(root: Path) -> list[str]:
         expect("app.newFileFolderPath", app.get("newFileFolderPath"), "00 Inbox")
         expect("app.attachmentFolderPath", app.get("attachmentFolderPath"), "99 System/Attachments")
         expect("app.alwaysUpdateLinks", app.get("alwaysUpdateLinks"), True)
+        expect("app.readableLineLength", app.get("readableLineLength"), False)
 
         dn = _json(root, ".obsidian/daily-notes.json")
         expect("daily.folder", dn.get("folder"), "00 Inbox")

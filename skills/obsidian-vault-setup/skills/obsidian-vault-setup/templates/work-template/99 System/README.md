@@ -152,7 +152,7 @@ Hearth is the dashboard that opens when Obsidian starts and when you open a new 
 
 ## Plugins
 
-Core plugins: Daily notes (saving to `00 Inbox/` as `YYYY-MM-DD`), Bases, Properties, Backlinks, Bookmarks, File recovery and others. The core Templates plugin is off because Templater replaces it. Also on:
+Core plugins: Daily notes (saving to `00 Inbox/` as `YYYY-MM-DD`), Bases, Properties, Backlinks, Bookmarks, File recovery and others. The core Templates plugin is off because Templater replaces it. Readable line length (Settings, Editor) is off, so notes use the full width of the window. Also on:
 
 - Audio recorder: the microphone button in the ribbon, or the command Audio recorder: Start recording, records into `99 System/Attachments/` and embeds the recording in the open note.
 - Footnotes view: a sidebar listing the open note's footnotes.
@@ -181,7 +181,7 @@ The vault uses the SeaShells CSS snippet on Obsidian's Default theme: tan text, 
 
 ## Wallpapers
 
-Put pictures (jpg, png, webp, gif, avif) or short videos (mp4, webm, mov) in `99 System/Wallpapers/`. Motion wallpapers from sites such as motionbgs.com download as mp4 files and play as video. Add or remove files whenever you like.
+Put pictures (jpg, png, webp, gif, avif) or short videos (mp4, webm, mov) in `99 System/Wallpapers/`. Motion wallpapers usually download as mp4 files and play as video. Add or remove files whenever you like.
 
 Each time Obsidian starts, `99 System/Scripts/Wallpaper of the day.md` picks one file for the day, in name order, and makes it Hearth's background. It shows the same file all day and moves to the next one the following day. It needs Templater's Enable startup templates on (setup step 5). It changes the global background and any dashboard that shows Hearth's own wallpaper or a file from this folder. A dashboard you've set to a color, the weather or another background keeps it. The script reads only that folder and never goes online, so Disable external calls stays on.
 

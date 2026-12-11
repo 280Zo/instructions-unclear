@@ -3,6 +3,7 @@
   "newFileFolderPath": "00 Inbox",
   "attachmentFolderPath": "99 System/Attachments",
   "alwaysUpdateLinks": true,
+  "readableLineLength": false,
   "showUnsupportedFiles": false,
   "propertiesInDocument": "visible"
 }

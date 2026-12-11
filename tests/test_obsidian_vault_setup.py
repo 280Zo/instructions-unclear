@@ -43,6 +43,10 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(dn["template"], "99 System/Templates/Daily.md")
         self.assertTrue((TEMPLATE / dn["template"]).is_file())
 
+    def test_readable_line_length_off(self):
+        app = json.loads((TEMPLATE / STORE_DIRNAME / "app.json").read_text(encoding="utf-8"))
+        self.assertIs(app.get("readableLineLength"), False)
+
     def test_homepage_removed(self):
         community = json.loads((TEMPLATE / STORE_DIRNAME / "community-plugins.json").read_text(encoding="utf-8"))
         self.assertNotIn("homepage", community)
