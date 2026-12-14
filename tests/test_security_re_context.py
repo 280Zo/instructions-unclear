@@ -207,7 +207,10 @@ class SecurityReContextTests(unittest.TestCase):
         review = (ROOT / "skills/career-workspace/skills/performance-review/SKILL.md").read_text()
         for phrase in ("`evaluator`", "`distilly`", "Clean up"):
             self.assertIn(phrase, review)
-        self.assertNotIn("Not a novel", review)
+        # The user's own guidance is paraphrased, never quoted.
+        self.assertNotRegex(review, r"(?m)^\s*> ")
+        for phrase in ("novel", "one-liner", "Tell the story", "executive leadership", "story telling"):
+            self.assertNotIn(phrase.lower(), review.lower())
         workspace = ROOT / "skills/career-workspace/skills"
         self.assertEqual(
             {p.parent.name for p in workspace.glob("*/SKILL.md")},

@@ -18,7 +18,7 @@ The vault's own `99 System/README.md` and `99 System/Templates/` describe the sa
 
 ## Where new notes go
 
-Every note you create goes straight to its folder by the filing rule below, with the title as the file name (`03 Resources/Meetings/2026-12-10 Audit log sync.md`, `01 Projects/Audit log migration.md`). The proposal that creates it also holds the updates for the notes it touches, as "Paste mode and vault mode" in `SKILL.md` describes, so the vault is current as soon as you say yes. Two kinds of new note still go in `00 Inbox/`: a daily note (`00 Inbox/YYYY-MM-DD.md`) and a capture note (`type: inbox`), because they hold items still to sort. A journal entry, or a note whose type is unclear, has no folder in the filing rule, so ask where it goes.
+This covers only notes you write from material. A note the user typed by hand stays in `00 Inbox/` until they ask you to process it. Every note you create goes straight to its folder by the filing rule below, with the title as the file name (`03 Resources/Meetings/2026-12-10 Audit log sync.md`, `01 Projects/Audit log migration.md`). The proposal that creates it also holds the updates for the notes it touches, as "Paste mode and vault mode" in `SKILL.md` describes, so the vault is current as soon as you say yes. Two kinds of new note still go in `00 Inbox/`: a daily note (`00 Inbox/YYYY-MM-DD.md`) and a capture note (`type: inbox`), because they hold items still to sort. A journal entry, or a note whose type is unclear, has no folder in the filing rule, so ask where it goes.
 
 Before proposing a new file, check the path is free. If a note with that name exists, ask the user what to do.
 
