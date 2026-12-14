@@ -26,6 +26,20 @@ class TemplateTests(unittest.TestCase):
         found = [p for p in plugins.rglob("*") if p.name in PLUGIN_CODE]
         self.assertEqual(found, [])
 
+    def test_hearth_online_cards(self):
+        hearth = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/hearth/data.json").read_text(encoding="utf-8"))
+        self.assertIs(hearth["disableExternalCalls"], False)
+        board = hearth["dashboards"][0]
+        self.assertEqual(board["name"], "Work")
+        views = [v for c in board["cards"] for v in c.get("views", [])]
+        kinds = {v["kind"] for v in views}
+        self.assertEqual(kinds, {"rss", "tension"})
+        sources = [s for v in views if v["kind"] == "rss" for s in v["rss"]["sources"]]
+        self.assertEqual([s["url"] for s in sources], ["https://news.ycombinator.com/rss"])
+        for key in ("rssRead", "authorKey", "authorKeySaved", "galleryUrl"):
+            self.assertNotIn(key, hearth)
+        self.assertEqual(hearth["backgroundKind"], "default")
+
     def test_plugin_settings_kept(self):
         for pid in ["hearth", "obsidian-linter", "quickadd", "templater-obsidian", "editing-toolbar", "janitor"]:
             self.assertTrue((TEMPLATE / STORE_DIRNAME / "plugins" / pid / "data.json").is_file(), pid)
@@ -161,6 +175,28 @@ class CheckScriptTests(unittest.TestCase):
     def test_vault_mode_rejects_keep_files(self):
         r = run_check(self.make_vault(keep_one=True))
         self.assertIn(".keep", r.stdout)
+
+    def test_glossary_term_may_be_bold(self):
+        vault = self.tmp / "template"
+        shutil.copytree(TEMPLATE, vault)
+        note = vault / "03 Resources/References/WTF Is....md"
+        note.write_text(note.read_text(encoding="utf-8") + "\n- **SBOM**: software bill of materials ([[Note]])\n",
+                        encoding="utf-8")
+        r = run_check("--template", vault)
+        self.assertNotIn("bold text", r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_bold_outside_glossary_terms_rejected(self):
+        vault = self.tmp / "template"
+        shutil.copytree(TEMPLATE, vault)
+        note = vault / "03 Resources/References/WTF Is....md"
+        note.write_text(note.read_text(encoding="utf-8") + "\n- **SBOM**: a **very** long list ([[Note]])\n",
+                        encoding="utf-8")
+        admin = vault / "02 Areas/Admin.md"
+        admin.write_text(admin.read_text(encoding="utf-8") + "\n- **Note**: not a glossary\n", encoding="utf-8")
+        r = run_check("--template", vault)
+        self.assertIn("WTF Is....md: bold text", r.stdout)
+        self.assertIn("Admin.md: bold text", r.stdout)
 
     def test_no_handoff_check(self):
         r = run_check("--template", TEMPLATE)

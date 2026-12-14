@@ -34,7 +34,6 @@ group by due
 ```
 
 ## Waiting
-%% Tasks tagged #waiting: something you're waiting on someone else for. %%
 ```tasks
 not done
 tags include #waiting

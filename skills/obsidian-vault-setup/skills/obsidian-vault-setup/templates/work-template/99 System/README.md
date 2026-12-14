@@ -11,7 +11,7 @@ Do these once per vault. Steps 5 to 9 are per device, so repeat them on each com
 3. Obsidian asks whether to trust the plugins. Choose Trust author and enable plugins. If you missed it, go to Settings, Community plugins and turn off Restricted mode.
 4. Check that Templater's Trigger Templater on new file creation is off (Settings, Templater). Nothing in this vault needs it: the daily note uses Obsidian's plain date placeholders, and QuickAdd fills in the other templates itself. With it off, Templater never runs code on a file just because it appeared in the vault, including notes you import or sync.
 5. Check Hearth, the start dashboard. It comes preset, so there's no need to run Set up Hearth (first-run wizard); running it replaces the preset board.
-   1. Open Settings, Hearth, Behaviour, Privacy & network, and check that Disable external calls is on. It stops weather, market, Jira, RSS and web cards from reaching the internet.
+   1. The Today card has two views that go online: Hacker News headlines (RSS) and Kagi News' World Tension index, so Settings, Hearth, Behaviour, Privacy & network, Disable external calls comes off. Hearth sends no notes and no telemetry; each request shows only your IP address and what it asks for (the feed, or the day's index). On a work machine, check that this traffic is allowed. To keep the dashboard offline, turn Disable external calls on; the two views then stay empty.
    2. The board has a clock, Today, a calendar, recent files and vault stats. The title is hidden, and cards and the background are at 80% opacity.
    3. If you want Needs attention on the dashboard too, add a card that embeds `04 Topic Maps/Home.md`.
    4. For a background that changes each day, put pictures or short videos in `99 System/Wallpapers/` (see Wallpapers below). Then open Settings, Templater and turn on Enable startup templates. Templater warns that startup templates can be dangerous; this vault has one, `99 System/Scripts/Wallpaper of the day.md`, and it only picks a file from that folder and sets it as Hearth's background. The switch is stored per device.
@@ -45,7 +45,7 @@ As you work:
 
 - Press Alt+C anywhere to add a line to today's daily note. The note is created if it doesn't exist yet.
 - Press Alt+D to open today's daily note.
-- New notes of any kind start in `00 Inbox/`. Meeting notes and other exports from the md-note-organizer skill go there too.
+- Notes you make by hand start in `00 Inbox/`. Notes the md-note-organizer skill writes, such as meeting notes, go straight to their folder, and the same change updates the project, people, topic maps and glossary they touch. You see every change and say yes first.
 
 Whenever the inbox needs it, ask the assistant to process it, or to process just the notes you name. It proposes one action per note or item: make it a note of its own, merge it into an existing note, file it, make it a task, or delete it. An idea worth keeping becomes a project with status `proposed`. Once you say yes, it makes the changes and deletes daily notes that are now empty.
 
@@ -59,7 +59,7 @@ Start processing with a request like "process my inbox" or "process 00 Inbox/202
 
 | Folder | What lives there |
 |---|---|
-| `00 Inbox/` | Everything not yet processed: daily notes, captures, exports, new notes |
+| `00 Inbox/` | Everything not yet processed: daily notes, captures, exports, notes you made by hand |
 | `01 Projects/` | One note per project. A project has a goal and an end. Ideas worth keeping start here with status `proposed`. |
 | `02 Areas/` | One note per ongoing responsibility, such as a team, on-call or hiring. `02 Areas/Admin.md` catches tasks that belong nowhere else. |
 | `03 Resources/Meetings/` | Meeting notes |
@@ -99,7 +99,7 @@ Many notes also have `status`, `project`, `area`, `related` and `summary`. Notes
 
 ## Templates
 
-Each template lives in `99 System/Templates/`. Make a new note with the command palette (QuickAdd: New meeting, New project, and so on). Every new note starts in `00 Inbox/`. Gray `%% ... %%` comments in a template explain what goes in each section and are hidden in reading view.
+Each template lives in `99 System/Templates/`. Make a new note with the command palette (QuickAdd: New meeting, New project, and so on). A note you make this way starts in `00 Inbox/`. The templates hold only headings and queries; [What goes in each section](#what-goes-in-each-section) below says what to write under each heading.
 
 - Daily: Items (what you capture), Tasks for this day (finished that day, due that day, or written in the note, grouped into done and open), Notes dated today. It has one job, catching the day, so it stays short.
 - Inbox capture: a brain dump that isn't tied to one day.
@@ -114,7 +114,125 @@ Each template lives in `99 System/Templates/`. Make a new note with the command 
 - Reference: Summary in my own words, Key points, Quotes, How I'll use it. Writing the gist in your own words is how you check you understood it (Sönke Ahrens).
 - Topic Map: Overview, Key notes, Open questions, All notes on this topic. Nick Milo calls these maps of content.
 
-Notes the assistant writes are in the first person, as if you'd written them yourself.
+Notes the assistant writes are in the first person, as if you'd written them yourself. A meeting note's title starts with its date, then the project, topic or person it's about: `2026-05-12 Reading pilot scope`.
+
+## What goes in each section
+
+### Daily
+
+- Items: Capture here with Alt+C. One line per item. Labels: "Idea:", "Learn:", "Look up:", "Ephemeral:" (and when it stops mattering), "For [[Note]]:". Tasks as "- [ ] text 📅 YYYY-MM-DD". Plain lines are fine too. Sorted whenever you process the inbox; each task then moves, with its done date, to the project or area it belongs to.
+- Tasks for this day: Tasks finished this day, tasks due this day, and tasks written in this note, grouped into done and open. Overdue tasks are on Home.
+- Notes dated today: Every note whose date is this day, wherever it lives.
+
+### Inbox capture
+
+- Items: A brain dump that isn't tied to one day. One line per item, same labels as the daily note: "Idea:", "Learn:", "Look up:", "Ephemeral:", "For [[Note]]:", and task lines. Don't develop items here; processing the inbox sorts them.
+
+### Meeting
+
+- Agenda: For live notes: the two or three questions this meeting should answer. Delete this section if empty.
+- Decisions: Choices that stood at the end of the meeting, with any conditions. A decision reopened and not settled goes under Open questions.
+- Action items: Agreed work only, one owner each, as "- [ ] [[Owner]] does the thing 📅 YYYY-MM-DD". Add a due date only when one was stated. A tentative offer gets "(tentative)".
+- Open questions: Unsettled proposals and anything still to find out.
+- Details: Context that matters for the purpose: figures, constraints, risks, who said what. Steps someone walked through become a separate how-to note.
+- Why it went this way (collapsed): Alternatives raised, why they lost, and any dissent. Delete if there was none.
+
+### Project
+
+Everything above Deliverables is the project's context: paste it into an AI chat and it can answer questions about the work. Write each section so it makes sense on its own, and spell out an acronym or internal name the first time it appears.
+
+- Summary: The bottom line in one or two sentences: what this is and where it stands. Copy it into the summary property.
+- Problem or opportunity: The pain point or gap that started this work, with evidence (a number, an incident), why now, and what it costs to leave it alone.
+- Value: Who benefits and what changes for them when it's done.
+- Done when: A finish line someone could check, and how success is measured. "Faster onboarding" can't fail; "a new hire ships a change in their first week" can.
+- Scope, In scope: What this project delivers.
+- Scope, Out of scope: What it deliberately doesn't do, and why.
+- Status: Where it stands in a line or two.
+- Blockers: "What is blocked: waiting on whom or what, since [[YYYY-MM-DD]]". Delete the line when it clears.
+- Risks and open questions: What could sink or stretch this, and what still has to be found out.
+- Decisions: Newest first, one line each: "- [[YYYY-MM-DD]] X over Y, because Z ([[decision note]])". The full reasoning lives in the decision note.
+- Log: Newest first. Typed lines carry the history: "Started:", "Slipped: target [[old]] → [[new]], because ...", "Decided:", "Scope:", "Done:". Other news is a plain dated line.
+- Deliverables: One task line per deliverable, linking its note: "- [ ] [[Deliverable]]".
+- Tasks: The project's own tasks first. Open tasks in notes that link here are listed below.
+- Related notes: Meetings, decisions, sessions and how-tos that link to this project.
+
+### Area
+
+Everything above Tasks is the area's context: paste it into an AI chat and it can answer questions about it. Spell out an acronym or internal name the first time it appears.
+
+- Purpose: What this responsibility is and why it's yours. Areas don't end; projects inside them do.
+- Standards to keep: What "fine" looks like, so you can tell when it needs attention. Example: "On-call handoff notes written every Friday."
+- Decisions: Newest first, one line each: "- [[YYYY-MM-DD]] X over Y, because Z ([[decision note]])".
+- Log: Newest first. Typed lines carry the history: "Started:", "Decided:", "Scope:", and plain dated lines for other changes.
+- Tasks: Recurring tasks and loose tasks that belong here but to no project, as task lines.
+- Active projects: Open projects that link to this area.
+- Recent notes: Other notes that link to this area, newest first.
+
+### How-to
+
+- Goal: One line on what you end up with, from the reader's point of view. Title starts with "How to".
+- Before you start: Access, files and versions needed. Credentials as a pointer to where they live, never the value.
+- Steps: Numbered, one action per step, each command in its own code block. Explain a placeholder like <server-name> the first time. Put "Expected: ..." after the step that produces it. Mark unconfirmed steps "(not confirmed)". Split into linked notes past about 12 steps.
+- Check it worked: How to tell it succeeded.
+- Undo: How to roll back. Delete if there is no way back.
+- Troubleshooting: Problems that came up and their fixes.
+- Alternatives and dead ends (collapsed): What was tried and why it lost.
+
+### Research
+
+- Answer: The pick, or the current leaning and what it depends on. Link the how-to for setting it up when there is one.
+- Needs: Must-haves first, then nice-to-haves. These are what a revisit re-checks.
+- Options compared: Options as columns, needs as rows. Prices and versions as of "checked". Mark uncertain values. If needs differ in importance, add a weight to each need. One line per option after the table for anything that doesn't fit, with opinions attributed.
+- Open questions: What still has to be found out before deciding.
+- Revisit when: What would change the answer: a price change, a new version, changed needs.
+- Sources: Where each fact came from, with the date read.
+- Rejected options (collapsed): Each rejected option and why it lost, plus any dissent.
+
+### Decision
+
+- Decision: The chosen option and the one-line reason. Title the note after the problem and the answer, e.g. "Use Postgres for the audit log".
+- Context and problem: Two or three sentences, or a short story, on the situation that forced a choice. Say what is and isn't in scope.
+- Decision drivers: The forces that matter: constraints, qualities wanted, concerns.
+- Options considered: One line per option, with what was good and bad about it.
+- Consequences: "Good, because ..." and "Bad, because ..." lines. What becomes easier, what becomes harder.
+- Confirmation: How we'll know the decision is being followed or is working, and when to look again.
+
+### Session
+
+- Outcome: What the session achieved, in a line or two.
+- Decisions: Each decision with a one-line reason.
+- Where things are: Repo, branch, commits, file paths and URLs, exactly as given.
+- Open items: What's left, as task lines.
+- Approach: What was done and why, briefly. Steps worth repeating go in a how-to note.
+- Reopen: Session ID, tool and folder. For OpenCode, from that folder: "opencode session list", or "opencode mini --session <id>".
+- Alternatives (collapsed): What was considered or tried and why it lost.
+
+### Person
+
+- Context: Who they are, what they're working on, what they care about. How they like feedback (in the moment or saved for one-on-ones), how they like recognition (public or private), and what makes them grumpy.
+- Next one-on-one: A running agenda, newest on top. Their items first, then yours, then something forward-looking (growth, next quarter). Clear items once discussed; outcomes go in the meeting note.
+- Meetings together: Meetings that link to this person, usually through attendees.
+- Open tasks: Open tasks anywhere in the vault that link to this person.
+
+### Reference
+
+- Summary in my own words: The gist in two to four sentences, written without looking at the source. If you can't, you haven't understood it yet.
+- Key points: The ideas worth keeping, each in your own words, with a page or section reference.
+- Quotes: Only lines worth having word for word, each with its location. Quotes don't replace understanding.
+- How I'll use it: Which project, decision or note this feeds, as links.
+
+### Topic Map
+
+- Overview: What this topic covers and how its parts fit together, in a short paragraph. Make a topic map when you no longer know which notes on a topic matter.
+- Key notes: Hand-picked links, grouped and ordered so a reader knows where to start, with a line of context beside each.
+- Open questions: What you don't understand yet about this topic.
+- All notes on this topic: Every note that links here, newest first.
+
+### Notes that come with the vault
+
+- `02 Areas/Admin.md`, Tasks: Loose tasks land here when the inbox is processed, as task lines, open or done.
+- `04 Topic Maps/Tasks.md`, Waiting: Tasks tagged #waiting: something you're waiting on someone else for.
+- `03 Resources/References/WTF Is...`: One line per term, in alphabetical order: a list item that starts with the term in bold, then a colon, the definition in plain text and a link to the note it came from in parentheses. Internal names and uncommon acronyms only; common ones such as IT or API go in when you ask. The assistant proposes a line whenever a note it writes uses a term that isn't here yet.
 
 ## Pasting a note into an AI chat
 
@@ -138,7 +256,7 @@ Make one when a topic has so many notes that you no longer know which ones matte
 
 Say you have 25 notes that touch vendor risk: meetings, vendor reviews, two decisions and some articles. You don't lead it, so there's no project note. Then your boss asks, "What's our position on vendors hosting our data overseas?" Search turns up all 25 notes, and you'd have to read them to find the 3 that answer it. In a Vendor Risk topic map, you've already written which 3 notes to start with, and its query lists the rest by date.
 
-A system you use but don't own also makes a good topic map. A topic you lead gets a project or area note instead. The assistant proposes a topic map once three notes link the same topic.
+A system you use but don't own also makes a good topic map. A topic you lead gets a project or area note instead. The assistant proposes a topic map once three notes link or name the same topic, and links the plain-text mentions.
 
 ## Tasks
 
@@ -188,7 +306,7 @@ Community plugins. Setup downloads the latest release of each from the project's
 | Dataview | Open tasks from notes that link to a project or person; projects with no open task |
 | Templater | Fills in dates and titles when QuickAdd creates a note from a template |
 | QuickAdd | Alt+C capture and the New note commands |
-| Hearth | Start and new-tab dashboard. External calls are off. |
+| Hearth | Start and new-tab dashboard. External calls are on for the Hacker News and World Tension views. |
 | Omnisearch | Ranked, typo-tolerant search (command: Vault search). Its outside-access server stays off. |
 | Editing Toolbar | A formatting toolbar: select text and click bold, headings, lists and so on. Its AI editor (PKMer AI) is off, and the startup popup offering it is already answered. |
 | Linter | Cleans up formatting. On paste it removes extra blank lines, stray whitespace and hyphens left from line breaks. On save it fixes spacing around headings, lists, code blocks and blockquotes, turns bullets such as • into `-`, removes empty list markers and spaces inside links, makes italic markers consistent (`*` or `_`, whichever the note uses first), and lines up table columns. It leaves runs of blank lines and the space around tables alone. Frontmatter rules are off, `99 System/` is skipped, and it says nothing when a file needed no changes. |
@@ -205,7 +323,7 @@ The vault uses the SeaShells CSS snippet on Obsidian's Default theme: tan text, 
 
 Put pictures (jpg, png, webp, gif, avif) or short videos (mp4, webm, mov) in `99 System/Wallpapers/`. Motion wallpapers usually download as mp4 files and play as video. Add or remove files whenever you like.
 
-Each time Obsidian starts, `99 System/Scripts/Wallpaper of the day.md` picks one file for the day, in name order, and makes it Hearth's background. It shows the same file all day and moves to the next one the following day. It needs Templater's Enable startup templates on (setup step 5). It changes the global background and any dashboard that shows Hearth's own wallpaper or a file from this folder. A dashboard you've set to a color, the weather or another background keeps it. The script reads only that folder and never goes online, so Disable external calls stays on.
+Each time Obsidian starts, `99 System/Scripts/Wallpaper of the day.md` picks one file for the day, in name order, and makes it Hearth's background. It shows the same file all day and moves to the next one the following day. It needs Templater's Enable startup templates on (setup step 5). It changes the global background and any dashboard that shows Hearth's own wallpaper or a file from this folder. A dashboard you've set to a color, the weather or another background keeps it. The script reads only that folder and never goes online, so it works the same whether Disable external calls is on or off.
 
 Videos use more battery than pictures. Wallpapers stay in the vault, so they sync and back up with it; keep the folder small if you use Remotely Save.
 

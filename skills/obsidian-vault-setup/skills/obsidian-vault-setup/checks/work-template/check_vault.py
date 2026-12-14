@@ -286,7 +286,11 @@ def style_problems(path: Path, root: Path) -> list[str]:
     rel = path.relative_to(root)
     problems = []
     text = path.read_text(encoding="utf-8")
-    if "**" in text:
+    plain = text
+    if rel.as_posix() == GLOSSARY:
+        # The glossary's one allowed bold: the term at the start of each line.
+        plain = re.sub(r"^- \*\*[^*\n]+\*\*:", "- term:", text, flags=re.M)
+    if "**" in plain:
         problems.append(f"{rel}: bold text")
     if "\u2014" in text:
         problems.append(f"{rel}: em dash")
@@ -669,8 +673,9 @@ def check_new_plugin_settings(root: Path) -> list[str]:
     problems += [f"{p} not enabled" for p in PLUGINS if p not in community]
     try:
         hearth = _json(root, ".obsidian/plugins/hearth/data.json")
-        if hearth.get("disableExternalCalls") is not True:
-            problems.append("Hearth external calls not disabled")
+        # The Today card's RSS and World Tension views need the network, so external calls are on.
+        if hearth.get("disableExternalCalls") is not False:
+            problems.append("Hearth external calls are off (the RSS and World Tension views need them)")
         if hearth.get("showTitle") is not False:
             problems.append("Hearth shows a title")
         for key in ("cardOpacity", "backgroundOpacity"):
@@ -681,7 +686,7 @@ def check_new_plugin_settings(root: Path) -> list[str]:
         if hearth.get("openOnStartup") is not True or hearth.get("replaceNewTabs") is not True:
             problems.append("Hearth doesn't open at startup and in new tabs")
     except FileNotFoundError:
-        problems.append("Hearth settings missing (external calls would be on)")
+        problems.append("Hearth settings missing (its first-run wizard would replace the preset)")
     if (root / ".obsidian/plugins/homepage").exists():
         problems.append("Homepage plugin folder still present (Hearth replaces it)")
     try:

@@ -7,16 +7,12 @@ tags: []
 ---
 
 ## Overview
-%% What this topic covers and how its parts fit together, in a short paragraph. Make a topic map when you no longer know which notes on a topic matter. %%
 
 ## Key notes
-%% Hand-picked links, grouped and ordered so a reader knows where to start, with a line of context beside each. %%
 
 ## Open questions
-%% What you don't understand yet about this topic. %%
 
 ## All notes on this topic
-%% Every note that links here, newest first. %%
 ```base
 filters:
   and:

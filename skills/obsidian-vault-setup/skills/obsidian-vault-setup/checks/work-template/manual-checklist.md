@@ -3,7 +3,7 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 ## Plugins and settings
 - [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Omnisearch, Editing Toolbar, Linter, Remotely Save and Janitor, all enabled.
 - [ ] Settings, Templater shows Trigger Templater on new file creation switched off, with no folder or file regex rules.
-- [ ] Settings, Hearth, Behaviour, Privacy & network: Disable external calls is on.
+- [ ] Settings, Hearth, Behaviour, Privacy & network: Disable external calls is off. The Today card's Hacker News and World Tension views load.
 - [ ] Settings, Linter: only the spacing and paste rules are on, no YAML rules, lint on save is on, and `99 System` is in the ignored folders.
 - [ ] Settings, Hotkeys: Alt+C, Alt+D and Ctrl+Shift+8 aren't listed as conflicts. If one is, pick another combination and note it in the README.
 - [ ] On the first start, no Editing Toolbar popup offers AI editing. Settings, Editing Toolbar shows AI Editor off, and right-clicking in a note shows no AI Tools menu.
@@ -12,9 +12,9 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 
 ## Start page
 - [ ] Restart Obsidian. Hearth's dashboard opens. A new tab also shows Hearth.
-- [ ] Without running Hearth's wizard, the dashboard shows a clock, Today, a calendar, Recent and Vault stats, with no title. Settings, Hearth shows card opacity and background opacity at 80%.
+- [ ] Without running Hearth's wizard, the dashboard, named Work, shows a clock, Today, a calendar, Recent, Vault stats (notes, attachments, folders and day streak) and a Tasks board from the Tasks plugin, with no title. Settings, Hearth shows card opacity and background opacity at 80%.
 - [ ] Settings, Daily notes shows Template file location `99 System/Templates/Daily.md` with no "not found" warning.
-- [ ] Put two pictures and one mp4 in `99 System/Wallpapers/`, turn on Enable startup templates in Settings, Templater, and restart Obsidian. The dashboard shows one of them as its background, and Settings, Hearth shows that file as the background. Disable external calls is still on.
+- [ ] Put two pictures and one mp4 in `99 System/Wallpapers/`, turn on Enable startup templates in Settings, Templater, and restart Obsidian. The dashboard shows one of them as its background, and Settings, Hearth shows that file as the background.
 - [ ] Rename the files so a different one sorts first for today (or change the computer's date by a day) and restart: the background changes. A dashboard set to a solid color keeps its color.
 - [ ] Janitor doesn't list anything in `99 System/Wallpapers`.
 - [ ] The Bookmarks pane opens `04 Topic Maps/Home.md` and `03 Resources/References/WTF Is...`. Home's Topic maps list doesn't show Home or Tasks.

@@ -1,5 +1,5 @@
 {
-  "title": "",
+  "title": "Work",
   "showTitle": false,
   "titleIcon": "",
   "tabIcon": "",
@@ -67,7 +67,7 @@
   ],
   "stackOnNarrow": true,
   "narrowWidth": 700,
-  "disableExternalCalls": true,
+  "disableExternalCalls": false,
   "openIn": "tab",
   "openInOverrides": {
     "link": "default",
@@ -92,7 +92,7 @@
   "dashboards": [
     {
       "id": "dash-mxiph8cj-5027",
-      "name": "Home",
+      "name": "Work",
       "cards": [
         {
           "id": "card-clock",
@@ -103,9 +103,9 @@
           "w": 12,
           "h": 3,
           "fx": 0,
-          "fw": 0.2845744680851064,
+          "fw": 0.2843881856540084,
           "fy": 0,
-          "fh": 145
+          "fh": 161
         },
         {
           "id": "card-daily",
@@ -115,10 +115,52 @@
           "y": 3,
           "w": 7,
           "h": 6,
-          "fx": 0.6309840425531915,
-          "fw": 0.3690159574468085,
+          "fx": 0.6312236286919831,
+          "fw": 0.3687763713080169,
           "fy": 0,
-          "fh": 512
+          "fh": 528,
+          "views": [
+            {
+              "id": "card-mxjysyax-5325",
+              "x": 0,
+              "y": 0,
+              "kind": "rss",
+              "vaultPet": {
+                "display": "house"
+              },
+              "w": 1,
+              "h": 1,
+              "taskchute": {},
+              "rss": {
+                "sources": [
+                  {
+                    "id": "rss-mxjyv1i9-1824",
+                    "name": "HN",
+                    "url": "https://news.ycombinator.com/rss"
+                  }
+                ],
+                "note": {
+                  "enabled": false
+                },
+                "layout": "cards",
+                "itemLimit": 50
+              },
+              "viewLabel": "HackerNews"
+            },
+            {
+              "id": "card-mxjyxbt6-7959",
+              "x": 0,
+              "y": 0,
+              "kind": "tension",
+              "tension": {
+                "showHistory": true,
+                "showUpdated": true
+              },
+              "w": 1,
+              "h": 1,
+              "viewLabel": "World Tension"
+            }
+          ]
         },
         {
           "id": "card-calendar",
@@ -129,9 +171,9 @@
           "w": 5,
           "h": 6,
           "fx": 0,
-          "fw": 0.2845744680851064,
-          "fy": 159,
-          "fh": 353
+          "fw": 0.2843881856540084,
+          "fy": 167,
+          "fh": 361
         },
         {
           "id": "card-recent",
@@ -142,10 +184,10 @@
           "w": 7,
           "h": 4,
           "count": 8,
-          "fx": 0.29521276595744683,
-          "fw": 0.32513297872340424,
-          "fy": 143,
-          "fh": 369
+          "fx": 0.29282700421940927,
+          "fw": 0.32489451476793246,
+          "fy": 167,
+          "fh": 361
         },
         {
           "id": "card-stats",
@@ -155,10 +197,37 @@
           "y": 9,
           "w": 5,
           "h": 4,
-          "fx": 0.29521276595744683,
-          "fw": 0.32513297872340424,
+          "fx": 0.29535864978902954,
+          "fw": 0.32489451476793246,
           "fy": 0,
-          "fh": 133
+          "fh": 161,
+          "stats": {
+            "advanced": true,
+            "queries": [],
+            "builtins": [
+              "notes",
+              "attachments",
+              "folders",
+              "dayStreak"
+            ]
+          }
+        },
+        {
+          "id": "card-mxjjakvv-2354",
+          "x": 0,
+          "y": 1,
+          "kind": "tasks",
+          "title": "Tasks",
+          "tasks": {
+            "source": "obsidian-tasks",
+            "layout": "kanban"
+          },
+          "w": 4,
+          "h": 4,
+          "fx": 0,
+          "fy": 544,
+          "fw": 1,
+          "fh": 449
         }
       ]
     }

@@ -41,7 +41,7 @@ Steps 4 to 8 are per device: repeat them on each computer that opens the vault.
 1. In Obsidian, choose Open folder as vault and pick the new vault folder.
 2. When Obsidian asks whether to trust the plugins, choose Trust author and enable plugins. If you missed it, go to Settings, Community plugins and turn off Restricted mode.
 3. In Settings, Templater, check that Trigger Templater on new file creation is off.
-4. Hearth comes preset (title hidden, cards and background at 80% opacity), so don't run its first-run wizard. In Settings, Hearth, Behaviour, Privacy & network, check that Disable external calls is on. For a daily background, put pictures or videos in `99 System/Wallpapers/` and turn on Enable startup templates in Settings, Templater.
+4. Hearth comes preset (title hidden, cards and background at 80% opacity), so don't run its first-run wizard. Disable external calls (Settings, Hearth, Behaviour, Privacy & network) is off, because the Today card's Hacker News and World Tension views go online; turn it on to keep the dashboard offline. For a daily background, put pictures or videos in `99 System/Wallpapers/` and turn on Enable startup templates in Settings, Templater.
 5. In Settings, Core plugins, File recovery, set the history length to 30 days.
 6. Back up the vault folder somewhere that isn't this computer, on a schedule you'll keep, and test a restore once. Check what your employer allows first.
 7. Only if you need the vault on more than one device and your employer allows the service: back up first, then set up Remotely Save with an encryption password kept in your password manager. Run one manual sync before turning on scheduled sync.
