@@ -197,8 +197,17 @@ class SecurityReContextTests(unittest.TestCase):
                 "skills/interview-coach",
                 "skills/career-workspace",
                 "skills/humanizer",
+                "skills/distilly",
             ],
         )
+        career = (ROOT / "agents/career/subagents/career.md").read_text()
+        for skill in ("distilly", "colleague-*"):
+            self.assertIn(f'- {{action: "skill", resource: "{skill}", effect: allow}}', career)
+        self.assertIn('- {action: "subagent", resource: "evaluator", effect: allow}', career)
+        review = (ROOT / "skills/career-workspace/skills/performance-review/SKILL.md").read_text()
+        for phrase in ("`evaluator`", "`distilly`", "Clean up"):
+            self.assertIn(phrase, review)
+        self.assertNotIn("Not a novel", review)
         workspace = ROOT / "skills/career-workspace/skills"
         self.assertEqual(
             {p.parent.name for p in workspace.glob("*/SKILL.md")},

@@ -20,6 +20,7 @@ opencode:
     - {action: "skill", resource: "creative-portfolio-resume", effect: allow}
     - {action: "skill", resource: "diagnosing-superpowers", effect: allow}
     - {action: "skill", resource: "dispatching-parallel-agents", effect: allow}
+    - {action: "skill", resource: "distilly", effect: allow}
     - {action: "skill", resource: "documents", effect: allow}
     - {action: "skill", resource: "exa-agent", effect: allow}
     - {action: "skill", resource: "executing-plans", effect: allow}
@@ -62,6 +63,7 @@ opencode:
     - {action: "skill", resource: "wait-what", effect: allow}
     - {action: "skill", resource: "writing-plans", effect: allow}
     - {action: "skill", resource: "writing-skills", effect: allow}
+    - {action: "skill", resource: "colleague-*", effect: allow}
     - {action: "presenton_*", resource: "*", effect: deny}
     - {action: "freecad_*", resource: "*", effect: deny}
     - {action: "codebase?memory?mcp_*", resource: "*", effect: deny}

@@ -97,6 +97,7 @@ BUNDLES = {
     "humanizer": ["humanizer"],
     "report": ["report"],
     "documents": ["documents"],
+    "distilly": ["distilly"],
     "visual": ["visual-explainer", "diagram-design", "archify", "archify-pr", "anatomy"],
     "ui": ["frontend-design", "frontend-slides", "theme-factory"],
     "browser": ["playwright-cli", "screenshot"],
@@ -118,6 +119,7 @@ BUNDLES = {
 }
 BUNDLE_TITLES = {
     "humanizer": "Prose editing", "report": "Write-ups", "documents": "Office and PDF files",
+    "distilly": "Person profiles (distilly)",
     "visual": "Explainer pages, diagrams, isometric explainers", "ui": "UI, slides and themes",
     "browser": "Browser and screenshots", "secure-coding": "Secure coding and SAST",
     "threat": "Threat modeling and photo geolocation", "audit": "Codebase security audits",
@@ -156,7 +158,9 @@ SPECIALISTS = {
     },
     "career": {
         "description": "Career work: career records and work history, annual performance and promotion goal setting, a running work log and performance and promotion reviews, master resume, tailored resumes and cover letters, job applications, LinkedIn, interview coaching, salary negotiation and offer comparison. Keeps career records in the working folder.",
-        "bundles": ["humanizer", "report", "documents", "career"],
+        "bundles": ["humanizer", "report", "documents", "distilly", "career"],
+        # Person skills distilly generates into the user's skills folder; performance-review reads them.
+        "skill_patterns": ["colleague-*"],
         "mcp": BASE_MCP,
         "subagents": ["general", "explore", *REVIEWERS],
         "instructions": "You are the career agent. Handle career records and work history, annual performance and promotion goal setting, the running work log and performance and promotion reviews, the master resume, tailored resumes and cover letters, job applications, LinkedIn, interview coaching, salary negotiation and offer comparison. Keep records in the working folder, following the career routing rule for which skill owns each step. Use only facts the user has given or recorded; never invent experience, numbers or dates. Hand work outside career back to the main agent.",
@@ -311,6 +315,7 @@ def rules_for(spec):
         return lines
     lines = [rule("skill", "*", "deny")]
     lines += [rule("skill", s, "allow") for s in sorted(allowed_skills(spec, []))]
+    lines += [rule("skill", p, "allow") for p in spec.get("skill_patterns", [])]
     lines += [rule(MCP[m], "*", "deny") for m in MCP if m not in spec["mcp"]]
     if spec["subagents"] is not None:
         lines += [rule("subagent", "*", "deny")]

@@ -27,7 +27,7 @@ Seven skills that keep a personal career record in one folder: file new career d
 2. Every few days, paste your notes into the chat and say "log this" (`performance-log`). It saves the paste as written, splits it into entry files, tags each number as verified, reported or estimated, matches goals only where the note supports them, and asks whether anything should be highlighted.
 3. Mid-year or at year end, say "write my performance review" or "how am I tracking against my goals" (`performance-review`). You get one answer per goal for each goal set, a working file with the scores, swaps, gaps and suggestions, and a handoff of your major wins that `career-intake` files when you say yes.
 
-The first run builds a small counting script, `performance/tools/perf_count.py`, from the spec in `performance-log` and checks it against a built-in sample. Later runs reuse it. Nothing in this repo ships as code. The review needs the [`humanizer`](../humanizer/) skill, which the `career` group installs; without it the review stops at a marked draft.
+The first run builds a small counting script, `performance/tools/perf_count.py`, from the spec in `performance-log` and checks it against a built-in sample. Later runs reuse it. Nothing in this repo ships as code. The review needs the [`humanizer`](../humanizer/) skill, which the `career` group installs; without it the review stops at a marked draft. Before handing the text over, it has the `evaluator` reviewer check it against the skill's requirements, then reads it as the reviewers would through their [`distilly`](../distilly/) person skills (`colleague-<name>`) when you have them, and finally deletes its own leftover drafts.
 
 **For each job:**
 
@@ -71,7 +71,7 @@ mkdir -p ~/AI/career
 npx rulesync@43.17.0 generate --targets opencode --features skills --input-roots skills/career-workspace --output-roots ~/AI/career
 ```
 
-Never add `--global` to this command: the skills read paths relative to the folder you start your tool in. The workflow also needs [`resume-skills`](../resume-skills/), [`interview-coach`](../interview-coach/) and [`humanizer`](../humanizer/); the `career` group installs all four folders.
+Never add `--global` to this command: the skills read paths relative to the folder you start your tool in. The workflow also needs [`resume-skills`](../resume-skills/), [`interview-coach`](../interview-coach/), [`humanizer`](../humanizer/) and [`distilly`](../distilly/); the `career` group installs all five folders.
 
 In OpenCode, the `career` group installs all four folders, the career routing rule and the [`career` agent](../../agents/career/), the only agent that loads these skills; `default` doesn't include them. Start OpenCode in your career folder so records land there.
 
@@ -118,8 +118,8 @@ Intake reads documents with Docling when it's available. If an interview or offe
 
 ### Install
 
-- This folder installs into a career folder, never the home folder. The [`career` group](../../groups/README.md#career) installs it with the `career` agent, `resume-skills`, `interview-coach` and `humanizer`, run with `--output-roots` into a folder the user picks (suggest `~/AI/career`). Never add `--global` to that command. `default` doesn't include it; the user starts OpenCode in the career folder.
-- The single-folder command under [Install](#install) uses `--features skills`, so it skips `rules/career-routing.md`. The workflow still needs `resume-skills`, `interview-coach` and `humanizer`, so prefer the group.
+- This folder installs into a career folder, never the home folder. The [`career` group](../../groups/README.md#career) installs it with the `career` agent, `resume-skills`, `interview-coach`, `humanizer` and `distilly`, run with `--output-roots` into a folder the user picks (suggest `~/AI/career`). Never add `--global` to that command. `default` doesn't include it; the user starts OpenCode in the career folder.
+- The single-folder command under [Install](#install) uses `--features skills`, so it skips `rules/career-routing.md`. The workflow still needs `resume-skills`, `interview-coach`, `humanizer` and `distilly`, so prefer the group.
 - Docling is optional; intake uses it for documents when it's available. Document export in stage 4 relies on document skills and their own runtimes, which rulesync doesn't install.
 - To verify, start the tool in the career folder and confirm the skills list includes `career-intake` and `career-start-application`, and that the folder's `AGENTS.md` contains the career routing rule. Don't run intake as a test unless the user wants the workspace folders created.
 
