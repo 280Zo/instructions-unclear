@@ -10,6 +10,7 @@ Ask what the meeting was for when the material doesn't say, and wait. The purpos
 
 Shared properties, plus:
 
+- `title`: the meeting date, then what it was about: the project, topic or person it lines up with (`2026-05-12 Reading pilot scope`, `2026-05-12 Dana Ruiz one-on-one`). Use the name of the linked project, area or person note as written, so the title sorts and searches with it. The file name is the title.
 - `date`: the day of the meeting. When the material doesn't give it, ask.
 - `time`: quoted 24-hour time, only when known.
 - `kind`: `standup`, `one-on-one`, `sync`, `interview`, `workshop` or `other`. Use `other` when none fits.
@@ -36,7 +37,7 @@ Elapsed transcript timestamps (`[00:12:03]`) locate a point and aren't clock tim
 ```markdown
 ---
 type: meeting
-title: Reading pilot scope
+title: 2026-05-12 Reading pilot scope
 date: 2026-05-12
 time: "14:30"
 kind: sync
@@ -44,7 +45,7 @@ attendees:
   - "[[Alex]]"
   - "[[Quinn]]"
 project: "[[Reading pilot]]"
-summary: Pilot runs at two branches; Saturday coverage still open.
+summary: I agreed to run the pilot at two branches; Saturday coverage is still open.
 source: meeting transcript
 tags: [library]
 ---
@@ -61,7 +62,8 @@ tags: [library]
 ## Details
 - [[Quinn]] said one trainer can cover both branches on weekdays.
 - Unknown speaker 2 said `[unclear: staffing?]` might delay the start.
+- The branch list is in the deck I shared: ![[Pilot branches.pdf]]
 
 > [!note]- Why two branches
-> Alex proposed four. Quinn pointed out there is one trainer, so the group settled on two.
+> I proposed four. Quinn pointed out there is one trainer, so we settled on two.
 ```

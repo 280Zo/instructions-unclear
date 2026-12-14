@@ -6,24 +6,25 @@ The vault's own `99 System/README.md` and `99 System/Templates/` describe the sa
 
 ## How the vault works
 
-- Everything unprocessed lives in `00 Inbox/`: daily notes (`00 Inbox/YYYY-MM-DD.md`), capture notes, and every note this skill creates in Create mode.
+- Everything unprocessed lives in `00 Inbox/`: daily notes (`00 Inbox/YYYY-MM-DD.md`), capture notes, and notes the user made by hand or exported. Notes this skill creates are filed as they're written, so they never pass through it.
 - Whenever the user asks, you process the whole inbox or the notes they name. You triage them, the user approves, and you file notes to their folders, move tasks to where they belong and delete emptied daily notes. The user never moves files by hand. Nothing runs on a schedule.
 - The Home note (`04 Topic Maps/Home.md`) always shows overdue tasks, tasks waiting on someone, active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
 - Every note has `date`. A daily note lists every note whose `date` is that day.
 - `01 Projects/` holds only work the user leads or co-leads. Team work the user only takes part in gets a topic map in `04 Topic Maps/`, or only links, never a project note.
-- The glossary is `03 Resources/References/WTF Is....md` (`type: reference`). It has no reference-template sections, only one line per term, and it's never filed or merged.
+- The glossary is `03 Resources/References/WTF Is....md` (`type: reference`). It has no reference-template sections, only one line per term (`- **Term**: definition ([[source]])`), and it's never filed or merged.
+- Attachments (images, PDFs, recordings, other files) live in `99 System/Attachments/`.
 - Notes the user wrote from the vault's templates have no `source`. That isn't an error, and you don't add one.
 - Templater's new-file trigger is off. Never tell the user to switch it on, and never write a note that needs it: write real values, not `<% %>` or `{{date}}` placeholders. The one exception is a query block copied from a template: the daily note's Tasks query holds Tasks-plugin placeholders such as `{{query.file.filenameWithoutExtension}}`, which stay exactly as written because the Tasks plugin fills them when the note is shown.
 
 ## Where new notes go
 
-Every note you create in Create mode goes in `00 Inbox/`, with the title as the file name (`00 Inbox/Audit log migration.md`). A daily note is `00 Inbox/YYYY-MM-DD.md`. A note created inside a confirmed Process batch, such as a promoted item, is already processed, so the same batch files it straight to its folder by the filing rule. It never lands in `00 Inbox/` to be processed again.
+Every note you create goes straight to its folder by the filing rule below, with the title as the file name (`03 Resources/Meetings/2026-12-10 Audit log sync.md`, `01 Projects/Audit log migration.md`). The proposal that creates it also holds the updates for the notes it touches, as "Paste mode and vault mode" in `SKILL.md` describes, so the vault is current as soon as you say yes. Two kinds of new note still go in `00 Inbox/`: a daily note (`00 Inbox/YYYY-MM-DD.md`) and a capture note (`type: inbox`), because they hold items still to sort. A journal entry, or a note whose type is unclear, has no folder in the filing rule, so ask where it goes.
 
 Before proposing a new file, check the path is free. If a note with that name exists, ask the user what to do.
 
 ## Filing rule
 
-After the user confirms a batch, each processed note moves to its folder:
+A new note is written to its folder. After the user confirms a Process batch, each processed note moves to its folder:
 
 | type | destination |
 |---|---|
