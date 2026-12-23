@@ -14,7 +14,8 @@ Swap `--targets` for your tools. To keep it in your regular install, add `skills
 
 ## Use
 
-- "Humanize this:" followed by pasted text returns a draft, the patterns it found, and a final version.
+- "Humanize this:" followed by pasted text returns the finished rewrite. Ask to see the edits for a short explanation of the main changes, or ask for a review to get feedback without edits.
+- Inside another task, such as a document or commit message, it returns only the finished writing.
 - "Humanize `README.md`" edits the file in place, changing prose only (code, commands and links stay as they are).
 - Give it a sample of your own writing and it matches your voice.
 
@@ -38,4 +39,4 @@ To update, follow [Check for updates](../../AGENTS.md#check-for-updates). The up
 
 ## Origin
 
-[blader/humanizer](https://github.com/blader/humanizer), repo root, tag `v4.0.0` (commit `b48c832f0f809c1b5658edbb838c2521b72f2413`), copied 2026-11-24. Unchanged. [MIT](../../THIRD_PARTY_LICENSES.md#bladerhumanizer), © 2025 Siqi Chen. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[blader/humanizer](https://github.com/blader/humanizer), repo root, tag `v5.0.2` (commit `772ddef05eaca885ea74a24eb3ff56c96a200a3b`), copied 2026-12-22. Unchanged, including upstream's second copy of the skill at `skills/humanizer/SKILL.md`; rulesync doesn't install that nested copy, which is identical to the root `SKILL.md`. [MIT](../../THIRD_PARTY_LICENSES.md#bladerhumanizer), © 2025 Siqi Chen. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).

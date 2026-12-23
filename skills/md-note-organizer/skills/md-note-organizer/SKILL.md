@@ -37,7 +37,7 @@ Turn raw material into Obsidian notes in one house style. Each kind of note has 
    - It's a journal entry. Start the interview in `templates/journal.md`.
    - Vault mode is about to change a file. Follow "Confirming vault changes" below.
 5. **Load the template** for each note, plus `reference/obsidian.md`, and draft the note. In vault mode, also load `reference/work-vault.md` and check whether the vault is the work vault it describes.
-6. **Apply the house rules**, then load `humanizer` and apply it in embedded mode to the prose. This step is required for every note, update and share copy: when `humanizer` is installed, never skip it. If it isn't available, apply its core rules yourself: plain wording, no filler, no bold labels, no em dashes.
+6. **Apply the house rules**, then load `humanizer` and apply it to the prose as writing inside another task, so it returns only the finished writing. This step is required for every note, update and share copy: when `humanizer` is installed, never skip it. If it isn't available, apply its core rules yourself: plain wording, no filler, no bold labels, no em dashes.
 7. **Run "Keeping categories current"** for every new or updated note, and add what it finds to the same reply or proposal.
 8. **Run the final check**, then reply following the output contract.
 

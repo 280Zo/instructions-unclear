@@ -62,7 +62,7 @@ Use exactly this layout for each meeting:
 - **Thin match** (the invite has no description and the sources mention the attendees only in passing): say so in the TLDR, give what little there is, and ask what the meeting is about. Don't pick a topic for it.
 - **Nothing else goes in the brief:** no career or review notes, checklists, agendas or people sections. One exception: when a source holds a credential, add one line after Sources: "<note title> has a credential in plain text; consider moving it to your password manager."
 - **The user asks for less** ("just the questions", "no summary"): give only the Top 5, each still with its (source, date).
-- Write plainly. Load the `humanizer` skill and apply it in embedded mode to the brief's prose, keeping the format above. This is required whenever `humanizer` is installed. If it isn't, apply its core rules yourself: plain wording, no filler, no em dashes.
+- Write plainly. Load the `humanizer` skill and apply it to the brief's prose as writing inside another task, so it returns only the finished writing, keeping the format above. This is required whenever `humanizer` is installed. If it isn't, apply its core rules yourself: plain wording, no filler, no em dashes.
 
 ## 5. Rules
 
