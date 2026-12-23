@@ -101,8 +101,8 @@ class SecurityReContextTests(unittest.TestCase):
         self.assertNotIn("0.1.27", readme)
 
     def test_presenton_image_is_pinned_by_tag_and_digest(self):
-        tag = "v0.9.12-beta"
-        digest = "sha256:dd444e4384df0caeb7cb96a26bfa7543a12d2be19c83d661446b2087d09aed54"
+        tag = "v0.9.13-beta"
+        digest = "sha256:7fefb638968244362db97a894799546e98f291032ca1beeed7f5a8cfaf344873"
         compose = (ROOT / "mcp-servers/presenton/compose.yaml").read_text()
         self.assertIn(f"image: ghcr.io/presenton/presenton:{tag}@{digest}", compose)
         self.assertIn(f"pins `{tag}` by its digest", (ROOT / "mcp-servers/presenton/README.md").read_text())

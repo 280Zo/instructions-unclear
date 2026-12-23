@@ -9,9 +9,9 @@ name: presenton
 
 services:
   presenton:
-    # v0.9.12-beta, pinned by digest so the image can't change underneath you.
+    # v0.9.13-beta, pinned by digest so the image can't change underneath you.
     # To upgrade, replace both the tag and the digest (README, "Upgrading").
-    image: ghcr.io/presenton/presenton:v0.9.12-beta@sha256:dd444e4384df0caeb7cb96a26bfa7543a12d2be19c83d661446b2087d09aed54
+    image: ghcr.io/presenton/presenton:v0.9.13-beta@sha256:7fefb638968244362db97a894799546e98f291032ca1beeed7f5a8cfaf344873
     container_name: presenton
     # Only started when you want it.
     restart: "no"

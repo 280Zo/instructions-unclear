@@ -60,13 +60,13 @@ rulesync writes the switch in each tool's own form: `"disabled": true` for OpenC
 
 ## Upgrading
 
-`compose.yaml` pins `v0.9.12-beta` by its digest, so the image never changes unless you change it. To upgrade, pick a release from [Presenton's releases](https://github.com/presenton/presenton/releases), replace both the tag and the `sha256:` digest in `compose.yaml` (the image's page on GitHub's package registry lists the digest), then from this folder:
+`compose.yaml` pins `v0.9.13-beta` by its digest, so the image never changes unless you change it. To upgrade, pick a release from [Presenton's releases](https://github.com/presenton/presenton/releases), replace both the tag and the `sha256:` digest in `compose.yaml` (the image's page on GitHub's package registry lists the digest), then from this folder:
 
 ```bash
 docker compose up -d
 ```
 
-Your data stays in the volume. The "Check for updates" steps in [`AGENTS.md`](../../AGENTS.md) look up the newest release and its digest for you.
+Your data stays in the volume. A newer release can migrate the database in it, and Presenton doesn't document going back, so back up the volume first when the decks in it matter. The "Check for updates" steps in [`AGENTS.md`](../../AGENTS.md) look up the newest release and its digest for you.
 
 ## For agents: install, remove and update
 
