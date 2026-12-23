@@ -191,7 +191,7 @@ Upstreams and baselines:
 
 | Upstream | Path | Baseline |
 | --- | --- | --- |
-| [wshobson/agents](https://github.com/wshobson/agents) | `plugins/security-scanning`, `plugins/security-compliance` | Payload copied at `46891e7e60da0e52baf1050b7b6391b64e84c6d9`; `fa128d5c` hand-ported, and verified otherwise unchanged at `c96b5f6552dba32e4492307493ee613581430715` on 2026-11-30 |
+| [wshobson/agents](https://github.com/wshobson/agents) | `plugins/security-scanning`, `plugins/security-compliance` | Payload copied at `46891e7e60da0e52baf1050b7b6391b64e84c6d9`; `fa128d5c` hand-ported, `463a516` (STRIDE reference fixes) copied byte for byte, and verified otherwise unchanged at `1f81e6c0ec110edb0886e731aefe325604aac4a7` on 2026-12-23 |
 | [openai/skills](https://github.com/openai/skills) | `skills/.curated/security-best-practices` | `49f948faa9258a0c61caceaf225e179651397431`; the repo is deprecated, so updates are unlikely. `security-threat-model` from the same source is maintained in its own folder |
 | This repo | `rules/secure-coding.md` | Written for this repo from the OpenSSF guide |
 
