@@ -93,7 +93,7 @@ class SecurityReContextTests(unittest.TestCase):
         self.assertIn("tag `rea-agents-7.2.0`", (ROOT / "mcp-servers/rea/README.md").read_text())
 
     def test_freecad_server_and_addon_come_from_one_release(self):
-        version = "0.1.33"
+        version = "0.1.34"
         server = read_jsonc(ROOT / "mcp-servers/freecad/mcp.jsonc")["mcpServers"]["freecad"]
         self.assertEqual(server["args"], [f"freecad-mcp@{version}"])
         readme = (ROOT / "mcp-servers/freecad/README.md").read_text()
