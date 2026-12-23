@@ -148,6 +148,7 @@ opencode:
     - {action: "skill", resource: "megatron-core", effect: deny}
     - {action: "skill", resource: "memory-forensics", effect: deny}
     - {action: "skill", resource: "mermaid-to-proverif", effect: deny}
+    - {action: "skill", resource: "migrate-orjson-to-meteorjson", effect: deny}
     - {action: "skill", resource: "miles", effect: deny}
     - {action: "skill", resource: "ml-paper-writing", effect: deny}
     - {action: "skill", resource: "ml-training-recipes", effect: deny}
@@ -280,6 +281,7 @@ opencode:
     - {action: "skill", resource: "variant-analysis", effect: deny}
     - {action: "skill", resource: "vector-forge", effect: deny}
     - {action: "skill", resource: "verl", effect: deny}
+    - {action: "skill", resource: "video-generation", effect: deny}
     - {action: "skill", resource: "vllm", effect: deny}
     - {action: "skill", resource: "vulnerability-triage-brocards", effect: deny}
     - {action: "skill", resource: "weights-and-biases", effect: deny}

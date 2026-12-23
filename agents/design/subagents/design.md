@@ -56,6 +56,7 @@ opencode:
     - {action: "skill", resource: "using-git-worktrees", effect: allow}
     - {action: "skill", resource: "using-superpowers", effect: allow}
     - {action: "skill", resource: "verification-before-completion", effect: allow}
+    - {action: "skill", resource: "video-generation", effect: allow}
     - {action: "skill", resource: "visual-explainer", effect: allow}
     - {action: "skill", resource: "wait-what", effect: allow}
     - {action: "skill", resource: "writing-plans", effect: allow}
