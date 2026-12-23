@@ -145,6 +145,185 @@ class TemplateTests(unittest.TestCase):
                                "99 System"])
 
 
+class Link(str):
+    """A Dataview link, compared by the note it points to."""
+
+
+def tokens(text):
+    import re
+    spec = r'\s*(?:(?P<str>"[^"]*")|(?P<op>!=|=|!|\(|\)|,)|(?P<word>[A-Za-z_][\w.]*))'
+    pos, out = 0, []
+    text = text.strip()
+    while pos < len(text):
+        m = re.compile(spec).match(text, pos)
+        if not m or m.end() == pos:
+            raise ValueError(f"can't read query at {text[pos:]!r}")
+        pos = m.end()
+        out.append(m.group("str") or m.group("op") or m.group("word"))
+    return out
+
+
+def evaluate(where, row):
+    """Evaluate the subset of Dataview's WHERE language the project queries use."""
+    toks = tokens(where)
+    i = 0
+
+    def peek():
+        return toks[i] if i < len(toks) else None
+
+    def take(expected=None):
+        nonlocal i
+        tok = toks[i]
+        if expected and tok != expected:
+            raise ValueError(f"expected {expected}, got {tok}")
+        i += 1
+        return tok
+
+    def primary():
+        tok = take()
+        if tok == "(":
+            value = disjunction()
+            take(")")
+            return value
+        if tok.startswith('"'):
+            return tok[1:-1]
+        if peek() == "(":
+            take("(")
+            args = [disjunction()]
+            while peek() == ",":
+                take(",")
+                args.append(disjunction())
+            take(")")
+            if tok != "contains":
+                raise ValueError(f"function {tok} not modeled")
+            return args[1] in (args[0] or [])
+        return row.get(tok)
+
+    def comparison():
+        left = primary()
+        if peek() in ("=", "!="):
+            op = take()
+            right = primary()
+            return (left == right) if op == "=" else (left != right)
+        return left
+
+    def unary():
+        if peek() == "!":
+            take("!")
+            return not unary()
+        return comparison()
+
+    def conjunction():
+        value = unary()
+        while peek() == "AND":
+            take()
+            value = unary() and value
+        return value
+
+    def disjunction():
+        value = conjunction()
+        while peek() == "OR":
+            take()
+            value = conjunction() or value
+        return value
+
+    result = disjunction()
+    if i != len(toks):
+        raise ValueError(f"unread query text: {toks[i:]}")
+    return bool(result)
+
+
+def project_task_queries(path):
+    """The dataview body under ### Mine and under ### Waiting on others."""
+    text = path.read_text(encoding="utf-8")
+    out = {}
+    for heading in ("### Mine", "### Waiting on others"):
+        part = text.split(heading + "\n", 1)[1]
+        out[heading[4:]] = part.split("```dataview\n", 1)[1].split("\n```", 1)[0]
+    return out
+
+
+def run_query(body, tasks, here="01 Projects/Audit log migration.md"):
+    lines = body.splitlines()
+    assert lines[0] == "TASK", lines
+    target = Link("Audit log migration")
+    if lines[1] == "FROM [[]]":
+        # FROM [[]] keeps every task in any file that links here, anywhere in the file.
+        linking = {t["file.path"] for t in tasks if target in t["outlinks"] or t["project"] == target}
+        tasks = [t for t in tasks if t["file.path"] in linking and t["file.path"] != here]
+        lines = [lines[0], *lines[2:]]
+    assert len(lines) == 2 and lines[1].startswith("WHERE "), lines
+    this = {"this.file.path": here, "this.file.link": target}
+    return [t["text"] for t in tasks if evaluate(lines[1][6:], {**this, **t})]
+
+
+OLD_PROJECT_QUERY = ('TASK\nFROM [[]]\nWHERE !completed AND !contains(file.path, "99 System") AND '
+                     '(file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))')
+
+
+def task(text, path, *, kind="meeting", project=None, links=(), tags=(), done=False):
+    return {"text": text, "file.path": path, "file.frontmatter.type": kind, "project": project,
+            "outlinks": [Link(l) for l in links], "tags": list(tags), "completed": done}
+
+
+PROJECT_TASKS = [
+    task("Draft cutover runbook", "01 Projects/Audit log migration.md", kind="project"),
+    task("Log 40 CPE credits", "02 Areas/Goals 2027.md", kind="area"),
+    task("Review [[Audit log migration]] budget", "02 Areas/Goals 2027.md", kind="area",
+         links=["Audit log migration"]),
+    task("Book the cutover window", "03 Resources/Meetings/2026-12-01 Sync.md",
+         project=Link("Audit log migration")),
+    task("Reply to the vendor", "00 Inbox/2026-12-18.md", kind="inbox", project=Link("Audit log migration")),
+    task("Ask about [[Audit log migration]] cutover", "00 Inbox/2026-12-18.md", kind="inbox",
+         links=["Audit log migration"]),
+    task("Template line [[Audit log migration]]", "99 System/Templates/Meeting.md", links=["Audit log migration"]),
+    task("Already done", "03 Resources/Meetings/2026-12-01 Sync.md", project=Link("Audit log migration"),
+         done=True),
+    task("[[Priya Shah]]: SOC 2 reports #waiting", "02 Areas/Security reviews.md", kind="area",
+         links=["Priya Shah", "Audit log migration"], tags=["#waiting"]),
+    task("[[Dana Ruiz]]: retention policy #waiting", "03 Resources/Meetings/2026-12-01 Sync.md",
+         project=Link("Audit log migration"), links=["Dana Ruiz"], tags=["#waiting"]),
+    task("Unrelated [[Other project]] task", "03 Resources/Meetings/Other.md", project=Link("Other project"),
+         links=["Other project"]),
+]
+
+
+class ProjectTaskQueryTests(unittest.TestCase):
+    def setUp(self):
+        self.queries = project_task_queries(TEMPLATE / "99 System/Templates/Project.md")
+
+    def test_mine_lists_only_tasks_tied_to_the_project(self):
+        self.assertEqual(run_query(self.queries["Mine"], PROJECT_TASKS), [
+            "Review [[Audit log migration]] budget",
+            "Book the cutover window",
+            "Ask about [[Audit log migration]] cutover",
+        ])
+
+    def test_unrelated_task_in_a_linking_note_is_left_out(self):
+        # The goals note links the project once, but its other tasks aren't the project's.
+        self.assertIn("Log 40 CPE credits", run_query(OLD_PROJECT_QUERY, PROJECT_TASKS))
+        self.assertNotIn("Log 40 CPE credits", run_query(self.queries["Mine"], PROJECT_TASKS))
+
+    def test_waiting_lists_only_waiting_lines(self):
+        self.assertEqual(run_query(self.queries["Waiting on others"], PROJECT_TASKS), [
+            "[[Priya Shah]]: SOC 2 reports #waiting",
+            "[[Dana Ruiz]]: retention policy #waiting",
+        ])
+
+    def test_no_whole_file_source(self):
+        for name, body in self.queries.items():
+            self.assertNotIn("FROM", body, name)
+
+    def test_md_note_organizer_copies_the_same_queries(self):
+        project = ROOT / "skills/md-note-organizer/skills/md-note-organizer/templates/project.md"
+        text = project.read_text(encoding="utf-8")
+        for body in self.queries.values():
+            self.assertEqual(text.count("```dataview\n" + body + "\n```"), 2, body)
+        self.assertNotIn("\nFROM [[]]\n", text)
+        reference = (ROOT / "skills/md-note-organizer/skills/md-note-organizer/reference/obsidian.md")
+        self.assertNotIn("\nFROM [[]]\n", reference.read_text(encoding="utf-8"))
+
+
 def run_check(*args):
     return subprocess.run([sys.executable, "-B", str(CHECKS / "check_vault.py"), *map(str, args)],
                           capture_output=True, text=True)
@@ -197,6 +376,31 @@ class CheckScriptTests(unittest.TestCase):
         r = run_check("--template", vault)
         self.assertIn("WTF Is....md: bold text", r.stdout)
         self.assertIn("Admin.md: bold text", r.stdout)
+
+    def test_tasks_split_into_mine_and_waiting(self):
+        vault = self.tmp / "template"
+        shutil.copytree(TEMPLATE, vault)
+        for rel in ("99 System/Templates/Project.md", "99 System/Templates/Area.md", "02 Areas/Admin.md"):
+            text = (TEMPLATE / rel).read_text(encoding="utf-8")
+            self.assertIn("## Tasks\n### Mine\n", text, rel)
+            self.assertIn("### Waiting on others\n", text, rel)
+        project = vault / "99 System/Templates/Project.md"
+        project.write_text(project.read_text(encoding="utf-8").replace("### Waiting on others\n", ""),
+                           encoding="utf-8")
+        r = run_check("--template", vault)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Project: Tasks lacks ### Waiting on others", r.stdout)
+
+    def test_old_project_task_query_rejected(self):
+        vault = self.tmp / "template"
+        shutil.copytree(TEMPLATE, vault)
+        project = vault / "99 System/Templates/Project.md"
+        text = project.read_text(encoding="utf-8")
+        mine = project_task_queries(TEMPLATE / "99 System/Templates/Project.md")["Mine"]
+        project.write_text(text.replace(mine, OLD_PROJECT_QUERY, 1), encoding="utf-8")
+        r = run_check("--template", vault)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Project tasks query pulls every task from notes that link here", r.stdout)
 
     def test_no_handoff_check(self):
         r = run_check("--template", TEMPLATE)
@@ -557,6 +761,11 @@ class SkillTextTests(unittest.TestCase):
         self.assertIn("cp -a templates/<name>-template/. <destination>", skill)
         self.assertNotIn("cp -a templates/<name>-template <destination>", skill)
         self.assertIn("absolute", skill)
+
+    def test_readme_explains_waiting(self):
+        readme = (TEMPLATE / "99 System/README.md").read_text(encoding="utf-8")
+        self.assertIn("Waiting on others", readme)
+        self.assertIn("only tasks you own, in whole or in part", readme)
 
     def test_docs_mention_known_hashes(self):
         for path in [SKILL_DIR / "SKILL.md", ROOT / "README.md", TEMPLATE / "99 System/README.md"]:

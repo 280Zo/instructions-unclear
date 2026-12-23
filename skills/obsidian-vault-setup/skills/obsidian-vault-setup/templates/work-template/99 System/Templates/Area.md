@@ -17,6 +17,9 @@ tags: []
 ## Log
 
 ## Tasks
+### Mine
+
+### Waiting on others
 
 ## Active projects
 ```base

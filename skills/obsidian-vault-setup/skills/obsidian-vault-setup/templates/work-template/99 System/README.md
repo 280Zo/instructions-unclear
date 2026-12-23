@@ -132,7 +132,7 @@ Notes the assistant writes are in the first person, as if you'd written them you
 
 - Agenda: For live notes: the two or three questions this meeting should answer. Delete this section if empty.
 - Decisions: Choices that stood at the end of the meeting, with any conditions. A decision reopened and not settled goes under Open questions.
-- Action items: Agreed work only, one owner each, as "- [ ] [[Owner]] does the thing 📅 YYYY-MM-DD". Add a due date only when one was stated. A tentative offer gets "(tentative)".
+- Action items: Agreed work only, and only tasks you own, in whole or in part, as "- [ ] Do the thing 📅 YYYY-MM-DD". Add a due date only when one was stated. A tentative offer gets "(tentative)". Work someone else agreed to do goes in Details as a sentence; when you need its result, it also gets a line under Waiting on others in the project or area it serves.
 - Open questions: Unsettled proposals and anything still to find out.
 - Details: Context that matters for the purpose: figures, constraints, risks, who said what. Steps someone walked through become a separate how-to note.
 - Why it went this way (collapsed): Alternatives raised, why they lost, and any dissent. Delete if there was none.
@@ -153,7 +153,8 @@ Everything above Deliverables is the project's context: paste it into an AI chat
 - Decisions: Newest first, one line each: "- [[YYYY-MM-DD]] X over Y, because Z ([[decision note]])". The full reasoning lives in the decision note.
 - Log: Newest first. Typed lines carry the history: "Started:", "Slipped: target [[old]] → [[new]], because ...", "Decided:", "Scope:", "Done:". Other news is a plain dated line.
 - Deliverables: One task line per deliverable, linking its note: "- [ ] [[Deliverable]]".
-- Tasks: The project's own tasks first. Open tasks in notes that link here are listed below.
+- Tasks, Mine: Your own tasks for the project. Below them, open tasks from other notes that belong here: task lines that link the project, and tasks in notes whose project property is this project, such as meetings and sessions. A note that only mentions the project doesn't bring its other tasks along.
+- Tasks, Waiting on others: What someone else owes you for this project, one line each: "- [ ] [[Person]]: what you're waiting for #waiting". Waiting lines from other notes that belong here are listed below.
 - Related notes: Meetings, decisions, sessions and how-tos that link to this project.
 
 ### Area
@@ -164,7 +165,8 @@ Everything above Tasks is the area's context: paste it into an AI chat and it ca
 - Standards to keep: What "fine" looks like, so you can tell when it needs attention. Example: "On-call handoff notes written every Friday."
 - Decisions: Newest first, one line each: "- [[YYYY-MM-DD]] X over Y, because Z ([[decision note]])".
 - Log: Newest first. Typed lines carry the history: "Started:", "Decided:", "Scope:", and plain dated lines for other changes.
-- Tasks: Recurring tasks and loose tasks that belong here but to no project, as task lines.
+- Tasks, Mine: Recurring tasks and loose tasks that belong here but to no project, as task lines.
+- Tasks, Waiting on others: What someone else owes you for this area, as "#waiting" lines.
 - Active projects: Open projects that link to this area.
 - Recent notes: Other notes that link to this area, newest first.
 
@@ -230,7 +232,7 @@ Everything above Tasks is the area's context: paste it into an AI chat and it ca
 
 ### Notes that come with the vault
 
-- `02 Areas/Admin.md`, Tasks: Loose tasks land here when the inbox is processed, as task lines, open or done.
+- `02 Areas/Admin.md`, Tasks: Loose tasks land under Mine when the inbox is processed, as task lines, open or done. Loose waiting lines go under Waiting on others.
 - `04 Topic Maps/Tasks.md`, Waiting: Tasks tagged #waiting: something you're waiting on someone else for.
 - `03 Resources/References/WTF Is...`: One line per term, in alphabetical order: a list item that starts with the term in bold, then a colon, the definition in plain text and a link to the note it came from in parentheses. Internal names and uncommon acronyms only; common ones such as IT or API go in when you ask. The assistant proposes a line whenever a note it writes uses a term that isn't here yet.
 
@@ -260,11 +262,13 @@ A system you use but don't own also makes a good topic map. A topic you lead get
 
 ## Tasks
 
-Write tasks as `- [ ] Send the schedule 📅 2026-12-05`. Add `#waiting` when you're waiting on someone else. Mark a task done with the checkbox; the Tasks plugin adds `✅` and the date.
+Write tasks as `- [ ] Send the schedule 📅 2026-12-05`. Mark a task done with the checkbox; the Tasks plugin adds `✅` and the date.
+
+A task line is for work you own, in whole or in part. When you're waiting on someone else, write it under Waiting on others in the project or area it serves, naming them first and ending with `#waiting`: `- [ ] [[Dana Ruiz]]: the signed contract #waiting`. Check it off when it arrives. The tag is what puts it on Home and in the Tasks hub's Waiting section, and the link puts it on that person's note.
 
 - `04 Topic Maps/Tasks.md` lists every unfinished task: Overdue, Due today, Due this week, Waiting, No due date, and what you finished in the last week.
 - Home shows what needs attention and what's due today. Each daily note shows that day's tasks.
-- A project note lists open tasks from every note that links to it.
+- A project note lists open tasks that link to it, and open tasks in notes whose project property is that project.
 - A person note lists open tasks that link to that person.
 - Tasks that belong to no project go in an Area note, or in `02 Areas/Admin.md`.
 

@@ -44,11 +44,18 @@ Updated: [[<% tp.date.now("YYYY-MM-DD") %>]]
 ## Deliverables
 
 ## Tasks
+### Mine
 
 ```dataview
 TASK
-FROM [[]]
-WHERE !completed AND !contains(file.path, "99 System") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
+WHERE !completed AND !contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
+```
+
+### Waiting on others
+
+```dataview
+TASK
+WHERE !completed AND contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
 ```
 
 ## Related notes

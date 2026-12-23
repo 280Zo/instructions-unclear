@@ -21,6 +21,9 @@ My catch-all for tasks that belong to no project or other area: renewals, expens
 - [[2026-12-01]] Started: the vault's catch-all area for loose tasks.
 
 ## Tasks
+### Mine
+
+### Waiting on others
 
 ## Active projects
 ```base

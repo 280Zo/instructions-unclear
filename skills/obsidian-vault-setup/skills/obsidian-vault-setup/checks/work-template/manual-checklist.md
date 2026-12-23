@@ -46,7 +46,8 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 - [ ] Add `- [ ] Test task 📅 <today>` to the meeting note. It shows in the daily note's Tasks for this day under the open group, on Home under Today, and in `04 Topic Maps/Tasks.md` under Due today. Tick it: it moves to the done group in the daily note. No placeholder tasks from `99 System/Templates/` show up anywhere.
 - [ ] Add `- [ ] Old task 📅 2020-01-01` and `- [ ] Chase vendor #waiting` to a test note. Home's Needs attention lists them under Overdue and Waiting on someone.
 - [ ] Set a test project's `status` to `active` with no tasks: it appears under Active projects with no open task. Set it to `done`: it appears under Finished projects not yet archived.
-- [ ] Set the meeting's `project` to the test project. The project note lists the meeting under Related notes and the test task under Tasks.
+- [ ] Set the meeting's `project` to the test project. The project note lists the meeting under Related notes and the test task under Tasks, Mine.
+- [ ] In another test note, write one line that links the test project and two tasks that don't. The project's Tasks lists neither task. Add `- [ ] Check [[<test project>]]` there: only that task appears under Mine. Add `- [ ] [[<test person>]]: test #waiting` to the meeting: it appears under the project's Waiting on others, not under Mine, and on Home under Waiting on someone. Tasks written in the project note itself aren't repeated by either query.
 - [ ] Add the test person to the meeting's `attendees`. The person note lists the meeting under Meetings together.
 - [ ] Home lists Areas (Admin) and opens the Inbox, Projects, Meetings, People and Timeline views.
 

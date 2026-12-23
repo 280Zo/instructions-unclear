@@ -26,6 +26,8 @@ These stdlib tests check collection completeness, native plugin resource paths, 
 
 `test_second_opinion_upstream.py` checks that `agents/second-opinion` records its upstream repo and commit and its Trail of Bits install check. With `SECOND_OPINION_UPSTREAM` set to a checkout of that repo, it also checks that the copy matches upstream apart from the generated permission block; otherwise that test is skipped.
 
+`test_md_note_organizer.py` checks that `md-note-organizer` keeps the rules its scenario runs depend on: merging into an existing note before creating one, proposing the other notes material calls for, asking for evidence and for each task check-off, keeping other people's work out of task lines (with `#waiting` lines under Waiting on others), brainstorming empty core sections, updating related projects' core sections, and the Process-mode reads. The scenario runs themselves aren't part of this suite. `test_obsidian_vault_setup.py` also runs the project template's task queries through a small model of the Dataview subset they use, so a task in a note that merely links a project stays off that project's list.
+
 `test_documents_skill.py` runs the packaged `documents` validator on its four bundled fixtures (PDF, DOCX, XLSX, PPTX) and checks that the complete family skill and its references are present in the groups that select it. It does not render documents or need Python libraries beyond the standard library.
 
 Changes to source roots must also be generated with pinned rulesync into throwaway output folders. Compare installed support assets and translated configuration against the source; unit tests alone do not prove generation or native runtime compatibility.

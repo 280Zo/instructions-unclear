@@ -566,9 +566,21 @@ def check_review_fixes(root: Path) -> list[str]:
             problems.append("title not typed as text")
     except FileNotFoundError:
         problems.append("missing types.json")
-    project = {s: b for s, l, b in fenced_blocks(t / "Project.md") if l == "dataview"}.get("Tasks", "")
-    if 'file.frontmatter.type != "inbox"' not in project:
-        problems.append("Project tasks include unrelated tasks from inbox notes")
+    project_queries = [b for s, l, b in fenced_blocks(t / "Project.md") if l == "dataview" and s == "Tasks"]
+    if len(project_queries) != 2:
+        problems.append(f"Project Tasks has {len(project_queries)} dataview queries, not one each for Mine and Waiting")
+    for body in project_queries:
+        if "FROM [[]]" in body or "contains(outlinks, this.file.link)" not in body:
+            # A FROM [[]] source keeps every task from any note that links the project once.
+            problems.append("Project tasks query pulls every task from notes that link here")
+        if 'file.frontmatter.type != "inbox"' not in body:
+            problems.append("Project tasks include unrelated tasks from inbox notes")
+        if "file.path != this.file.path" not in body:
+            problems.append("Project tasks query repeats the project's own tasks")
+    if project_queries and not ('!contains(tags, "#waiting")' in project_queries[0]
+                                and 'contains(tags, "#waiting")' in project_queries[-1]
+                                and '!contains(tags, "#waiting")' not in project_queries[-1]):
+        problems.append("Project tasks: Mine must leave out #waiting lines and Waiting must list only them")
     tp = _json(root, ".obsidian/plugins/templater-obsidian/data.json")
     if tp.get("only_trigger_for_matching_files") is not True:
         problems.append("Templater runs on every new file, including imports")
@@ -665,6 +677,29 @@ def check_daily_tasks_for_day(root: Path) -> list[str]:
     wanted = ["done on {{query.file.filenameWithoutExtension}}", "due on {{query.file.filenameWithoutExtension}}",
               "path includes {{query.file.path}}", "group by status.name"]
     return [f"Daily tasks query lacks {w!r}" for w in wanted if w not in b]
+
+
+TASK_SUBSECTIONS = ["Mine", "Waiting on others"]
+
+
+def check_tasks_split(root: Path) -> list[str]:
+    """Project and area Tasks keep the user's own tasks apart from the #waiting lines others owe them."""
+    problems = []
+    for label, rel in [("Project", "99 System/Templates/Project.md"), ("Area", "99 System/Templates/Area.md"),
+                       ("Admin", "02 Areas/Admin.md")]:
+        path = root / rel
+        if not path.is_file():
+            continue
+        hs = headings(path)
+        if "## Tasks" not in hs:
+            continue
+        rest = hs[hs.index("## Tasks") + 1:]
+        sub = [h[4:] for h in rest[:next((i for i, h in enumerate(rest) if h.startswith("## ")), len(rest))]
+               if h.startswith("### ")]
+        problems += [f"{label}: Tasks lacks ### {s}" for s in TASK_SUBSECTIONS if s not in sub]
+        if sub != TASK_SUBSECTIONS and all(s in sub for s in TASK_SUBSECTIONS):
+            problems.append(f"{label}: Tasks subsections {sub} != {TASK_SUBSECTIONS}")
+    return problems
 
 
 def check_new_plugin_settings(root: Path) -> list[str]:
@@ -764,6 +799,7 @@ def check_quiet_ai_and_wallpaper(root: Path) -> list[str]:
 
 
 CHECKS += [("no_weekly", check_no_weekly), ("daily_tasks_for_day", check_daily_tasks_for_day),
+           ("tasks_split", check_tasks_split),
            ("new_plugin_settings", check_new_plugin_settings), ("quiet_ai_and_wallpaper", check_quiet_ai_and_wallpaper)]
 
 
