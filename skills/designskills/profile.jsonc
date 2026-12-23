@@ -1,6 +1,6 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
-  // Design profile: the 19 designskills kept after removing overlaps, installed
+  // Design profile: the 20 designskills kept after removing overlaps, installed
   // into one folder instead of your home folder. Run from the repo root; paths
   // below are relative to it. See this folder's README. Never run this with --global.
   "targets": ["opencode"],

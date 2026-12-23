@@ -234,7 +234,7 @@ A profile installs into one folder instead of your home folder, keeping speciali
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`skills/ai-research`](skills/ai-research/)                 | 98 AI research skills: training, fine-tuning, inference, evaluation, RAG, agents, paper writing |
 | [`skills/permission-tuning`](skills/permission-tuning/)     | `permission-tuning` skill and shell-habits rule for tuning OpenCode permissions; `ai_research` group only |
-| [`skills/designskills`](skills/designskills/)               | 19 design skills: graphics, brand identity, color palettes, typography and design critique      |
+| [`skills/designskills`](skills/designskills/)               | 20 design skills: graphics, brand identity, color palettes, typography, design critique and video |
 | [`mcp-servers/rea`](mcp-servers/rea/)                       | REA, an MCP server and skill for reverse engineering apps, websites, APKs and binaries          |
 | [`mcp-servers/zap`](mcp-servers/zap/)                       | Official ZAP MCP connection for web-security workflows; disabled until configured               |
 | [`mcp-servers/reva`](mcp-servers/reva/)                     | Shared Ghidra projects and 6 companion skills; MCP connection disabled                          |

@@ -89,7 +89,7 @@ class RuleTests(unittest.TestCase):
                      "card-design", "mobile-ui-design", "layout-composition",
                      "presentation-design", "infographic"]:
             self.assertFalse((design / name).exists(), name)
-        self.assertEqual(len(list(design.glob("*/SKILL.md"))), 19)
+        self.assertEqual(len(list(design.glob("*/SKILL.md"))), 20)
         self.assertTrue((design / "typography/SKILL.md").is_file())
         docling = (ROOT / "mcp-servers/docling/rules/docling.md").read_text()
         self.assertIn("Docling", docling)
