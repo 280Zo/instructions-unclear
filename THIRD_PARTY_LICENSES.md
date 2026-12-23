@@ -951,7 +951,7 @@ SOFTWARE.
 
 ## exa-labs/exa-mcp-server
 
-Applies to `mcp-servers/exa/skills/` (upstream `search` and `Exa Agent`). Source: https://github.com/exa-labs/exa-mcp-server, commit `81d687e7669b3769007ad46b4fd6839f7c2b6414`.
+Applies to `mcp-servers/exa/skills/` (upstream `search` and `exa-agent`). Source: https://github.com/exa-labs/exa-mcp-server, commit `54f2e2d196b21b4cfc6d6464aed220cdb7b16752`.
 
 ```text
 MIT License

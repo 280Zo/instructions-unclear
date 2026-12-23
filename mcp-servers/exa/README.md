@@ -9,7 +9,7 @@
 | `mcp.jsonc` | Repo-authored connection enabling `web_search_exa`, `web_fetch_exa` and `agent_run` |
 | `rules/web-research.md` | Repo-authored source-quality and discovery/retrieval guidance |
 | `skills/search/` | Upstream `search` skill (search with `web_search_exa`, read pages with `web_fetch_exa`), unchanged |
-| `skills/exa-agent/` | Upstream `Exa Agent` skill, unchanged |
+| `skills/exa-agent/` | Upstream `exa-agent` skill, unchanged |
 
 ## Install
 
@@ -79,7 +79,7 @@ After an approved config/launcher correction, restart or reconnect the affected 
 ## Use
 
 - Ask a question that needs current facts or external sources: the upstream `search` skill searches with `web_search_exa` first and reads the pages it needs with `web_fetch_exa`. For research across many sources, ask for Exa Agent.
-- Ask for multi-step discovery, list-building or enrichment: `Exa Agent` uses `agent_run`. Optional partner-data providers require corresponding account access and may incur costs; they are not enabled or purchased by copying the skill.
+- Ask for multi-step discovery, list-building or enrichment: `exa-agent` uses `agent_run`. Optional partner-data providers require corresponding account access and may incur costs; they are not enabled or purchased by copying the skill.
 - If Exa search is rate-limited or unavailable, the repo-owned web-research rule permits the host's built-in search tool when available and allowed. Disclose the fallback. It does not replace Exa Agent's structured runs, enrichment or partner-data access.
 
 The skill bodies retain upstream's assistant-specific wording and model recommendations. Their presence is not a guarantee that every host provides those delegation/model facilities. Host permissions and higher-priority instructions still apply. References must resolve from the installed skill folder.
@@ -99,7 +99,7 @@ Refresh `skills/search/` and `skills/exa-agent/` together from the recorded upst
 ### Remove
 
 - Follow [Removing or replacing a component](../../AGENTS.md#removing-or-replacing-a-component). Regenerating without this folder removes the `exa` MCP entry and the web-research rule, because each run replaces both.
-- `delete: false` leaves the `search` and `exa-agent` skill folders (skill name `Exa Agent`) behind. Delete them only with approval, using the AGENTS.md table. Older installs may also have the stale `code-search-exa` and `exa-research` folders described in [Updating and existing installations](#updating-and-existing-installations).
+- `delete: false` leaves the `search` and `exa-agent` skill folders behind (older copies name the second skill `Exa Agent`). Delete them only with approval, using the AGENTS.md table. Older installs may also have the stale `code-search-exa` and `exa-research` folders described in [Updating and existing installations](#updating-and-existing-installations).
 - If the user syncs a native V2 config without the `mcp` feature, or set up the anonymous connection by hand, remove the `exa` entry from `mcp.servers` by hand, keeping every other setting.
 - An Exa API key, OAuth sign-in and any stored client credentials are the user's to revoke. Don't open credential files or start a login or logout flow.
 
@@ -110,9 +110,9 @@ Refresh `skills/search/` and `skills/exa-agent/` together from the recorded upst
 
 ## For agents: routing and updates
 
-- Not in [`rules/routing`](../../rules/routing/rules/routing.md): this folder's `rules/web-research.md` already sends discovery to Exa search and multi-step research to `Exa Agent`, so a routing line would repeat it.
-- `search` does not own multi-step list-building or enrichment (`Exa Agent`), and `Exa Agent` is not the default for ordinary lookups (`search`). Reading local documents is Docling's job.
-- Why: The two upstream Exa skills overlap on research requests, and `Exa Agent` can use partner-data providers that may incur costs.
+- Not in [`rules/routing`](../../rules/routing/rules/routing.md): this folder's `rules/web-research.md` already sends discovery to Exa search and multi-step research to `exa-agent`, so a routing line would repeat it.
+- `search` does not own multi-step list-building or enrichment (`exa-agent`), and `exa-agent` is not the default for ordinary lookups (`search`). Reading local documents is Docling's job.
+- Why: The two upstream Exa skills overlap on research requests, and `exa-agent` can use partner-data providers that may incur costs.
 - `rules/web-research.md` stays in this folder: it covers source quality, search versus fetch, and which Exa tool to use. Because it already assigns those jobs, `rules/routing` doesn't repeat them; if another installed skill starts competing for web research, add a line there.
 - The rule's `gh` CLI line (current GitHub state) is repo-owned guidance in that rule, not a change to the upstream Exa skills. It needs no GitHub MCP server and does not authorize installing `gh` or changing its authentication.
 - The rule's search-fallback policy is repo-owned; the upstream `search` skill says nothing about fallbacks. Keep upstream skill text unchanged. Exa remains preferred; disclose fallback use, retain source-quality checks, and do not present ordinary search as an equivalent to `agent_run`.
@@ -127,4 +127,4 @@ Refresh `skills/search/` and `skills/exa-agent/` together from the recorded upst
 
 ## Origin
 
-[exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server), paths `skills/search/` and `skills/exa-agent/`, commit `81d687e7669b3769007ad46b4fd6839f7c2b6414`, copied 2026-11-24. Skill payloads unchanged. [MIT](../../THIRD_PARTY_LICENSES.md#exa-labsexa-mcp-server), © Exa Labs. Connection and rule written for this repo.
+[exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server), paths `skills/search/` and `skills/exa-agent/`, commit `54f2e2d196b21b4cfc6d6464aed220cdb7b16752` (the paths last changed in `bbe98d3`), copied 2026-12-23. Skill payloads unchanged. [MIT](../../THIRD_PARTY_LICENSES.md#exa-labsexa-mcp-server), © Exa Labs. Connection and rule written for this repo.

@@ -113,7 +113,7 @@ class SecurityReContextTests(unittest.TestCase):
             {p.name for p in root.iterdir() if p.is_dir()}, {"search", "exa-agent"}
         )
         self.assertIn("name: search", (root / "search/SKILL.md").read_text())
-        self.assertIn("name: Exa Agent", (root / "exa-agent/SKILL.md").read_text())
+        self.assertIn("name: exa-agent", (root / "exa-agent/SKILL.md").read_text())
         server = read_jsonc(ROOT / "mcp-servers/exa/mcp.jsonc")["mcpServers"]["exa"]
         self.assertIn("agent_run", server["url"])
 

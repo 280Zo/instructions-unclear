@@ -40,7 +40,7 @@ up" means guessing a URL — your most common source of confident wrong answers.
   service merely to restore search.
 - **Never build a doc URL from memory.** No user/file/search source → search first.
 - **Current GitHub state → `gh` CLI.** Use it for exact live facts such as whether a pull request is merged or an issue is open. Exa is useful for discovery, but its search index may be stale. If `gh` or the required access is unavailable, say so; do not install tools or change authentication without approval.
-- **Multi-step agent research → `agent_run`.** Use the upstream `Exa Agent`
+- **Multi-step agent research → `agent_run`.** Use the upstream `exa-agent`
   skill when that tool is available. Continue a running run by its ID rather
   than starting duplicates. Provider access and costs remain subject to the
   user's account and approval; installing context grants neither.
