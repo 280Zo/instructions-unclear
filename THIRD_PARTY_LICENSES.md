@@ -2428,7 +2428,7 @@ Important Recommendations
 
 ## trailofbits/skills
 
-Applies to the complete, unchanged `skills/trailofbits/upstream/` tree, commit `149d7b21f4067765b82e67029730b42d228ef4b4`. Source: https://github.com/trailofbits/skills
+Applies to the complete, unchanged `skills/trailofbits/upstream/` tree, commit `c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5`. Source: https://github.com/trailofbits/skills
 
 By Trail of Bits, licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode). The upstream files remain under that license. The wrapper installation guide is written for this repo.
 
