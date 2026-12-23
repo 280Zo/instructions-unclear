@@ -29,18 +29,30 @@ Shared properties, plus:
 10. `## Decisions`: one line per choice, newest first: date, the choice, a one-line reason, and a link to its decision note when one exists.
 11. `## Log`: dated lines, newest first, each linking the note the news came from. Typed lines (`Started:`, `Slipped:`, `Decided:`, `Scope:`, `Done:`) follow "The Log is the history" in `SKILL.md`.
 12. `## Deliverables`: one task line per deliverable, linking its note.
-13. `## Tasks`: the project's own task lines, then the query below, copied as is.
+13. `## Tasks`, with two parts below it:
+    - `### Mine`: the user's own task lines for the project, then the first query below, copied as is.
+    - `### Waiting on others`: one `#waiting` line per thing someone else owes the user for this project (`- [ ] [[Person]]: what 📅 YYYY-MM-DD #waiting`), as "Whose task it is" in `SKILL.md` describes, then the second query below, copied as is. Keep the heading when nothing is waiting.
 14. `## Related notes`: the query below, copied as is.
 
-A section the material says nothing about stays in place with an open question, such as "- What's out of scope?". Don't fill it from general knowledge.
+A section the material says nothing about stays in place with an open question, such as "- What's out of scope?". Don't fill it from general knowledge. When Problem or opportunity, Value, Done when or Out of scope keeps an open question, offer to brainstorm it, as "Brainstorming empty sections" in `SKILL.md` describes.
 
-Query for `## Tasks`:
+The two task queries list open tasks from other notes that belong to the project: task lines that link it, and tasks in notes whose `project` property is it (except inbox notes). The project's own task lines are already above each query, so the queries leave them out. A note that only mentions the project doesn't bring its other tasks along.
+
+Query for `### Mine`:
 
 ````markdown
 ```dataview
 TASK
-FROM [[]]
-WHERE !completed AND !contains(file.path, "99 System") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
+WHERE !completed AND !contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
+```
+````
+
+Query for `### Waiting on others`:
+
+````markdown
+```dataview
+TASK
+WHERE !completed AND contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
 ```
 ````
 
@@ -72,13 +84,13 @@ views:
 
 ## Updating
 
-Most project notes change through update mode. New material from a meeting, a session or a quick dump does the following, and nothing else unless the material changes scope or value:
+Most project notes change through update mode. New material from a meeting, a session or a quick dump does the following. When the material describes the project's problem, value, finish line or scope, including a project the material only names or links, it also fills or extends those sections, each line citing its source note, as step 6 of "Updating a note" in `SKILL.md` describes:
 
 - updates Summary, Status and `summary`
 - adds a Log line at the top, typed when it fits; a moved target date gets a `Slipped:` line with its cause and a new `target`
 - adds a Decisions line for each choice the material records
 - adds or clears blockers and updates Risks and open questions
-- checks off finished tasks (`- [x] Task ✅ YYYY-MM-DD` when the finish date is known) and adds new ones
+- checks off a finished task only after the user's yes to that task, as step 4 of `SKILL.md` describes (`- [x] Task 📅 YYYY-MM-DD ✅ YYYY-MM-DD`, keeping the line's text and due date), and adds new ones
 - sets `updated`
 
 The change log callout isn't needed here, because the Log is the record.
@@ -147,13 +159,21 @@ Both hosts back up nightly to local storage. Offsite isn't set up yet. Updated: 
 - [ ] [[How to restore from restic]]
 
 ## Tasks
+### Mine
 - [x] Set up restic on host B ✅ 2026-11-17
 - [ ] Test a full restore
 
 ```dataview
 TASK
-FROM [[]]
-WHERE !completed AND !contains(file.path, "99 System") AND (file.frontmatter.type != "inbox" OR contains(outlinks, this.file.link))
+WHERE !completed AND !contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
+```
+
+### Waiting on others
+- [ ] [[Priya Shah]]: a maintenance window for the host A restore test 📅 2027-01-10 #waiting
+
+```dataview
+TASK
+WHERE !completed AND contains(tags, "#waiting") AND file.path != this.file.path AND !contains(file.path, "99 System") AND (contains(outlinks, this.file.link) OR (project = this.file.link AND file.frontmatter.type != "inbox"))
 ```
 
 ## Related notes

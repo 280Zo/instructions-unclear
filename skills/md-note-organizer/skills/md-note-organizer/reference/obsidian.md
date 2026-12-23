@@ -42,21 +42,20 @@ Frontmatter properties have a type: text, list, number, checkbox, date, date and
 
 Source: https://help.obsidian.md/properties
 
-## Open tasks from notes that link to this note (Dataview)
+## Open tasks that belong to this note (Dataview)
 
-`TASK` queries list tasks. `FROM [[]]` selects pages that link to the current note. `completed` is true for tasks marked done.
+`TASK` queries list tasks, and their `WHERE` runs on each task. A task's `outlinks` are the links in that task line only, and a task inherits its page's fields, so `project` is the note's `project` property. `completed` is true for tasks marked done, and `tags` holds the tags in the task line. A `FROM [[]]` source works on whole pages: it would bring every task from any note that links here, even once, so the templates don't use it.
 
 ````markdown
 ```dataview
 TASK
-FROM [[]]
-WHERE !completed
+WHERE !completed AND file.path != this.file.path AND (contains(outlinks, this.file.link) OR project = this.file.link)
 ```
 ````
 
 Sources: https://blacksmithgu.github.io/obsidian-dataview/queries/query-types/, https://blacksmithgu.github.io/obsidian-dataview/reference/sources/, https://blacksmithgu.github.io/obsidian-dataview/annotation/metadata-tasks/
 
-The templates use the work vault's longer version of this query, which also skips `99 System/` and tasks in inbox notes that don't link the project. See the next entry.
+The templates use the work vault's longer version of this query, which also skips `99 System/` and inbox notes that only name the project in `project`, and splits `#waiting` lines into their own query. See the next entry.
 
 ## Query blocks copied from the work vault
 

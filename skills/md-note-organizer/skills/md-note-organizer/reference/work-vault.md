@@ -8,7 +8,7 @@ The vault's own `99 System/README.md` and `99 System/Templates/` describe the sa
 
 - Everything unprocessed lives in `00 Inbox/`: daily notes (`00 Inbox/YYYY-MM-DD.md`), capture notes, and notes the user made by hand or exported. Notes this skill creates are filed as they're written, so they never pass through it.
 - Whenever the user asks, you process the whole inbox or the notes they name. You triage them, the user approves, and you file notes to their folders, move tasks to where they belong and delete emptied daily notes. The user never moves files by hand. Nothing runs on a schedule.
-- The Home note (`04 Topic Maps/Home.md`) always shows overdue tasks, tasks waiting on someone, active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
+- The Home note (`04 Topic Maps/Home.md`) always shows overdue tasks, tasks waiting on someone (open `#waiting` lines), active projects with no open task, finished projects not yet archived and inbox notes older than 30 days. Listing these isn't this skill's job.
 - Every note has `date`. A daily note lists every note whose `date` is that day.
 - `01 Projects/` holds only work the user leads or co-leads. Team work the user only takes part in gets a topic map in `04 Topic Maps/`, or only links, never a project note.
 - The glossary is `03 Resources/References/WTF Is....md` (`type: reference`). It has no reference-template sections, only one line per term (`- **Term**: definition ([[source]])`), and it's never filed or merged.
@@ -51,12 +51,12 @@ Only two kinds of file are ever deleted: an inbox note in `00 Inbox/` whose item
 
 - promote: a new note of the named type, filed by the same batch straight to its folder by the filing rule. An idea worth keeping that isn't ready to act on becomes a project with `status: proposed`, filed to `01 Projects/`.
 - merge: added to the named note through update mode.
-- do and done: an item that isn't a task line yet becomes one, with `📅` only when a due date is stated. Every task line, open (`- [ ]`) or done (`- [x]` with its `✅` date), moves exactly as written, with its `📅` and `✅` dates, to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise `02 Areas/Admin.md`. A task that names only a person goes to the project or area that person's work is about, so ask when the material doesn't say. Never put a task in a person note. A done task isn't copied anywhere else: its `✅` date is the record.
+- do and done: an item that isn't a task line yet becomes one, with `📅` only when a due date is stated. Every task line, open (`- [ ]`) or done (`- [x]` with its `✅` date), moves exactly as written, with its `📅` and `✅` dates, to the `## Tasks` section of the project it belongs to, otherwise the area it belongs to, otherwise `02 Areas/Admin.md`: under `### Mine` when it's the user's, under `### Waiting on others` when it's a `#waiting` line. An item that is someone else's work the user needs becomes a waiting line there instead (`- [ ] [[Person]]: what #waiting`), as "Whose task it is" in `SKILL.md` describes. A task that names only a person goes to the project or area that person's work is about, so ask when the material doesn't say. Never put a task in a person note. A done task isn't copied anywhere else: its `✅` date is the record.
 - delete: the line is removed.
 - ask: the item stays where it is, so its note stays in `00 Inbox/`.
 - category change: the note moves to its new type's folder by the filing rule, in the same confirmed batch (a topic map that becomes a project goes from `04 Topic Maps/` to `01 Projects/`).
 
-A filed task goes after the section's other task lines, above its query block if it has one. It adds only its task line to the destination note; it doesn't set `updated` or add a Log line.
+A filed task goes after the other task lines in its part (`### Mine` or `### Waiting on others`), above the query block if that part has one. It adds only its task line to the destination note; it doesn't set `updated` or add a Log line.
 
 ## Carrying out a batch
 

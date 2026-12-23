@@ -23,7 +23,7 @@ Shared properties, plus:
 
 1. `## Agenda`: only for live notes taken during the meeting, or when the material includes an agenda. The questions the meeting set out to answer. Leave it out otherwise.
 2. `## Decisions`: choices that stood at the end of the meeting, with conditions. If a decision was reopened and not settled, it goes under Open questions.
-3. `## Action items`: agreed work and explicit commitments, as task lines. An owner and a due date appear only when stated. The person who raised a task doesn't own it unless they said so. A tentative offer is marked "(tentative)".
+3. `## Action items`: agreed work and explicit commitments, as task lines, and only tasks the user owns, in whole or in part. A due date appears only when stated. The person who raised a task doesn't own it unless they said so. A tentative offer is marked "(tentative)". What someone else agreed to do goes in Details as a sentence, and a waiting line goes to the project or area, as "Whose task it is" in `SKILL.md` describes. When the meeting has no tasks of the user's, keep the heading with nothing under it.
 4. `## Open questions`: unsettled proposals and anything still to find out.
 5. `## Details`: context that matters for the purpose, such as figures, constraints, risks and attributed positions. Name a speaker when the source names one.
 6. The collapsed reasoning callout, when the material gives reasoning.
@@ -54,12 +54,13 @@ tags: [library]
 - Run the pilot at two branches.
 
 ## Action items
-- [ ] [[Alex]] sends the schedule by 16:00 📅 2026-05-15
+- [ ] Book the training room at the second branch 📅 2026-05-14
 
 ## Open questions
 - Who covers Saturdays?
 
 ## Details
+- [[Alex]] will send the schedule by 16:00 on [[2026-05-15]]. I need it to brief the branches, so the project has a waiting line for it.
 - [[Quinn]] said one trainer can cover both branches on weekdays.
 - Unknown speaker 2 said `[unclear: staffing?]` might delay the start.
 - The branch list is in the deck I shared: ![[Pilot branches.pdf]]

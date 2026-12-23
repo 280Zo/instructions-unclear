@@ -17,9 +17,13 @@ Shared properties, plus:
 2. `## Standards to keep`: what "fine" looks like, so it's clear when the area needs attention. Only standards the material states.
 3. `## Decisions`: one line per choice, newest first: date, the choice, a one-line reason, and a link to its decision note when one exists.
 4. `## Log`: dated lines, newest first, each linking the note the news came from. Typed lines follow "The Log is the history" in `SKILL.md`.
-5. `## Tasks`: recurring tasks and loose tasks that belong to the area but to no project, as task lines.
+5. `## Tasks`, with two parts below it:
+   - `### Mine`: the user's recurring tasks and loose tasks that belong to the area but to no project, as task lines.
+   - `### Waiting on others`: one `#waiting` line per thing someone else owes the user for this area (`- [ ] [[Person]]: what 📅 YYYY-MM-DD #waiting`), as "Whose task it is" in `SKILL.md` describes. Keep the heading when nothing is waiting.
 6. `## Active projects`: the query below, copied as is.
 7. `## Recent notes`: the query below, copied as is.
+
+When Purpose or Standards to keep holds only an open question, offer to brainstorm it, as "Brainstorming empty sections" in `SKILL.md` describes.
 
 Query for `## Active projects`:
 
@@ -96,7 +100,11 @@ Keep the platform team's on-call rota staffed and every handoff written down. [[
 - [[2026-11-20]] Decided: weekly rotation ([[On-call retro]]).
 
 ## Tasks
+### Mine
 - [ ] Publish the January rota 📅 2026-12-20
+
+### Waiting on others
+- [ ] [[Marco Diaz]]: the holiday cover list 📅 2026-12-18 #waiting
 
 ## Active projects
 ```base
