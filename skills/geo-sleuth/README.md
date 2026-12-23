@@ -47,4 +47,4 @@ Follow [Check for updates](../../AGENTS.md#check-for-updates). The upstream comm
 
 ## Origin
 
-[Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth), path `skills/geo-sleuth/`, commit `919f4b31ee2e6e8cb025dd7c68fb300371718341`, copied 2026-11-30. Unchanged, including all 16 region packs and the upstream tests. [MIT](../../THIRD_PARTY_LICENSES.md#oldcirclegeo-sleuth), © 2026 Oldcircle. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[Oldcircle/geo-sleuth](https://github.com/Oldcircle/geo-sleuth), path `skills/geo-sleuth/`, commit `4f62919e0df45241148ccdd681bf51521a644534`, copied 2026-12-23. Unchanged, including all 16 region packs and the upstream tests. [MIT](../../THIRD_PARTY_LICENSES.md#oldcirclegeo-sleuth), © 2026 Oldcircle. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
