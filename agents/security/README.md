@@ -77,7 +77,7 @@ Cloudflare's [`security-audit`](../../skills/security-audit/) sits next to this 
 
 | Item | What it does | When to use it |
 | --- | --- | --- |
-| `security-audit` | Hunts for vulnerabilities in any language with isolated subagents, then has fresh agents try to disprove each finding before a schema-checked report. Never edits target source | A codebase security audit, a vulnerability hunt or a pen-test of code |
+| `security-audit` | Hunts for vulnerabilities in any language with isolated subagents, then has fresh agents try to disprove each finding before a schema-checked report. Never edits target source | A codebase security audit, a vulnerability hunt, a pen-test of code, or the security review of one change (a diff, branch or pull request) |
 | `security-best-practices` | Secure-by-default guidance while you write Python, JavaScript/TypeScript or Go, and fixes one at a time | Everyday security reviews and help writing secure code |
 | `/security-hardening` | A heavy multi-phase run that also applies fixes and covers compliance | Only when you ask for it by name |
 | `security-auditor` agent | DevSecOps, compliance and cloud-posture audits | Compliance, DevSecOps and cloud-posture audits; codebase audits, including infrastructure-as-code in the repo, go to `security-audit` |
@@ -209,7 +209,7 @@ Don't:
 - copy `security-threat-model` or `security-audit` into this bundle; they stay unchanged upstream copies in their own folders, so each group can select them on their own;
 - rename skills (`name` must stay unique across the repo).
 
-Keep routing consistent with the repo's routing rule (`rules/routing`): a threat model goes to `security-threat-model` (and `threat-modeling-expert` uses it), a codebase audit, vulnerability hunt or pen-test of code goes to `security-audit`, and the default security review goes to `security-best-practices`. `/security-hardening` is used only on explicit request.
+Keep routing consistent with the repo's routing rule (`rules/routing`): a threat model goes to `security-threat-model` (and `threat-modeling-expert` uses it), a codebase audit, vulnerability hunt, pen-test of code or security review of one change goes to `security-audit`, and other security reviews go to `security-best-practices`. `/security-hardening` is used only on explicit request.
 
 ## Origin
 
