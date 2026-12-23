@@ -1497,7 +1497,7 @@ SOFTWARE.
 
 ## tt-a1i/archify
 
-Applies to `skills/archify/skills/archify/` and `skills/archify/skills/archify-pr/`, copied unchanged. Source: https://github.com/tt-a1i/archify, tag `v3.3.4`, commit `0bca221f87be336615c56f1e93dcb16a038e5ec7`. Both folders keep upstream's `LICENSE`; the core folder also keeps `NOTICE`, `LICENSE-MIT` and `THIRD_PARTY_NOTICES.md`, which lists the bundled components (such as the TypeScript compiler and three.js) and their licenses. Upstream's `NOTICE` follows unchanged.
+Applies to `skills/archify/skills/archify/` and `skills/archify/skills/archify-pr/`, copied unchanged. Source: https://github.com/tt-a1i/archify, tag `v3.4.0`, commit `50e924bcff4a9c89feb831b3ba94539e9cd84f72`. Both folders keep upstream's `LICENSE`; the core folder also keeps `NOTICE`, `LICENSE-MIT` and `THIRD_PARTY_NOTICES.md`, which lists the bundled components (such as the TypeScript compiler, three.js and the Excalifont font under the SIL Open Font License 1.1) and their licenses. Upstream's `NOTICE` follows unchanged.
 
 ```text
 Archify

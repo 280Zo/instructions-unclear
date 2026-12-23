@@ -48,6 +48,6 @@ To update, follow [Check for updates](../../AGENTS.md#check-for-updates). Upstre
 
 ## Updating and origin
 
-[tt-a1i/archify](https://github.com/tt-a1i/archify), folders `archify/` and `archify-pr/`, tag `v3.3.4`, commit `0bca221f87be336615c56f1e93dcb16a038e5ec7`, copied 2026-12-04. Unchanged, including the bundled Code Analysis dependencies (about 17 MB of the 25 MB total). Upstream documents only the generic Skills CLI as its installer, and its `integrations/` folder covers DeepSeek Harness and Hermes Agent only, so rulesync distributes the same files.
+[tt-a1i/archify](https://github.com/tt-a1i/archify), folders `archify/` and `archify-pr/`, tag `v3.4.0`, commit `50e924bcff4a9c89feb831b3ba94539e9cd84f72`, copied 2026-12-22. Unchanged, including the bundled Code Analysis dependencies (about 17 MB of the 29 MB total). Upstream documents only the generic Skills CLI as its installer, and its `integrations/` folder covers DeepSeek Harness and Hermes Agent only, so rulesync distributes the same files.
 
 Apache License 2.0, © 2026 tt-a1i (Archify) and © 2025 Cocoon AI; code from before upstream's license change stays available under MIT (`LICENSE-MIT`). `NOTICE` and `THIRD_PARTY_NOTICES.md` are kept in the core skill folder. Full texts in [`THIRD_PARTY_LICENSES.md`](../../THIRD_PARTY_LICENSES.md#tt-a1iarchify). Wrapper written for this repo by 280Zo.
