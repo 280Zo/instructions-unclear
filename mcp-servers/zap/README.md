@@ -4,7 +4,7 @@ The [official ZAP MCP Integration add-on](https://www.zaproxy.org/docs/desktop/a
 
 ## Tools you need
 
-- A compatible ZAP installation and its official **MCP Integration 0.4.0** add-on, plus the add-on's required automation/commonlib/network/passive-scan/report components. Browser-backed AJAX crawling has additional runtime prerequisites.
+- A compatible ZAP installation and its official **MCP Integration 0.5.0** add-on, plus the add-on's required automation/commonlib/network/passive-scan/report components. Browser-backed AJAX crawling has additional runtime prerequisites.
 - A local running ZAP with MCP enabled, a trusted HTTPS certificate for the selected endpoint and its security-key protection retained.
 - `ZAP_MCP_SECURITY_KEY` provided through your local runtime environment. It must match ZAP's configured MCP key; never paste its value into this repository, chat, a shell-history command or a generated settings file. The template contains only an environment placeholder.
 
@@ -35,7 +35,7 @@ Compare the add-on's release/source before changing the pin; verify listener, TL
 ### Install
 
 - It's in the `default` and `work` groups, or installs alone as a folder profile with the command in [Install and activate](#install-and-activate). It's written switched off either way.
-- ZAP, the MCP Integration 0.4.0 add-on and its dependencies, and a trusted HTTPS certificate are prerequisites rulesync doesn't install; see [Tools you need](#tools-you-need). The user sets `ZAP_MCP_SECURITY_KEY` in their runtime environment. Never ask for, read or print its value.
+- ZAP, the MCP Integration 0.5.0 add-on and its dependencies, and a trusted HTTPS certificate are prerequisites rulesync doesn't install; see [Tools you need](#tools-you-need). The user sets `ZAP_MCP_SECURITY_KEY` in their runtime environment. Never ask for, read or print its value.
 - Leave the connection off unless the user asks for it, and turn it on only after their ZAP listener is set up as described above.
 - To verify, once it's on, check that `zap` connects and its tools are listed. Don't start a spider, scan or authentication flow as a test.
 
@@ -48,8 +48,8 @@ Compare the add-on's release/source before changing the pin; verify listener, TL
 
 ### Update
 
-Follow [Check for updates](../../AGENTS.md#check-for-updates) and [Updating](#updating). The pin is add-on 0.4.0, recorded in the `mcp.jsonc` comment and [Origin](#origin) (tag `mcp-v0.4.0`); change both together and recheck the endpoint and header in `mcp.jsonc`.
+Follow [Check for updates](../../AGENTS.md#check-for-updates) and [Updating](#updating). The pin is add-on 0.5.0, recorded in the `mcp.jsonc` comment and [Origin](#origin) (tag `mcp-v0.5.0`); change both together and recheck the endpoint and header in `mcp.jsonc`.
 
 ## Origin
 
-Template and README written for this repo by 280Zo. Primary source: [zaproxy/zap-extensions](https://github.com/zaproxy/zap-extensions), `addOns/mcp/`, tag `mcp-v0.4.0`, commit `03a03eb34db2c4ccec61c2a434d6fab298311a25`, inspected 2026-10-15. No upstream Java code or binaries copied. ZAP source is Apache-2.0, copyright 2026 The ZAP Development Team; [upstream license](https://github.com/zaproxy/zap-extensions/blob/mcp-v0.4.0/LICENSE).
+Template and README written for this repo by 280Zo. Primary source: [zaproxy/zap-extensions](https://github.com/zaproxy/zap-extensions), `addOns/mcp/`, tag `mcp-v0.5.0`, commit `56238fd2d5417369687ec8af945fe1757e1fb7ef`, inspected 2026-12-23 (listener, TLS and key handling unchanged since 0.4.0). No upstream Java code or binaries copied. ZAP source is Apache-2.0, copyright 2026 The ZAP Development Team; [upstream license](https://github.com/zaproxy/zap-extensions/blob/mcp-v0.5.0/LICENSE).
