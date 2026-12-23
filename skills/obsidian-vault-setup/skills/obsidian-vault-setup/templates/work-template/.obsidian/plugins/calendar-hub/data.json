@@ -1,0 +1,20 @@
+{
+  "weekStart": "locale",
+  "localeOverride": "system-default",
+  "maxNoteDots": 5,
+  "emptyDateClick": "select",
+  "shouldShowViewSwitcher": true,
+  "includedFolders": "",
+  "dailyNoteFrontmatterDateFields": "date",
+  "dailyNoteFilenameDateFormat": "",
+  "shouldIndexDailyNotesFromCreationDate": false,
+  "weeklyNoteFrontmatterDateFields": "",
+  "showWeekNumbers": false,
+  "weeklyNoteFormat": "",
+  "weeklyNoteTemplate": "",
+  "weeklyNoteFolder": "",
+  "sidebarViewMode": "calendar",
+  "listGrouping": "month",
+  "listSortOrder": "desc",
+  "listFolderFilter": ""
+}

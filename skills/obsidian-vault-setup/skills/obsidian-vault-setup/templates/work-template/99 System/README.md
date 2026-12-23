@@ -12,9 +12,10 @@ Do these once per vault. Steps 5 to 9 are per device, so repeat them on each com
 4. Check that Templater's Trigger Templater on new file creation is off (Settings, Templater). Nothing in this vault needs it: the daily note uses Obsidian's plain date placeholders, and QuickAdd fills in the other templates itself. With it off, Templater never runs code on a file just because it appeared in the vault, including notes you import or sync.
 5. Check Hearth, the start dashboard. It comes preset, so there's no need to run Set up Hearth (first-run wizard); running it replaces the preset board.
    1. The Today card has two views that go online: Hacker News headlines (RSS) and Kagi News' World Tension index, so Settings, Hearth, Behaviour, Privacy & network, Disable external calls comes off. Hearth sends no notes and no telemetry; each request shows only your IP address and what it asks for (the feed, or the day's index). On a work machine, check that this traffic is allowed. To keep the dashboard offline, turn Disable external calls on; the two views then stay empty.
-   2. The board has a clock, Today, a calendar, recent files and vault stats. The title is hidden, and cards and the background are at 80% opacity.
-   3. If you want Needs attention on the dashboard too, add a card that embeds `04 Topic Maps/Home.md`.
-   4. For a background that changes each day, put pictures or short videos in `99 System/Wallpapers/` (see Wallpapers below). Then open Settings, Templater and turn on Enable startup templates. Templater warns that startup templates can be dangerous; this vault has one, `99 System/Scripts/Wallpaper of the day.md`, and it only picks a file from that folder and sets it as Hearth's background. The switch is stored per device.
+   2. The Work board has a clock, Today, a calendar, recent files and vault stats; a second board, tasks, holds a Tasks board. The title is hidden, and cards and the background are at 80% opacity.
+   3. The calendar is Calendar Hub. A dot marks each day with notes, going by each note's `date`. Click a day: one note opens, several are listed under the calendar. Clicking a day with no notes only selects it.
+   4. If you want Needs attention on the dashboard too, add a card that embeds `04 Topic Maps/Home.md`.
+   5. For a background that changes each day, put pictures or short videos in `99 System/Wallpapers/` (see Wallpapers below). Then open Settings, Templater and turn on Enable startup templates. Templater warns that startup templates can be dangerous; this vault has one, `99 System/Scripts/Wallpaper of the day.md`, and it only picks a file from that folder and sets it as Hearth's background. The switch is stored per device.
 6. Set up note history (File recovery):
    1. Open Settings, Core plugins, File recovery.
    2. Set the history length to 30 days. The default keeps 7 days, with a snapshot at most every 5 minutes.
@@ -30,13 +31,13 @@ Do these once per vault. Steps 5 to 9 are per device, so repeat them on each com
    5. Run one manual sync from the ribbon button, check the files arrived, then turn on scheduled sync if you want it.
 
    Once connected, the account details are stored in `.obsidian/plugins/remotely-save/data.json` inside this vault. Treat a configured vault as private, and never copy it back into the template.
-9. Let Omnisearch build its index. It indexes the vault in the background the first time Obsidian opens. Try Vault search from the command palette, and give it a hotkey in Settings, Hotkeys if you like it.
+9. Let Omnisearch build its index. It indexes the vault in the background the first time Obsidian opens. Then press Ctrl+Shift+F to try Vault search.
 10. Check Janitor, which removes recordings and images that no note uses any more. Obsidian only offers this when you delete a whole note, not when you delete an embed from a note you keep. It comes preset, so in Settings, Janitor you'll find:
     1. Run at startup is on, and it asks before removing anything.
-    2. It looks for orphan files (images, PDFs and audio recordings) and empty notes. Ignore frontmatter is on, so a note holding only properties counts as empty. Big files and expired notes are off.
-    3. `99 System/Templates`, `99 System/Bases`, `99 System/Wallpapers` and `99 System/Scripts` are excluded; no note links to a wallpaper, so Janitor would otherwise call every one unused. `99 System/Attachments` isn't excluded: that's where recordings and images are stored.
+    2. It looks for orphan files (images, PDFs, audio, video, Office files, CSVs and zips), empty notes, files over 1 MB, and notes whose `expires` date has passed. Ignore frontmatter is on, so a note holding only properties counts as empty. A file counts as used only when a note embeds or links it by its exact name.
+    3. `99 System/Templates`, `99 System/Bases`, `99 System/Wallpapers`, `99 System/Scripts` and `03 Resources/Work Memes` are excluded; no note links to a wallpaper or a meme, so Janitor would otherwise call every one unused. `99 System/Attachments` isn't excluded: that's where recordings and images are stored.
     4. Removed files go to the Obsidian trash, so a mistake can be undone.
-11. Check the hotkeys (Alt+C, Alt+D and Ctrl+Shift+8, below) and that the SeaShells colors loaded: tan text and cyan links on a dark blue background.
+11. Check the hotkeys (Alt+C, Alt+D, Ctrl+Shift+8, Ctrl+Shift+F and Ctrl+Shift+H, below) and that the SeaShells colors loaded: tan text and cyan links on a dark blue background.
 12. Work through `manual-checklist.md` in the skill's `checks/work-template` folder once.
 
 ## How the flow works
@@ -69,6 +70,7 @@ Start processing with a request like "process my inbox" or "process 00 Inbox/202
 | `03 Resources/Sessions/` | Recaps of AI chat sessions |
 | `03 Resources/People/` | One note per person |
 | `03 Resources/References/` | Notes on articles, docs, books and talks |
+| `03 Resources/Work Memes/` | Memes and other images worth keeping. Janitor skips this folder, so they don't need to be linked from a note. |
 | `04 Topic Maps/` | Home, Tasks, and topic maps |
 | `05 Archive/` | Finished or cancelled projects, retired areas |
 | `99 System/` | Templates, Bases, Attachments (recordings and images), Wallpapers (dashboard backgrounds), Scripts and this README |
@@ -296,7 +298,7 @@ Hearth is the dashboard that opens when Obsidian starts and when you open a new 
 
 ## Plugins
 
-Core plugins: Daily notes (saving to `00 Inbox/` as `YYYY-MM-DD`), Bases, Properties, Backlinks, Bookmarks, File recovery and others. The core Templates plugin is off because Templater replaces it. Readable line length (Settings, Editor) is off, so notes use the full width of the window. Also on:
+Core plugins: Daily notes (saving to `00 Inbox/` as `YYYY-MM-DD`), Bases, Properties, Backlinks, Bookmarks, File recovery and others. The core Templates plugin is off because Templater replaces it. Readable line length (Settings, Editor) is off, so notes use the full width of the window, and Indent using tabs is off, so lists indent with spaces. Also on:
 
 - Audio recorder: the microphone button in the ribbon, or the command Audio recorder: Start recording, records into `99 System/Attachments/` and embeds the recording in the open note.
 - Footnotes view: a sidebar listing the open note's footnotes.
@@ -311,13 +313,16 @@ Community plugins. Setup downloads the latest release of each from the project's
 | Templater | Fills in dates and titles when QuickAdd creates a note from a template |
 | QuickAdd | Alt+C capture and the New note commands |
 | Hearth | Start and new-tab dashboard. External calls are on for the Hacker News and World Tension views. |
-| Omnisearch | Ranked, typo-tolerant search (command: Vault search). Its outside-access server stays off. |
+| Omnisearch | Ranked, typo-tolerant search, on Ctrl+Shift+F. It replaces Obsidian's own search, which is off, so search tags by typing `#tag` here; clicking a tag in a note does nothing. Its outside-access server stays off. |
 | Editing Toolbar | A formatting toolbar: select text and click bold, headings, lists and so on. Its AI editor (PKMer AI) is off, and the startup popup offering it is already answered. |
-| Linter | Cleans up formatting. On paste it removes extra blank lines, stray whitespace and hyphens left from line breaks. On save it fixes spacing around headings, lists, code blocks and blockquotes, turns bullets such as • into `-`, removes empty list markers and spaces inside links, makes italic markers consistent (`*` or `_`, whichever the note uses first), and lines up table columns. It leaves runs of blank lines and the space around tables alone. Frontmatter rules are off, `99 System/` is skipped, and it says nothing when a file needed no changes. |
+| Linter | Cleans up formatting. On paste it removes extra blank lines, stray whitespace and hyphens left from line breaks. On save it collapses runs of blank lines into one, puts a blank line around headings, turns bullets such as • into `-`, removes empty list markers and spaces inside links, makes italic markers consistent (`*` or `_`, whichever the note uses first), and lines up table columns. It leaves the space around tables, code blocks and blockquotes, and after list markers, as you wrote it. Frontmatter rules are off, `99 System/` is skipped, and it says nothing when a file needed no changes. |
 | Remotely Save | Sync to a cloud service. Ships unconfigured; see setup step 8. |
 | Janitor | At startup, finds attachments no note uses and empty notes, and moves the ones you pick to the trash. See setup step 10. |
+| Calendar Hub | The dashboard's calendar: dots on days with notes, by `date`; click a day to open or list its notes. |
+| Open Tab Settings | Opens every note in a new tab, and switches to a note's existing tab instead of opening it twice. |
+| Natural Language Dates | Type `@` and a phrase such as `@next friday` to insert a linked date like `[[2026-12-25]]`. On task lines use the Tasks plugin's `📅` suggestions instead, because a due date must be plain. |
 
-Templater, QuickAdd, Hearth, Linter, Editing Toolbar and Janitor come preset. Tasks, Dataview, Omnisearch and Remotely Save start with their defaults.
+Templater, QuickAdd, Hearth, Linter, Editing Toolbar, Janitor, Calendar Hub and Open Tab Settings come preset. Tasks shows its suggestions only once you start typing a keyword such as `due`. Dataview, Omnisearch, Natural Language Dates and Remotely Save start with their defaults.
 
 ## Theme
 
@@ -338,6 +343,8 @@ Videos use more battery than pictures. Wallpapers stay in the vault, so they syn
 | Alt+C | Adds a line to the end of Items in today's daily note |
 | Alt+D | Opens today's daily note |
 | Ctrl+Shift+8 (Cmd+Shift+8 on a Mac) | Turns the selected lines into a bullet list, or back |
+| Ctrl+Shift+F (Cmd+Shift+F) | Opens Omnisearch's Vault search |
+| Ctrl+Shift+H (Cmd+Shift+H) | Opens the Hearth dashboard |
 
 Change them in Settings, Hotkeys.
 

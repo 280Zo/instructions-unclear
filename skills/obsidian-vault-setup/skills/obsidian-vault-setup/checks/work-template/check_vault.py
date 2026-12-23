@@ -23,6 +23,7 @@ FOLDERS = [
     "03 Resources/Sessions",
     "03 Resources/People",
     "03 Resources/References",
+    "03 Resources/Work Memes",
     "05 Archive",
     "04 Topic Maps",
     "99 System/Templates",
@@ -83,7 +84,8 @@ def check_folders_exist(root: Path) -> list[str]:
 
 
 PLUGINS = ["obsidian-tasks-plugin", "dataview", "templater-obsidian", "quickadd", "hearth",
-           "omnisearch", "editing-toolbar", "obsidian-linter", "remotely-save", "janitor"]
+           "omnisearch", "editing-toolbar", "obsidian-linter", "remotely-save", "janitor", "calendar-hub",
+           "nldates-obsidian", "open-tab-settings"]
 OBSIDIAN_VERSION = (1, 15, 1)
 # The stored template has no plugin code and keeps empty folders with .keep files.
 TEMPLATE_MODE = False
@@ -174,10 +176,12 @@ def check_settings_values(root: Path) -> list[str]:
 
         core = _json(root, ".obsidian/core-plugins.json")
         for p in ["daily-notes", "bases", "properties", "backlink", "outgoing-link", "bookmarks",
-                  "command-palette", "switcher", "page-preview", "file-explorer", "global-search",
+                  "command-palette", "switcher", "page-preview", "file-explorer",
                   "audio-recorder", "footnotes", "workspaces"]:
             if core.get(p) is not True:
                 problems.append(f"core plugin {p} not on")
+        if core.get("global-search") is not False:
+            problems.append("core search should be off (Omnisearch replaces it)")
         if core.get("templates") is not False:
             problems.append("core plugin templates should be off")
 
@@ -220,6 +224,8 @@ def check_settings_values(root: Path) -> list[str]:
             expect("hotkey capture", hk.get(f"quickadd:choice:{cap['id']}"),
                    [{"modifiers": ["Alt"], "key": "C"}])
         expect("hotkey daily", hk.get("daily-notes"), [{"modifiers": ["Alt"], "key": "D"}])
+        expect("hotkey search", hk.get("omnisearch:show-modal"), [{"modifiers": ["Mod", "Shift"], "key": "F"}])
+        expect("hotkey home", hk.get("hearth:open-home"), [{"modifiers": ["Mod", "Shift"], "key": "H"}])
 
         bm = _json(root, ".obsidian/bookmarks.json")
         paths = [i.get("path") for i in bm.get("items", [])]
@@ -733,6 +739,8 @@ def check_new_plugin_settings(root: Path) -> list[str]:
         for folder in ("Templates", "Bases", "Wallpapers", "Scripts"):
             if f"^99 System/{folder}/" not in jan.get("excludedFilesFilters", []):
                 problems.append(f"Janitor doesn't exclude 99 System/{folder}")
+        if "^03 Resources/Work Memes/" not in jan.get("excludedFilesFilters", []):
+            problems.append("Janitor doesn't exclude 03 Resources/Work Memes")
         if any("Attachments" in f for f in jan.get("excludedFilesFilters", [])):
             problems.append("Janitor excludes 99 System/Attachments")
     except FileNotFoundError:
@@ -744,10 +752,11 @@ def check_new_plugin_settings(root: Path) -> list[str]:
         for r in ["remove-multiple-blank-lines-on-paste", "remove-leading-or-trailing-whitespace-on-paste",
                   "heading-blank-lines", "trailing-spaces", "convert-bullet-list-markers", "emphasis-style",
                   "remove-empty-list-markers", "align-table-columns", "remove-link-spacing",
-                  "remove-hyphens-on-paste"]:
+                  "remove-hyphens-on-paste", "consecutive-blank-lines"]:
             if r not in on:
                 problems.append(f"Linter rule {r} not enabled")
-        for r in ["consecutive-blank-lines", "empty-line-around-tables"]:
+        for r in ["empty-line-around-tables", "empty-line-around-code-fences", "space-after-list-markers",
+                  "empty-line-around-blockquotes"]:
             if r in on:
                 problems.append(f"Linter rule {r} should be off")
         if rules.get("emphasis-style", {}).get("style") != "consistent":

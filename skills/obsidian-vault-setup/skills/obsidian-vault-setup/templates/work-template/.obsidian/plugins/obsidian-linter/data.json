@@ -1,7 +1,7 @@
 {
   "ruleConfigs": {
     "consecutive-blank-lines": {
-      "enabled": false
+      "enabled": true
     },
     "heading-blank-lines": {
       "enabled": true
@@ -13,19 +13,19 @@
       "enabled": true
     },
     "empty-line-around-code-fences": {
-      "enabled": true
+      "enabled": false
     },
     "empty-line-around-tables": {
       "enabled": false
     },
     "empty-line-around-blockquotes": {
-      "enabled": true
+      "enabled": false
     },
     "remove-empty-lines-between-list-markers-and-checklists": {
       "enabled": true
     },
     "space-after-list-markers": {
-      "enabled": true
+      "enabled": false
     },
     "remove-multiple-blank-lines-on-paste": {
       "enabled": true

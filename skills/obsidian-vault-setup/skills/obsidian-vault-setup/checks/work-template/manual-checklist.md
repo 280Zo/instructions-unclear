@@ -1,22 +1,24 @@
 Run this once in a fresh copy of the vault, after the setup steps in the vault's `99 System/README.md`. Never open the stored template (the obsidian-vault-setup skill's `templates/work-template` folder) in Obsidian: that writes machine state (`workspace.json`) into the master. The check script can't see these, because they only happen inside Obsidian. Delete the test notes afterwards.
 
 ## Plugins and settings
-- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Omnisearch, Editing Toolbar, Linter, Remotely Save and Janitor, all enabled.
+- [ ] Settings, Community plugins shows Tasks, Dataview, Templater, QuickAdd, Hearth, Omnisearch, Editing Toolbar, Linter, Remotely Save, Janitor, Calendar Hub, Natural Language Dates and Open Tab Settings, all enabled.
+- [ ] Click a link to a note: it opens in a new tab. Click the same link again: Obsidian switches to that tab instead of opening a second one.
 - [ ] Settings, Templater shows Trigger Templater on new file creation switched off, with no folder or file regex rules.
 - [ ] Settings, Hearth, Behaviour, Privacy & network: Disable external calls is off. The Today card's Hacker News and World Tension views load.
 - [ ] Settings, Linter: only the spacing and paste rules are on, no YAML rules, lint on save is on, and `99 System` is in the ignored folders.
-- [ ] Settings, Hotkeys: Alt+C, Alt+D and Ctrl+Shift+8 aren't listed as conflicts. If one is, pick another combination and note it in the README.
+- [ ] Settings, Core plugins: Search is off. Settings, Hotkeys: Alt+C, Alt+D, Ctrl+Shift+8, Ctrl+Shift+F (Omnisearch: Vault search) and Ctrl+Shift+H (Hearth: Open home dashboard) aren't listed as conflicts. If one is, pick another combination and note it in the README.
 - [ ] On the first start, no Editing Toolbar popup offers AI editing. Settings, Editing Toolbar shows AI Editor off, and right-clicking in a note shows no AI Tools menu.
 - [ ] Settings, Appearance: the theme is Default, and SeaShells is on under CSS snippets. Text is tan and links are cyan on dark blue.
 - [ ] Settings, Core plugins: Audio recorder, Footnotes view and Workspaces are on. Record a few seconds from the ribbon's microphone button: the file lands in `99 System/Attachments/` and is embedded in the open note.
 
 ## Start page
 - [ ] Restart Obsidian. Hearth's dashboard opens. A new tab also shows Hearth.
-- [ ] Without running Hearth's wizard, the dashboard, named Work, shows a clock, Today, a calendar, Recent, Vault stats (notes, attachments, folders and day streak) and a Tasks board from the Tasks plugin, with no title. Settings, Hearth shows card opacity and background opacity at 80%.
+- [ ] Without running Hearth's wizard, the dashboard, named Work, shows a clock, Today, a calendar, Recent, Vault stats (notes, attachments, folders and day streak), with no title, and a second dashboard, tasks, shows a Tasks board from the Tasks plugin. Settings, Hearth shows card opacity and background opacity at 80%.
+- [ ] The dashboard's calendar is Calendar Hub. Give two test notes `date: <today>` and one note `date: <yesterday>`: today shows two dots, yesterday one. Click yesterday: its note opens. Click today: both notes are listed under the calendar, and clicking one opens it. Click a day with no notes: nothing is created.
 - [ ] Settings, Daily notes shows Template file location `99 System/Templates/Daily.md` with no "not found" warning.
 - [ ] Put two pictures and one mp4 in `99 System/Wallpapers/`, turn on Enable startup templates in Settings, Templater, and restart Obsidian. The dashboard shows one of them as its background, and Settings, Hearth shows that file as the background.
 - [ ] Rename the files so a different one sorts first for today (or change the computer's date by a day) and restart: the background changes. A dashboard set to a solid color keeps its color.
-- [ ] Janitor doesn't list anything in `99 System/Wallpapers`.
+- [ ] Janitor doesn't list anything in `99 System/Wallpapers` or `03 Resources/Work Memes`.
 - [ ] The Bookmarks pane opens `04 Topic Maps/Home.md` and `03 Resources/References/WTF Is...`. Home's Topic maps list doesn't show Home or Tasks.
 - [ ] Command palette, QuickAdd: New topic map. The note lands in `00 Inbox/` with `type: topic-map`.
 
@@ -28,8 +30,9 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 
 ## Formatting
 - [ ] Copy a few paragraphs and a heading from a web page in Firefox and paste them into a test note. Extra blank lines are collapsed and leading or trailing whitespace is gone.
-- [ ] Save the note (or run Linter: Lint the current file). Headings get one blank line around them, and lists, tables and code blocks are spaced consistently. Frontmatter is unchanged.
+- [ ] Save the note (or run Linter: Lint the current file). Headings get one blank line around them, and three blank lines in a row become one. Spacing around code blocks, blockquotes and tables is left as written. Frontmatter is unchanged.
 - [ ] Select some text and use the Editing Toolbar's bold and heading buttons.
+- [ ] Type `@tomorrow` in a test note and pick the suggestion: it becomes tomorrow's date as a link, `[[YYYY-MM-DD]]`.
 - [ ] Select three plain lines and press Ctrl+Shift+8. Each becomes a bullet. Press it again and the bullets go away.
 
 ## Cleanup
@@ -52,7 +55,7 @@ Run this once in a fresh copy of the vault, after the setup steps in the vault's
 - [ ] Home lists Areas (Admin) and opens the Inbox, Projects, Meetings, People and Timeline views.
 
 ## Search
-- [ ] Omnisearch's Vault search finds the test meeting from a misspelled word in its title.
+- [ ] Ctrl+Shift+F opens Omnisearch's Vault search, and it finds the test meeting from a misspelled word in its title. Ctrl+Shift+H opens the Hearth dashboard.
 
 ## Past days
 - [ ] The Timeline view lists the test meeting under today's date.

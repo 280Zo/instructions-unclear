@@ -16,6 +16,9 @@ Minimum Obsidian version: 1.15.1
 | obsidian-linter | platers/obsidian-linter |
 | remotely-save | remotely-save/remotely-save |
 | janitor | Canna71/obsidian-janitor |
+| calendar-hub | hwy1dot0/calendar-hub |
+| nldates-obsidian | community-archive/nldates |
+| open-tab-settings | jesse-r-s-hines/obsidian-open-tab-settings |
 
 ## Known hashes
 
@@ -46,8 +49,8 @@ Steps 4 to 8 are per device: repeat them on each computer that opens the vault.
 6. Back up the vault folder somewhere that isn't this computer, on a schedule you'll keep, and test a restore once. Check what your employer allows first.
 7. Only if you need the vault on more than one device and your employer allows the service: back up first, then set up Remotely Save with an encryption password kept in your password manager. Run one manual sync before turning on scheduled sync.
 8. Let Omnisearch build its index, then try Vault search from the command palette.
-9. Janitor comes preset (runs at startup and asks first; orphan files and empty notes, ignoring frontmatter; `99 System` Templates, Bases, Wallpapers and Scripts excluded; removed files go to the Obsidian trash). Check it in Settings, Janitor.
-10. Check the hotkeys (Alt+C adds to today's daily note, Alt+D opens it, Ctrl+Shift+8 toggles a bullet list) and that the SeaShells colors loaded (tan text, cyan links, dark blue background).
+9. Janitor comes preset (runs at startup and asks first; orphan files, empty notes ignoring frontmatter, big files and expired notes; `99 System` Templates, Bases, Wallpapers and Scripts and `03 Resources/Work Memes` excluded; removed files go to the Obsidian trash). Check it in Settings, Janitor.
+10. Check the hotkeys (Alt+C adds to today's daily note, Alt+D opens it, Ctrl+Shift+8 toggles a bullet list, Ctrl+Shift+F opens Omnisearch, Ctrl+Shift+H opens the Hearth dashboard) and that the SeaShells colors loaded (tan text, cyan links, dark blue background).
 11. Work through the manual checklist once.
 
 ## Manual checklist

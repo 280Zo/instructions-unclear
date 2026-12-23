@@ -40,6 +40,57 @@ class TemplateTests(unittest.TestCase):
             self.assertNotIn(key, hearth)
         self.assertEqual(hearth["backgroundKind"], "default")
 
+    def test_linter_spacing_rules(self):
+        rules = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/obsidian-linter/data.json").read_text(encoding="utf-8"))["ruleConfigs"]
+        self.assertIs(rules["consecutive-blank-lines"]["enabled"], True)
+        for off in ("empty-line-around-code-fences", "space-after-list-markers", "empty-line-around-blockquotes"):
+            self.assertIs(rules[off]["enabled"], False, off)
+
+    def test_open_tab_settings(self):
+        ots = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/open-tab-settings/data.json").read_text(encoding="utf-8"))
+        self.assertIs(ots["openInNewTab"], True)
+        self.assertIs(ots["deduplicateTabs"], True)
+
+    def test_indent_with_spaces(self):
+        app = json.loads((TEMPLATE / STORE_DIRNAME / "app.json").read_text(encoding="utf-8"))
+        self.assertIs(app.get("useTab"), False)
+
+    def test_tasks_suggest_only_on_keywords(self):
+        tasks = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/obsidian-tasks-plugin/data.json").read_text(encoding="utf-8"))
+        self.assertEqual(tasks["autoSuggestMinMatch"], 1)
+        self.assertIs(tasks["autoSuggestInEditor"], True)
+
+    def test_janitor_scans_all_attachments(self):
+        jan = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/janitor/data.json").read_text(encoding="utf-8"))
+        exts = set(jan["attachmentsExtensions"].split("|"))
+        for e in (".webp", ".webm", ".m4a", ".mp3", ".wav", ".ogg", ".mp4", ".mov", ".xlsx", ".docx", ".pptx"):
+            self.assertIn(e, exts)
+        self.assertIs(jan["processExpired"], True)
+        self.assertIs(jan["processBig"], True)
+
+    def test_work_memes_excluded_from_janitor(self):
+        jan = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/janitor/data.json").read_text(encoding="utf-8"))
+        self.assertIn("^03 Resources/Work Memes/", jan["excludedFilesFilters"])
+
+    def test_omnisearch_replaces_core_search(self):
+        core = json.loads((TEMPLATE / STORE_DIRNAME / "core-plugins.json").read_text(encoding="utf-8"))
+        self.assertIs(core["global-search"], False)
+        keys = json.loads((TEMPLATE / STORE_DIRNAME / "hotkeys.json").read_text(encoding="utf-8"))
+        self.assertEqual(keys.get("omnisearch:show-modal"), [{"modifiers": ["Mod", "Shift"], "key": "F"}])
+        self.assertEqual(keys.get("hearth:open-home"), [{"modifiers": ["Mod", "Shift"], "key": "H"}])
+
+    def test_dashboard_calendar_is_calendar_hub(self):
+        hearth = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/hearth/data.json").read_text(encoding="utf-8"))
+        cards = hearth["dashboards"][0]["cards"]
+        self.assertNotIn("calendar", [c["kind"] for c in cards])
+        leaf = [c for c in cards if c["kind"] == "leaf"]
+        self.assertEqual([c["leafView"]["viewType"] for c in leaf], ["calendar-hub"])
+        self.assertIs(leaf[0]["leafView"].get("hideHeader"), True)
+        self.assertNotIn("hideHeader", leaf[0])
+        hub = json.loads((TEMPLATE / STORE_DIRNAME / "plugins/calendar-hub/data.json").read_text(encoding="utf-8"))
+        self.assertEqual(hub["dailyNoteFrontmatterDateFields"], "date")
+        self.assertEqual(hub["emptyDateClick"], "select")
+
     def test_plugin_settings_kept(self):
         for pid in ["hearth", "obsidian-linter", "quickadd", "templater-obsidian", "editing-toolbar", "janitor"]:
             self.assertTrue((TEMPLATE / STORE_DIRNAME / "plugins" / pid / "data.json").is_file(), pid)
@@ -124,7 +175,7 @@ class TemplateTests(unittest.TestCase):
         for rel in ["00 Inbox", "05 Archive", "01 Projects", "99 System/Attachments", "99 System/Wallpapers",
                     "03 Resources/Meetings",
                     "03 Resources/How-tos", "03 Resources/Research", "03 Resources/Decisions", "03 Resources/Sessions",
-                    "03 Resources/People", "03 Resources/References"]:
+                    "03 Resources/People", "03 Resources/References", "03 Resources/Work Memes"]:
             self.assertTrue((TEMPLATE / rel / ".keep").is_file(), rel)
 
     def test_no_old_paths(self):
@@ -720,6 +771,8 @@ WORK_PLUGINS = {
     "omnisearch": "scambier/obsidian-omnisearch",
     "editing-toolbar": "PKM-er/obsidian-editing-toolbar", "obsidian-linter": "platers/obsidian-linter",
     "remotely-save": "remotely-save/remotely-save", "janitor": "Canna71/obsidian-janitor",
+    "calendar-hub": "hwy1dot0/calendar-hub", "nldates-obsidian": "community-archive/nldates",
+    "open-tab-settings": "jesse-r-s-hines/obsidian-open-tab-settings",
 }
 
 

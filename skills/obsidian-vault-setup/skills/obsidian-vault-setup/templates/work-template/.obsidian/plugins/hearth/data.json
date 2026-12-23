@@ -2,7 +2,7 @@
   "title": "Work",
   "showTitle": false,
   "titleIcon": "",
-  "tabIcon": "",
+  "tabIcon": "album",
   "themeColorTarget": "none",
   "showSearch": true,
   "searchPlaceholder": "Search or command",
@@ -79,7 +79,7 @@
   "performanceTier": "full",
   "mobilePerformanceTier": "balanced",
   "lowPowerBackgroundColor": "#4a4459",
-  "pauseWhenUnfocused": true,
+  "pauseWhenUnfocused": false,
   "density": "roomy",
   "arrangeButtonVisibility": "always",
   "dashboardSwitcherVisibility": "always",
@@ -163,9 +163,13 @@
           ]
         },
         {
-          "id": "card-calendar",
-          "kind": "calendar",
+          "id": "card-calendar-hub",
+          "kind": "leaf",
           "title": "Calendar",
+          "leafView": {
+            "viewType": "calendar-hub",
+            "hideHeader": true
+          },
           "x": 7,
           "y": 3,
           "w": 5,
@@ -173,7 +177,7 @@
           "fx": 0,
           "fw": 0.2843881856540084,
           "fy": 167,
-          "fh": 361
+          "fh": 528
         },
         {
           "id": "card-recent",
@@ -211,9 +215,16 @@
               "dayStreak"
             ]
           }
-        },
+        }
+      ],
+      "icon": "¯\\_(ツ)_/¯"
+    },
+    {
+      "id": "dash-mxqn3mpg-9469",
+      "name": "tasks",
+      "cards": [
         {
-          "id": "card-mxjjakvv-2354",
+          "id": "card-mxqn3mpg-2558",
           "x": 0,
           "y": 1,
           "kind": "tasks",
@@ -225,11 +236,13 @@
           "w": 4,
           "h": 4,
           "fx": 0,
-          "fy": 544,
+          "fy": 0,
           "fw": 1,
-          "fh": 449
+          "fh": 731
         }
-      ]
+      ],
+      "mode": "single",
+      "iconLucide": "recycle"
     }
   ],
   "activeDashboardId": "dash-mxiph8cj-5027",

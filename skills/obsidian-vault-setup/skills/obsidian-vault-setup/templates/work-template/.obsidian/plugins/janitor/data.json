@@ -3,7 +3,7 @@
   "addRibbonIcon": true,
   "promptUser": true,
   "promptForBigFiles": true,
-  "attachmentsExtensions": ".jpg|.jpeg|.png|.gif|.svg|.pdf|.webp|.webm|.m4a|.mp3|.wav|.ogg",
+  "attachmentsExtensions": ".jpg|.jpeg|.png|.gif|.svg|.webp|.avif|.bmp|.heic|.pdf|.webm|.mp4|.mov|.mkv|.m4a|.mp3|.wav|.ogg|.docx|.xlsx|.pptx|.csv|.zip",
   "defaultOperation": "trash",
   "expiredAttribute": "expires",
   "expiredDateFormat": "YYYY-MM-DD",
@@ -13,14 +13,15 @@
   "processEmpty": true,
   "emptyIgnoresFrontmatter": true,
   "processEmptyFolders": false,
-  "processExpired": false,
-  "processBig": false,
+  "processExpired": true,
+  "processBig": true,
   "honorObsidianExcludedFiles": true,
   "excludedFilesFilters": [
     "^99 System/Templates/",
     "^99 System/Bases/",
     "^99 System/Wallpapers/",
-    "^99 System/Scripts/"
+    "^99 System/Scripts/",
+    "^03 Resources/Work Memes/"
   ],
   "includedFilesFilters": [],
   "debugLogging": false

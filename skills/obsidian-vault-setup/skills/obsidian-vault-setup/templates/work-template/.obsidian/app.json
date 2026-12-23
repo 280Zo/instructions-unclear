@@ -4,6 +4,7 @@
   "attachmentFolderPath": "99 System/Attachments",
   "alwaysUpdateLinks": true,
   "readableLineLength": false,
+  "useTab": false,
   "showUnsupportedFiles": false,
   "propertiesInDocument": "visible"
 }
