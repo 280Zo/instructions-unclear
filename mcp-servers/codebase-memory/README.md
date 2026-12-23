@@ -9,7 +9,7 @@
 
 ## Install and update
 
-Reviewed release: **v0.12.1**, commit `a7158ac2f48ca646b4527341b76f930f2aeff87e`, checked 2026-10-20. Follow the [upstream installation instructions](https://github.com/DeusData/codebase-memory-mcp#installation), selecting only the clients you intend to configure. Read and approve installer operations first; do not pipe downloaded scripts directly into a shell.
+Reviewed release: **v0.13.0**, commit `297cc707df4ec53f54e3abfe4e73713f545602a4`, checked 2026-12-23 from its release notes; the isolated installer test below was run on v0.12.1 and not repeated. Follow the [upstream installation instructions](https://github.com/DeusData/codebase-memory-mcp#installation), selecting only the clients you intend to configure. Read and approve installer operations first; do not pipe downloaded scripts directly into a shell.
 
 1. Generate your selected rulesync configuration first, keeping all desired roots in the run. This folder needs the `mcp` feature, not `skills`.
 2. Install/activate the reviewed upstream release following its supported procedure. The native command supports `install --clients=opencode --dry-run` to preview the OpenCode integration; specify other intended clients rather than configuring every detected client accidentally. Follow its prompts only after reviewing the affected paths. Do not use noninteractive overwrite flags on an unreviewed live installation.
@@ -28,7 +28,7 @@ The standard Linux amd64 build failed during C++ locale initialization in the te
 
 ## Use
 
-After enabling the intended connection, ask to index a repository, trace callers or inspect change impact. Follow the upstream-installed skill rather than a separately maintained copy. The 0.12.1 release notes describe index/schema changes that can require a full rebuild; nothing here rebuilds or migrates live indexes.
+After enabling the intended connection, ask to index a repository, trace callers or inspect change impact. Follow the upstream-installed skill rather than a separately maintained copy. After upgrading to v0.13.0, every project re-indexes in full once, because the index format changed. Some qualified names change too (Go methods include their receiver type, each Go `init()` gets its own node, Scala companion objects take a `$` suffix, repeated Markdown headings are qualified by their parents), so saved queries that name them need an update. Nothing here rebuilds or migrates live indexes.
 
 ## For agents: install, remove and update
 
@@ -62,4 +62,4 @@ After enabling the intended connection, ask to index a repository, trace callers
 
 ## Origin
 
-Connection and installation guide written for this repo. Upstream: [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp), release [v0.12.1](https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.12.1), commit `a7158ac2f48ca646b4527341b76f930f2aeff87e`. No upstream skill or executable is now vendored. Upstream [MIT notice](../../THIRD_PARTY_LICENSES.md#deusdatacodebase-memory-mcp), © 2025 DeusData.
+Connection and installation guide written for this repo. Upstream: [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp), release [v0.13.0](https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0), commit `297cc707df4ec53f54e3abfe4e73713f545602a4`. No upstream skill or executable is now vendored. Upstream [MIT notice](../../THIRD_PARTY_LICENSES.md#deusdatacodebase-memory-mcp), © 2025 DeusData.
