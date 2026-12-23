@@ -35,4 +35,4 @@ Upstream's top-level `allowed-tools` line is moved, unchanged, under a `claudeco
 
 ## Origin
 
-[microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), `skills/playwright-cli/`, tag v0.1.25, commit `c872a33cec77fa03c28fa7c6d1ad99d15d04ce42`, copied 2026-11-24. [Apache 2.0](../../THIRD_PARTY_LICENSES.md#microsoftplaywright-cli), © Microsoft Corporation. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
+[microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), `skills/playwright-cli/`, tag v0.1.27, commit `d699ce8a1bab86b75e25caf3c465b821b1ca24a1`, copied 2026-12-22. [Apache 2.0](../../THIRD_PARTY_LICENSES.md#microsoftplaywright-cli), © Microsoft Corporation. Updates: see "Check for updates" in [`AGENTS.md`](../../AGENTS.md).
